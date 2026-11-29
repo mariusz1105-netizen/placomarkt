@@ -474,6 +474,30 @@ height: auto;
 object-fit: contain;
 display: block;
 }
+.detail-close-photo-btn {
+position: absolute;
+top: 10px;
+right: 10px;
+width: 36px;
+height: 36px;
+border-radius: 50%;
+border: 2px solid #ffffff;
+background: rgba(220, 38, 38, 0.92);
+color: #ffffff;
+font-size: 20px;
+line-height: 1;
+font-weight: 900;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+z-index: 25;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.detail-close-photo-btn:hover {
+background: #b91c1c;
+transform: scale(1.05);
+}
 .detail-zoom-hint {
 position: absolute;
 bottom: 8px;
@@ -3345,7 +3369,11 @@ const curSymbol = COUNTRY_CONFIG[currentCountry].currency;
 document.getElementById('detailContent').innerHTML = `
 <button type="button" class="close-modal" onclick="closeModal('detailModal')">&times;</button>
 <div class="detail-hero" onclick="${hasPhoto ? `openDetailPhotoLightbox('${item.id}')` : ''}">
-${hasPhoto ? `<img id="detailMainPhoto" src="${photos[0]}" alt="${item.title}" /><span class="detail-zoom-hint">&#128269; ${t('zoomHint')}</span>` : item.icon}
+${hasPhoto ? `
+<img id="detailMainPhoto" src="${photos[0]}" alt="${item.title}" />
+<button type="button" class="detail-close-photo-btn" onclick="event.stopPropagation(); closeModal('detailModal')" aria-label="Zamknij" title="Zamknij">&times;</button>
+<span class="detail-zoom-hint">&#128269; ${t('zoomHint')}</span>
+` : item.icon}
 </div>
 ${photos.length > 1 ? `
 <div class="detail-thumbs" id="detailThumbs_${item.id}">
