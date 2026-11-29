@@ -254,6 +254,9 @@ border-radius: 999px;
 background: rgba(15, 23, 42, 0.42);
 border: 2px solid rgba(255, 255, 255, 0.65);
 }
+.hero-top-banner.is-empty {
+display: none;
+}
 .search-box {
 max-width: 1080px;
 margin: 0 auto;
@@ -824,6 +827,28 @@ background: var(--accent);
 color: #fff;
 border-color: var(--accent);
 }
+.banner-preset-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+gap: 7px;
+margin-top: 6px;
+}
+.custom-banner-row {
+display: flex;
+gap: 8px;
+margin-top: 10px;
+flex-wrap: wrap;
+}
+.custom-banner-row input {
+flex: 1;
+min-width: 200px;
+padding: 8px 10px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: var(--input-bg);
+color: var(--text);
+font-size: 13px;
+}
 
 .legal-doc-tabs {
 display: flex;
@@ -873,7 +898,7 @@ font-size: 12px; color: var(--muted);
 <section class="hero" id="heroSection">
 <canvas id="animCanvas"></canvas>
 <div class="hero-inner">
-<div class="hero-top-banner" id="holidayBannerText">Vrolijk Kerstfeest!</div>
+<div class="hero-top-banner is-empty" id="holidayBannerText"></div>
 <div class="search-box">
 <input type="text" id="searchInput" class="main-q" placeholder="Waar ben je naar op zoek?" oninput="renderListings()" />
 <select id="searchCatSelect" onchange="selectCategoryFromSearch(this.value)"></select>
@@ -980,6 +1005,15 @@ font-size: 12px; color: var(--muted);
 <div class="set-section" style="margin-top:12px">
 <h4>Animacja w nagłówku — tylko Admin</h4>
 <div class="scene-picker-grid" id="adminScenePickerGrid"></div>
+</div>
+
+<div class="set-section">
+<h4>Napis na planszy w nagłówku — tylko Admin (domyślnie bez napisu)</h4>
+<div class="banner-preset-grid" id="adminBannerPresetGrid"></div>
+<div class="custom-banner-row">
+<input type="text" id="customBannerInput" placeholder="Własny napis (np. Wesołych Świąt! lub Szczęśliwego Nowego Roku 2027!)" />
+<button type="button" class="mini-btn blue" onclick="applyCustomBannerText()">Ustaw napis</button>
+</div>
 </div>
 
 <div class="admin-stats" id="adminStats"></div>
@@ -1211,6 +1245,12 @@ const SCENE_OPTIONS = [
 { id: 'easter2', label: 'Wielkanoc 2: Motyle, kwiaty i koszyczek' }
 ];
 
+const BANNER_PRESETS = [
+{ id: 'none', label: 'Bez napisu (czysta plansza)' },
+{ id: 'xmas', label: 'Wesołych Świąt! / Vrolijk Kerstfeest!' },
+{ id: 'ny2027', label: 'Szczęśliwego Nowego Roku 2027!' }
+];
+
 const CATEGORIES_LIST = [
 {
 id: 'electronics', icon: '📱',
@@ -1378,7 +1418,7 @@ subs.map(s => `<option value="${s.id}" ${selectedSubId === s.id ? 'selected' : '
 
 const BASE_PL = {
 htmlLang: 'pl', account: 'Konto', add: '+ Dodaj',
-banner: 'Wesołych Świąt!',
+banner: '',
 searchPlaceholder: 'Czego szukasz...',
 cityPlaceholder: 'Miejscowość...', searchBtn: 'Szukaj',
 allCats: 'Wszystkie kategorie', allSubcats: 'Wszystkie podkategorie (podfoldery)', popular: 'Popularne:',
@@ -1440,7 +1480,7 @@ suspendAccountBtn: 'Zawieś konto tymczasowo'
 const BASE_NL = {
 ...BASE_PL,
 htmlLang: 'nl', account: 'Account', add: '+ Plaatsen',
-banner: 'Vrolijk Kerstfeest!',
+banner: '',
 searchPlaceholder: 'Waar ben je naar op zoek?',
 cityPlaceholder: 'Plaats of postcode...', searchBtn: 'Zoeken',
 allCats: 'Alle categorieën', allSubcats: 'Alle subcategorieën (subfolders)', popular: 'Populair:',
@@ -1544,6 +1584,70 @@ try {
 const savedScene = localStorage.getItem('placomarkt_scene');
 if (savedScene && SCENE_OPTIONS.some(s => s.id === savedScene)) activeScene = savedScene;
 } catch (e) {}
+
+let bannerPreset = 'none';
+let customBannerText = '';
+try {
+const savedPreset = localStorage.getItem('placomarkt_banner_preset');
+if (savedPreset && (BANNER_PRESETS.some(p => p.id === savedPreset) || savedPreset === 'custom')) {
+bannerPreset = savedPreset;
+}
+customBannerText = localStorage.getItem('placomarkt_banner_custom') || '';
+} catch (e) {}
+
+function resolveBannerText() {
+if (bannerPreset === 'custom') return String(customBannerText || '').trim();
+if (bannerPreset === 'xmas') {
+return currentLang === 'PL' ? 'Wesołych Świąt!' : 'Vrolijk Kerstfeest!';
+}
+if (bannerPreset === 'ny2027') {
+return currentLang === 'PL' ? 'Szczęśliwego Nowego Roku 2027!' : 'Gelukkig Nieuwjaar 2027!';
+}
+return '';
+}
+
+function renderHeroBanner() {
+const el = document.getElementById('holidayBannerText');
+if (!el) return;
+const txt = resolveBannerText();
+el.textContent = txt;
+el.classList.toggle('is-empty', !txt);
+}
+
+function setBannerPreset(presetId) {
+if (!hasAdminPermission()) return;
+bannerPreset = presetId;
+try { localStorage.setItem('placomarkt_banner_preset', presetId); } catch (e) {}
+renderHeroBanner();
+renderAdminBannerControls();
+}
+
+function applyCustomBannerText() {
+if (!hasAdminPermission()) return;
+const inp = document.getElementById('customBannerInput');
+const val = (inp ? inp.value : '').trim();
+customBannerText = val;
+bannerPreset = val ? 'custom' : 'none';
+try {
+localStorage.setItem('placomarkt_banner_custom', customBannerText);
+localStorage.setItem('placomarkt_banner_preset', bannerPreset);
+} catch (e) {}
+renderHeroBanner();
+renderAdminBannerControls();
+}
+
+function renderAdminBannerControls() {
+const grid = document.getElementById('adminBannerPresetGrid');
+if (grid) {
+grid.innerHTML = BANNER_PRESETS.map(p =>
+`<button type="button" class="scene-choice-btn ${p.id === bannerPreset ? 'active' : ''}" onclick="setBannerPreset('${p.id}')">${p.label}</button>`
+).join('');
+}
+const inp = document.getElementById('customBannerInput');
+if (inp && document.activeElement !== inp) {
+inp.value = customBannerText;
+}
+}
 
 function setActiveScene(sceneId) {
 if (!hasAdminPermission()) return;
@@ -3030,7 +3134,7 @@ document.documentElement.lang = t('htmlLang');
 document.getElementById('navAddBtn').textContent = t('add');
 const gearBtn = document.getElementById('navSettingsGearBtn');
 if (gearBtn) gearBtn.title = t('settingsTitle');
-document.getElementById('holidayBannerText').textContent = t('banner');
+renderHeroBanner();
 document.getElementById('searchInput').placeholder = t('searchPlaceholder');
 document.getElementById('cityInput').placeholder = t('cityPlaceholder');
 document.getElementById('btnSearchMain').textContent = t('searchBtn');
@@ -3288,7 +3392,13 @@ const item = (listingsData[currentCountry] || []).find(x => String(x.id) === Str
 if (!item || !Array.isArray(item.photos) || !item.photos[idx]) return;
 activeDetailPhotoIndex = idx;
 const mainImg = document.getElementById('detailMainPhoto');
-if (mainImg) mainImg.src = item.photos[idx];
+if (mainImg) {
+mainImg.onerror = () => {
+mainImg.alt = 'Nie udało się załadować zdjęcia';
+};
+mainImg.src = '';
+mainImg.src = item.photos[idx];
+}
 const wrap = document.getElementById(`detailThumbs_${listingId}`);
 if (wrap) {
 wrap.querySelectorAll('.detail-thumb-btn').forEach((btn, i) => {
@@ -4258,6 +4368,7 @@ if (modal && modal.classList.contains('open')) renderAdminPanel();
 async function openAdminPanel() {
 if (!hasAdminPermission()) { openFullAccountModal('account'); return; }
 renderAdminScenePicker();
+renderAdminBannerControls();
 renderAdminPanel();
 document.getElementById('adminModal').classList.add('open');
 await fetchAllSupabaseUsersForAdmin();
@@ -4429,49 +4540,69 @@ html: `
 `
 },
 dsa: {
-title: 'DSA (Akt o Usługach Cyfrowych) i Kontakt',
+title: 'DSA & Kontakt — PlacoMarkt.online',
 html: `
-<h3>Informacje DSA (Digital Services Act) i Kontakt</h3>
-<h4>1. Punkt kontaktowy (DSA)</h4>
-<p>Zgodnie z unijnym Aktem o Usługach Cyfrowych (DSA — Rozporządzenie UE 2022/2065), pojedynczym punktem kontaktowym dla organów państw członkowskich, Komisji Europejskiej, Rady Usług Cyfrowych oraz użytkowników serwisu PlacoMarkt.online jest:</p>
-<p style="padding:10px 12px;background:var(--soft-bg);border-radius:8px;border:1px solid var(--border)">
-<strong>E-mail kontaktowy i zgłoszeniowy:</strong> adminplacomarkt@gmail.com
-</p>
-<h4>2. Zgłaszanie nielegalnych treści i naruszeń</h4>
-<p>Jeśli zauważysz ogłoszenie naruszające prawo lub regulamin serwisu, prześlij link do oferty oraz krótki opis naruszenia na adres <strong>adminplacomarkt@gmail.com</strong>. Każde zgłoszenie jest weryfikowane przez administratora, a oferty naruszające zasady są oznaczane lub usuwane.</p>
-<h4>3. Kontakt z administracją</h4>
-<p>W sprawach technicznych, reklamowych, abonamentów oraz odwołań od decyzji moderacyjnych prosimy o kontakt mailowy pod adresem <strong>adminplacomarkt@gmail.com</strong>.</p>
+<h3>Akt o usługach cyfrowych (DSA) i Punkt Kontaktowy</h3>
+<h4>1. Punkt kontaktowy (DSA art. 11 i art. 12)</h4>
+<p>Bezpośredni kontakt dla użytkowników, organów państwowych oraz zgłoszeń moderacyjnych: <strong>adminplacomarkt@gmail.com</strong>.</p>
+<h4>2. Zgłaszanie nielegalnych treści i nadużyć (DSA art. 16)</h4>
+<p>Jeśli zauważysz ogłoszenie lub treść naruszającą prawo lub regulamin (np. oszustwo, podróbki, treści zabronione), wyślij wiadomość na adres <strong>adminplacomarkt@gmail.com</strong>, podając:</p>
+<ul>
+<li>link lub tytuł ogłoszenia,</li>
+<li>krótki opis, dlaczego treść budzi zastrzeżenia,</li>
+<li>Twój adres e-mail do kontaktu zwrotnego.</li>
+</ul>
+<h4>3. Moderacja i odwołania</h4>
+<p>Zgłoszenia są rozpatrywane przez zespół administracyjny. W razie blokady lub usunięcia treści przysługuje prawo kontaktu i wyjaśnienia sprawy pod adresem <strong>adminplacomarkt@gmail.com</strong>.</p>
 `
 }
 };
 
-const selected = docs[doc] || docs.about;
+const currentDoc = docs[doc] || docs.about;
+const tabsOrder = [
+{ id: 'about', label: 'O nas' },
+{ id: 'terms', label: 'Regulamin' },
+{ id: 'privacy', label: 'Prywatność (RODO)' },
+{ id: 'dsa', label: 'DSA i Kontakt' }
+];
+
 document.getElementById('legalContent').innerHTML = `
 <button type="button" class="close-modal" onclick="closeModal('legalModal')">&times;</button>
+<h2 style="margin-bottom:10px;padding-right:32px">${currentDoc.title}</h2>
 <div class="legal-doc-tabs">
-<button type="button" class="mini-btn ${doc === 'about' ? 'gold' : ''}" onclick="openLegalModal('about')">${t('footerAbout')}</button>
-<button type="button" class="mini-btn ${doc === 'terms' ? 'gold' : ''}" onclick="openLegalModal('terms')">${t('footerTerms')}</button>
-<button type="button" class="mini-btn ${doc === 'privacy' ? 'gold' : ''}" onclick="openLegalModal('privacy')">${t('footerPrivacy')}</button>
-<button type="button" class="mini-btn ${doc === 'dsa' ? 'gold' : ''}" onclick="openLegalModal('dsa')">${t('footerDsa')}</button>
+${tabsOrder.map(item =>
+`<button type="button" class="mini-btn ${item.id === doc ? 'blue' : ''}" onclick="openLegalModal('${item.id}')">${item.label}</button>`
+).join('')}
 </div>
-<div class="legal-doc-body">${selected.html}</div>
+<div class="legal-doc-body">
+${currentDoc.html}
+</div>
 `;
 document.getElementById('legalModal').classList.add('open');
 }
 
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function exportUserData() {
-const blob = new Blob([JSON.stringify({ currentCountry, currentLang, activeScene, currentUser, favoriteIds, userPrefs, myListingIds, localSavedListings, permanentlyDeletedEmails, priceOffersDb }, null, 2)], { type: 'application/json' });
+const blob = new Blob([JSON.stringify({ currentUser, favoriteIds, userPrefs }, null, 2)], { type: 'application/json' });
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'placomarkt-backup.json'; a.click();
 }
 function resetLocalStorageData() {
-if (!confirm('Czy na pewno chcesz zresetować lokalne ustawienia i dane w przeglądarce?')) return;
-localStorage.clear();
-location.reload();
+if (!confirm('OK?')) return;
+localStorage.clear(); location.reload();
 }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-document.addEventListener('click', () => { closeHeaderMenus(); });
-window.addEventListener('DOMContentLoaded', initApp);
+document.addEventListener('click', (e) => {
+const mega = document.getElementById('profileMegaDropdown');
+const profBtn = document.getElementById('navProfileBtn');
+if (mega && mega.classList.contains('open') && !mega.contains(e.target) && (!profBtn || !profBtn.contains(e.target))) {
+closeHeaderMenus();
+}
+});
+document.querySelectorAll('.modal-backdrop').forEach(b => {
+b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); });
+});
+
+initApp();
 </script>
 </body>
 </html>
