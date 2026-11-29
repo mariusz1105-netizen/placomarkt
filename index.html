@@ -508,6 +508,7 @@ flex-direction: column;
 align-items: center;
 justify-content: center;
 gap: 10px;
+z-index: 410;
 }
 .lightbox-img {
 max-width: 92vw;
@@ -518,21 +519,32 @@ object-fit: contain;
 border-radius: 10px;
 box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 background: #0f172a;
+position: relative;
+z-index: 410;
 }
 .lightbox-close-btn {
 position: fixed;
 top: 16px;
 right: 20px;
-width: 40px;
-height: 40px;
+width: 44px;
+height: 44px;
 border-radius: 50%;
-border: 1px solid rgba(255, 255, 255, 0.3);
-background: rgba(15, 23, 42, 0.85);
+border: 2px solid #ffffff;
+background: #dc2626;
 color: #ffffff;
-font-size: 22px;
-font-weight: 700;
+font-size: 24px;
+line-height: 1;
+font-weight: 900;
 cursor: pointer;
-z-index: 410;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+z-index: 430;
+}
+.lightbox-close-btn:hover {
+background: #b91c1c;
+transform: scale(1.06);
 }
 .lightbox-nav-btn {
 position: fixed;
@@ -541,13 +553,13 @@ transform: translateY(-50%);
 width: 44px;
 height: 44px;
 border-radius: 50%;
-border: 1px solid rgba(255, 255, 255, 0.3);
-background: rgba(15, 23, 42, 0.85);
+border: 1px solid rgba(255, 255, 255, 0.35);
+background: rgba(15, 23, 42, 0.88);
 color: #ffffff;
 font-size: 22px;
 font-weight: 700;
 cursor: pointer;
-z-index: 410;
+z-index: 420;
 }
 .lightbox-prev-btn { left: 16px; }
 .lightbox-next-btn { right: 16px; }
@@ -921,13 +933,13 @@ font-size: 12px; color: var(--muted);
 </div>
 
 <div class="lightbox-backdrop" id="photoLightbox" onclick="closePhotoLightboxOnBackdrop(event)">
-<button type="button" class="lightbox-close-btn" onclick="closePhotoLightbox()" title="Zamknij">&times;</button>
-<button type="button" class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn" onclick="stepPhotoLightbox(-1, event)" title="Poprzednie">&#8249;</button>
+<button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" onclick="closePhotoLightbox()" aria-label="Zamknij zdjęcie" title="Zamknij">&times;</button>
+<button type="button" class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn" onclick="stepPhotoLightbox(-1, event)" aria-label="Poprzednie zdjęcie" title="Poprzednie">&#8249;</button>
 <div class="lightbox-stage">
 <img id="lightboxImg" class="lightbox-img" src="" alt="" />
 <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
 </div>
-<button type="button" class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn" onclick="stepPhotoLightbox(1, event)" title="Następne">&#8250;</button>
+<button type="button" class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn" onclick="stepPhotoLightbox(1, event)" aria-label="Następne zdjęcie" title="Następne">&#8250;</button>
 </div>
 
 <div class="modal-backdrop" id="legalModal">
@@ -3744,12 +3756,26 @@ const phoneVal = (document.getElementById('newPhone')?.value || '').trim();
 const sharePhoneVal = Boolean(phoneVal && document.getElementById('newSharePhone')?.checked);
 const nickName = customAlias || (currentUser ? getFirstNameOrNick(currentUser.name, currentUser.email) : 'User');
 
-const photosFinal = [...uploadedPhotosTemp].filter(Boolean).slice(0, MAX_PHOTOS_PER_OFFER);
-if (sb && uploadedPhotoFilesTemp.length > 0) {
+const photosFinal = [];
+if (uploadedPhotoFilesTemp.length > 0) {
+if (!sb) {
+alert(currentLang === 'PL'
+? 'Brak połączenia z serwerem. Nie można przesłać zdjęć ani opublikować ogłoszenia.'
+: 'Geen verbinding met de server. Foto’s en advertentie kunnen niet worden geplaatst.');
+return;
+}
 for (let i = 0; i < Math.min(MAX_PHOTOS_PER_OFFER, uploadedPhotoFilesTemp.length); i++) {
 const url = await uploadFileToBucket(uploadedPhotoFilesTemp[i]);
-if (url) photosFinal[i] = url;
+if (!url) {
+alert(currentLang === 'PL'
+? `Nie udało się przesłać zdjęcia nr ${i + 1}. Sprawdź połączenie z internetem i spróbuj ponownie.`
+: `Het uploaden van foto ${i + 1} is mislukt. Controleer je internetverbinding en probeer het opnieuw.`);
+return;
 }
+photosFinal.push(url);
+}
+} else if (uploadedPhotosTemp.length > 0) {
+photosFinal.push(...uploadedPhotosTemp.filter(u => typeof u === 'string' && u.startsWith('http')).slice(0, MAX_PHOTOS_PER_OFFER));
 }
 
 if (isUpdating) {
@@ -3769,38 +3795,55 @@ updatedItem.ownerEmail = currentUser?.email || updatedItem.ownerEmail || ADMIN_E
 updatedItem.ownerId = currentUser?.id || updatedItem.ownerId || null;
 updatedItem.sellerName = nickName;
 
-upsertLocalListing(editingListingCountry, updatedItem);
-mergeListingsForCountry(editingListingCountry, (listingsData[editingListingCountry] || []).filter(x => x.fromSupabaseOgloszenia));
 if (sb && updatedItem.fromSupabaseOgloszenia) {
-try {
-await sb.from(SUPABASE_TABLE_OGLOSZENIA).update({
+const { error: updError } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).update({
 tytul: title, cena: price, kategoria: category, miejscowosc: city, opis: desc,
 zdjecie_url: updatedItem.photos?.[0] || null, zdjecia: updatedItem.photos || [],
 seller_name: nickName, owner_email: updatedItem.ownerEmail, owner_id: updatedItem.ownerId
 }).eq('id', editingListingId);
-} catch (err) {}
+
+if (updError) {
+alert((currentLang === 'PL'
+? 'Nie udało się zapisać zmian w ogłoszeniu. Powód: '
+: 'Wijzigingen opslaan mislukt. Reden: ') + (updError.message || updError.code || 'Błąd serwera'));
+return;
 }
+}
+
+upsertLocalListing(editingListingCountry, updatedItem);
+mergeListingsForCountry(editingListingCountry, (listingsData[editingListingCountry] || []).filter(x => x.fromSupabaseOgloszenia));
 editingListingCountry = null; editingListingId = null;
 closeModal('addModal'); renderCountryUI();
 return;
 }
 
+if (!sb) {
+alert(currentLang === 'PL'
+? 'Brak połączenia z bazą danych. Ogłoszenie nie zostało opublikowane.'
+: 'Geen verbinding met de database. Advertentie is niet geplaatst.');
+return;
+}
+
 const ownerMail = (currentUser?.email || ADMIN_EMAIL).toLowerCase();
 const ownerUuid = currentUser?.id || null;
-let insertedRow = null;
-if (sb) {
 const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([{
 tytul: title, cena: price, kategoria: category, kraj: currentCountry, miejscowosc: city,
 opis: desc, zdjecie_url: photosFinal[0] || null, zdjecia: photosFinal,
 seller_name: nickName, owner_email: ownerMail, owner_id: ownerUuid
 }]).select();
-if (!error && Array.isArray(data) && data[0]) insertedRow = data[0];
+
+if (error || !Array.isArray(data) || !data[0]) {
+alert((currentLang === 'PL'
+? 'Nie udało się opublikować ogłoszenia. Powód: '
+: 'Het plaatsen van de advertentie is mislukt. Reden: ') + (error?.message || error?.code || 'Brak odpowiedzi serwera'));
+return;
 }
 
+const insertedRow = data[0];
 const catObj = getCatById(category);
-const finalId = insertedRow ? insertedRow.id : Date.now();
+const finalId = insertedRow.id;
 const newItem = {
-id: finalId, country: currentCountry, fromSupabaseOgloszenia: Boolean(insertedRow),
+id: finalId, country: currentCountry, fromSupabaseOgloszenia: true,
 isPlaceholder: false, ownerId: ownerUuid, ownerEmail: ownerMail, type,
 auctionDays, auctionEndsAt, reservePrice, buyNowPrice,
 category, subcategory,
