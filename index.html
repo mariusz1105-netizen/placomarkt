@@ -2539,6 +2539,7 @@ const prev = combinedMap.get(key);
 const ownerSuspended = Boolean((item.ownerEmail || prev.ownerEmail) && isUserSuspended(item.ownerEmail || prev.ownerEmail));
 combinedMap.set(key, {
 ...item,
+price: (prev.type === 'auction' && Number(prev.price) > 0) ? Number(prev.price) : item.price,
 subcategory: prev.subcategory || item.subcategory || '',
 type: prev.type || item.type,
 auctionDays: prev.auctionDays || item.auctionDays,
@@ -3166,7 +3167,9 @@ ${getHonestyBadgeHtml(ratingStats, Boolean(item.pirateFlag))}
 </div>
 <div class="card-footer">
 <div class="price ${item.type === 'free' ? 'free-price' : ''}">
+${item.type === 'auction' ? `<span style="display:block;font-size:11px;color:var(--muted);font-weight:700">${t('addStartPrice')}:</span>` : ''}
 ${formatPrice(effectivePrice, item.type === 'free')}
+${item.type === 'auction' && Number(item.buyNowPrice) > 0 ? `<span style="display:block;font-size:11px;color:var(--blue);font-weight:700">${t('addBuyNow')}: ${formatPrice(item.buyNowPrice, false)}</span>` : ''}
 ${acceptedOffer ? `<div style="font-size:11px;color:var(--green);font-weight:700">${t('offerAcceptedTxt')}</div>` : ''}
 </div>
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -3697,7 +3700,7 @@ const type = document.getElementById('newType').value;
 const saleBox = document.getElementById('salePriceBox');
 const priceInp = document.getElementById('newPrice');
 const auctionBox = document.getElementById('auctionFieldsBox');
-if (saleBox) saleBox.style.display = type === 'free' ? 'none' : 'block';
+if (saleBox) saleBox.style.display = type === 'sale' ? 'block' : 'none';
 if (priceInp) priceInp.required = type === 'sale';
 if (auctionBox) auctionBox.style.display = type === 'auction' ? 'block' : 'none';
 }
