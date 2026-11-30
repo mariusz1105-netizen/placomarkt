@@ -692,6 +692,10 @@ background: var(--soft-bg);
 padding: 14px;
 margin-bottom: 14px;
 }
+.thread-box.selected-for-delete {
+border-color: var(--red);
+box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+}
 .thread-header {
 display: flex;
 justify-content: space-between;
@@ -701,6 +705,31 @@ flex-wrap: wrap;
 padding-bottom: 10px;
 margin-bottom: 12px;
 border-bottom: 1px solid var(--border);
+}
+.thread-partner-select {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+font-weight: 700;
+}
+.thread-partner-select input[type="checkbox"] {
+width: 16px;
+height: 16px;
+cursor: pointer;
+accent-color: var(--red);
+}
+.bulk-msg-bar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+padding: 10px 12px;
+border-radius: 10px;
+background: var(--soft-bg);
+border: 1px solid var(--border);
+margin-bottom: 12px;
 }
 .sms-stream {
 display: flex;
@@ -1850,6 +1879,9 @@ forgotPassSent: 'Jeśli konto istnieje, wysłaliśmy e-mail z linkiem do resetu 
 forgotPassError: 'Nie udało się wysłać e-maila resetującego. Sprawdź konfigurację.',
 loginBtn: 'Zaloguj się', regBtn: 'Załóż konto', orLabel: 'LUB',
 myAds: 'Moje ogłoszenia', msgsLabel: 'Wiadomości', editBtn: 'Edytuj', delBtn: 'Usuń',
+delConvBtn: 'Usuń rozmowę',
+delSelectedPartnersBtn: 'Usuń zaznaczonych rozmówców',
+clearSelectionBtn: 'Odznacz',
 confirmDelMsg: 'Czy na pewno chcesz usunąć tę wiadomość?',
 youLabel: 'Ty',
 replyBtn: 'Odpowiedz', sendReplyBtn: 'Wyślij odpowiedź', replyPh: 'Napisz wiadomość w dialogu...',
@@ -1915,6 +1947,9 @@ forgotPassSent: 'Als het account bestaat, hebben we een e-mail met een resetlink
 forgotPassError: 'Kon geen reset-e-mail versturen. Controleer de configuratie.',
 loginBtn: 'Inloggen', regBtn: 'Account aanmaken', orLabel: 'OF',
 myAds: 'Mijn advertenties', msgsLabel: 'Berichten', editBtn: 'Bewerken', delBtn: 'Verwijderen',
+delConvBtn: 'Gesprek verwijderen',
+delSelectedPartnersBtn: 'Geselecteerde gesprekspartners verwijderen',
+clearSelectionBtn: 'Deselecteren',
 confirmDelMsg: 'Weet je zeker dat je dit bericht wilt verwijderen?',
 youLabel: 'Jij',
 replyBtn: 'Beantwoorden', sendReplyBtn: 'Antwoord versturen', replyPh: 'Schrijf een bericht in het gesprek...',
@@ -2572,13 +2607,62 @@ try { localStorage.setItem('placomarkt_my_listing_ids', JSON.stringify(myListing
 }
 
 let userMessagesDb = [];
+let deletedMessageKeys = [];
+let selectedThreadKeysForDelete = [];
+
 try {
 const savedUserMsgs = JSON.parse(localStorage.getItem('placomarkt_user_messages') || '[]');
 if (Array.isArray(savedUserMsgs)) userMessagesDb = savedUserMsgs;
 } catch (e) {}
 
+try {
+const savedDelKeys = JSON.parse(localStorage.getItem('placomarkt_deleted_msg_keys') || '[]');
+if (Array.isArray(savedDelKeys)) deletedMessageKeys = savedDelKeys.map(String);
+} catch (e) {}
+
 function saveUserMessagesLocal() {
 try { localStorage.setItem('placomarkt_user_messages', JSON.stringify(userMessagesDb)); } catch (e) {}
+try { localStorage.setItem('placomarkt_deleted_msg_keys', JSON.stringify(deletedMessageKeys)); } catch (e) {}
+}
+
+function getMessageDedupKey(msg) {
+if (!msg) return '';
+if (msg.id !== undefined && msg.id !== null && String(msg.id).trim() !== '') {
+return `id:${String(msg.id).trim()}`;
+}
+return `sig:${String(msg.sender_email || '').toLowerCase()}|${String(msg.recipient_email || '').toLowerCase()}|${String(msg.created_at || '')}|${String(msg.tresc || '').slice(0, 40)}`;
+}
+
+function isMessageMarkedDeleted(msg) {
+const k = getMessageDedupKey(msg);
+return Boolean(k && deletedMessageKeys.includes(k));
+}
+
+function markMessageDeletedKey(msg) {
+const k = getMessageDedupKey(msg);
+if (k && !deletedMessageKeys.includes(k)) {
+deletedMessageKeys.push(k);
+}
+if (msg && msg.id !== undefined && msg.id !== null) {
+const idKey = `id:${String(msg.id).trim()}`;
+if (!deletedMessageKeys.includes(idKey)) deletedMessageKeys.push(idKey);
+}
+}
+
+function toggleSelectThreadForDelete(threadKey, checked) {
+const key = String(threadKey || '');
+if (!key) return;
+if (checked) {
+if (!selectedThreadKeysForDelete.includes(key)) selectedThreadKeysForDelete.push(key);
+} else {
+selectedThreadKeysForDelete = selectedThreadKeysForDelete.filter(k => k !== key);
+}
+renderAccountModal();
+}
+
+function clearSelectedThreadsForDelete() {
+selectedThreadKeysForDelete = [];
+renderAccountModal();
 }
 
 let priceOffersDb = [];
@@ -3256,7 +3340,12 @@ mergeListingsForCountry(c, countryRows.map(mapOgloszenieRowToUi));
 }
 const msgRes = await safeSelectTable(SUPABASE_TABLE_WIADOMOSCI, 'created_at');
 if (msgRes && Array.isArray(msgRes.data)) {
-userMessagesDb = msgRes.data;
+const filteredServerMsgs = msgRes.data.filter(m => !isMessageMarkedDeleted(m));
+const localOnlyMsgs = userMessagesDb.filter(m => {
+if (isMessageMarkedDeleted(m)) return false;
+return !filteredServerMsgs.some(sm => getMessageDedupKey(sm) === getMessageDedupKey(m));
+});
+userMessagesDb = [...filteredServerMsgs, ...localOnlyMsgs];
 saveUserMessagesLocal();
 }
 } catch (e) {
@@ -3316,6 +3405,7 @@ function getUnreadOrInboxCountForCurrentUser() {
 if (!currentUser || !currentUser.email) return 0;
 const me = currentUser.email.trim().toLowerCase();
 const msgsCount = userMessagesDb.filter(m => {
+if (isMessageMarkedDeleted(m)) return false;
 const recip = (m.recipient_email || '').trim().toLowerCase();
 if (recip && recip === me) return true;
 if (!recip && m.listing_id) {
@@ -4592,387 +4682,252 @@ return;
 
 if (!sb) {
 alert(currentLang === 'PL'
-? 'Brak połączenia z bazą danych. Ogłoszenie nie zostało opublikowane.'
-: 'Geen verbinding met de database. Advertentie is niet geplaatst.');
+? 'Brak połączenia z serwerem. Ogłoszenie nie mogło zostać opublikowane.'
+: 'Geen verbinding met de server. De advertentie kon niet worden geplaatst.');
 return;
 }
 
-const ownerMail = (currentUser?.email || ADMIN_EMAIL).toLowerCase();
-const ownerUuid = currentUser?.id || null;
-const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([{
-tytul: title, cena: price, kategoria: category, kraj: currentCountry, miejscowosc: city,
-opis: desc, zdjecie_url: photosFinal[0] || null, zdjecia: photosFinal,
-seller_name: nickName, owner_email: ownerMail, owner_id: ownerUuid,
+const catObj = CATEGORIES_LIST.find(c => c.id === category);
+setOfferProgress(25, 'Zapisywanie ogłoszenia...');
+
+const insertPayload = {
+tytul: title, cena: price, kategoria: category, kraj: currentCountry,
+miejscowosc: city, opis: desc, zdjecie_url: photosFinal[0] || null,
+zdjecia: photosFinal, seller_name: nickName,
+owner_email: currentUser?.email || ADMIN_EMAIL, owner_id: currentUser?.id || null,
 forma_sprzedazy: type, podkategoria: subcategory || null,
 auction_days: auctionDays, auction_ends_at: auctionEndsAt,
 reserve_price: reservePrice, buy_now_price: buyNowPrice
-}]).select();
+};
 
-if (error || !Array.isArray(data) || !data[0]) {
+let insertedRow = null;
+const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([insertPayload]).select();
+
+if (error) {
+setOfferProgress(0, '', 0);
 alert((currentLang === 'PL'
 ? 'Nie udało się opublikować ogłoszenia. Powód: '
-: 'Het plaatsen van de advertentie is mislukt. Reden: ') + (error?.message || error?.code || 'Brak odpowiedzi serwera'));
+: 'Advertentie plaatsen mislukt. Reden: ') + (error.message || error.code || 'Błąd serwera'));
 return;
 }
 
-const insertedRow = data[0];
-const catObj = getCatById(category);
-const finalId = insertedRow.id;
-const newItem = {
-id: finalId, country: currentCountry, fromSupabaseOgloszenia: true,
-isPlaceholder: false, ownerId: ownerUuid, ownerEmail: ownerMail, type,
-auctionDays, auctionEndsAt, reservePrice, buyNowPrice,
-category, subcategory,
-title, city, price, icon: catObj ? catObj.icon : '📦', photos: photosFinal,
-top: selectedPromo === 'top' || hasSubscription, hasSubscription,
-urgent: selectedPromo === 'urgent', pirateFlag: false, hidden: false,
-views: 1, sellerName: nickName, sellerVerified: true, phone: phoneVal, sharePhone: sharePhoneVal, desc
+insertedRow = Array.isArray(data) && data[0] ? data[0] : null;
+setOfferProgress(100, 'Gotowe!', 1200);
+
+const newItem = insertedRow
+? {
+...mapOgloszenieRowToUi(insertedRow),
+type, auctionDays, auctionEndsAt, reservePrice, buyNowPrice,
+subcategory, hasSubscription, phone: phoneVal, sharePhone: sharePhoneVal,
+sellerName: nickName, ownerEmail: currentUser?.email || ADMIN_EMAIL, ownerId: currentUser?.id || null,
+photos: photosFinal.length ? photosFinal : (mapOgloszenieRowToUi(insertedRow).photos || [])
+}
+: {
+id: Date.now(), country: currentCountry, fromSupabaseOgloszenia: false, isPlaceholder: false,
+type, auctionDays, auctionEndsAt, reservePrice, buyNowPrice,
+category, subcategory, condition: 'na', title, city, price,
+icon: catObj ? catObj.icon : '📦', photos: photosFinal,
+top: selectedPromo === 'top', hasSubscription, urgent: selectedPromo === 'urgent',
+hidden: false, views: 1, sellerName: nickName,
+ownerEmail: currentUser?.email || ADMIN_EMAIL, ownerId: currentUser?.id || null,
+sellerVerified: true, phone: phoneVal, sharePhone: sharePhoneVal, desc
 };
 
+markAsMyListing(newItem.id);
 upsertLocalListing(currentCountry, newItem);
 mergeListingsForCountry(currentCountry, (listingsData[currentCountry] || []).filter(x => x.fromSupabaseOgloszenia));
 closeModal('addModal');
-e.target.reset();
-uploadedPhotosTemp = []; uploadedPhotoFilesTemp = [];
-document.getElementById('photoPreviewStrip').innerHTML = '';
-toggleSharePhoneCheckbox();
 renderCountryUI();
 }
 
-function getMessageTimestampMs(msg) {
-const raw = msg?.created_at || msg?.createdAt || '';
-const parsed = Date.parse(raw);
-return Number.isNaN(parsed) ? 0 : parsed;
-}
-
-function formatMessageTime(msg) {
-const ms = getMessageTimestampMs(msg);
-if (!ms) return '';
-return new Date(ms).toLocaleString(currentLang === 'PL' ? 'pl-PL' : 'nl-NL', {
-day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
-});
-}
-
-async function deleteSingleInboxMessageRow(msgId) {
-const targetStr = String(msgId);
-const msgObj = userMessagesDb.find(m => String(m.id) === targetStr);
-const isNumericId = /^\d+$/.test(targetStr);
-
-if (sb && isNumericId) {
-try {
-await sb.from(SUPABASE_TABLE_WIADOMOSCI).delete().eq('id', Number(targetStr));
-} catch (e) {}
-}
-if (sb && msgObj && msgObj.created_at && msgObj.sender_email) {
-try {
-await sb.from(SUPABASE_TABLE_WIADOMOSCI)
-.delete()
-.eq('created_at', msgObj.created_at)
-.eq('sender_email', msgObj.sender_email);
-} catch (e) {}
-}
-
-userMessagesDb = userMessagesDb.filter(m => String(m.id) !== targetStr);
-}
-
-async function deleteInboxMessage(msgId) {
-if (!confirm(t('confirmDelMsg'))) return;
-await deleteSingleInboxMessageRow(msgId);
-saveUserMessagesLocal();
-updateAccountButton();
-renderAccountModal();
-}
-
-async function deleteMessageRun(encodedIds) {
-const ids = String(encodedIds || '')
-.split(',')
-.map(s => s.trim())
-.filter(Boolean);
-if (!ids.length) return;
-
-const confirmText = currentLang === 'PL'
-? `Czy na pewno chcesz usunąć wszystkie wiadomości z tej grupy (${ids.length})?`
-: `Weet je zeker dat je alle berichten in deze groep (${ids.length}) wilt verwijderen?`;
-
-if (!confirm(confirmText)) return;
-
-for (const id of ids) {
-await deleteSingleInboxMessageRow(id);
-}
-saveUserMessagesLocal();
-updateAccountButton();
-renderAccountModal();
-}
-
-async function sendThreadMessage(threadKey, recipientEmail, listingTitle, listingId) {
-if (!currentUser || !currentUser.email || !recipientEmail) return;
-const inputEl = document.getElementById(`threadInput_${threadKey}`);
-const txt = (inputEl?.value || '').trim();
-if (!txt) return;
-
-const msgRow = {
-listing_id: listingId ? String(listingId) : null,
-listing_title: listingTitle || 'PlacoMarkt',
-sender_email: currentUser.email.toLowerCase(),
-sender_name: getFirstNameOrNick(currentUser.name, currentUser.email),
-recipient_email: String(recipientEmail).trim().toLowerCase(),
-tresc: txt,
-seller_notified: true,
-sender_confirmed: true
-};
-
-let savedMsg = { id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), ...msgRow, created_at: new Date().toISOString() };
-if (sb) {
-try {
-const { data, error } = await sb.from(SUPABASE_TABLE_WIADOMOSCI).insert([msgRow]).select();
-if (!error && Array.isArray(data) && data[0]) savedMsg = data[0];
-} catch (e) {}
-try {
-await sb.functions.invoke('send-offer-email', {
-body: {
-to: msgRow.recipient_email,
-buyerName: msgRow.sender_name,
-senderEmail: msgRow.sender_email,
-listingTitle: msgRow.listing_title,
-messageText: msgRow.tresc,
-listingUrl: `${window.location.origin}${window.location.pathname}`
-}
-});
-} catch (e) {}
-}
-
-userMessagesDb.push(savedMsg);
-saveUserMessagesLocal();
-updateAccountButton();
+function toggleAuthModalTab(tab) {
+authModalTab = tab;
 renderAccountModal();
 }
 
 function renderAccountModal() {
 const heading = document.getElementById('accountModalHeading');
 const body = document.getElementById('accountModalBody');
-const modalBox = document.getElementById('accountModalBox');
+const box = document.getElementById('accountModalBox');
+if (!heading || !body || !box) return;
+
 if (!currentUser) {
-if (modalBox) { modalBox.classList.remove('hub-modal'); modalBox.style.maxWidth = '520px'; }
-if (heading) heading.textContent = t('account');
-const savedEmail = localStorage.getItem('placomarkt_remember_email') || '';
-const savedPass = localStorage.getItem('placomarkt_remember_pass') || '';
+box.className = 'modal';
+box.style.maxWidth = '560px';
+heading.textContent = t('account');
+const isReg = authModalTab === 'register';
 body.innerHTML = `
 <div class="auth-switch-tabs">
-<button type="button" class="auth-switch-btn ${authModalTab === 'login' ? 'active' : ''}" onclick="authModalTab='login';renderAccountModal()">${t('loginTab')}</button>
-<button type="button" class="auth-switch-btn ${authModalTab === 'register' ? 'active' : ''}" onclick="authModalTab='register';renderAccountModal()">${t('regTab')}</button>
+<button type="button" class="auth-switch-btn ${!isReg ? 'active' : ''}" onclick="toggleAuthModalTab('login')">${t('loginTab')}</button>
+<button type="button" class="auth-switch-btn ${isReg ? 'active' : ''}" onclick="toggleAuthModalTab('register')">${t('regTab')}</button>
 </div>
-${authModalTab === 'login' ? `
-<form onsubmit="submitAccountLogin(event)">
-<div class="form-group"><input type="email" id="loginEmail" value="${savedEmail}" required placeholder="E-mail" /></div>
-<div class="form-group"><input type="password" id="loginPass" value="${savedPass}" required placeholder="${t('passPh')}" /></div>
+<form onsubmit="${isReg ? 'registerAccount(event)' : 'loginAccount(event)'}">
+${isReg ? `<div class="form-group"><label>${t('addAlias')}</label><input type="text" id="regName" required /></div>` : ''}
+<div class="form-group"><label>E-mail</label><input type="email" id="loginEmail" required /></div>
+<div class="form-group"><label>${t('passPh')}</label><input type="password" id="loginPass" required /></div>
 <div class="auth-checks-row">
-<label><input type="checkbox" id="toggleLoginPassCb" onchange="toggleLoginPassword(this.checked, 'loginPass')" /> ${t('showPass')}</label>
-<label><input type="checkbox" id="rememberPassCb" ${savedPass ? 'checked' : ''} /> ${t('rememberPass')}</label>
+<label><input type="checkbox" id="showLoginPassCheck" onchange="toggleLoginPassword(this.checked, 'loginPass')" /> ${t('showPass')}</label>
+<label><input type="checkbox" id="rememberPassCheck" checked /> ${t('rememberPass')}</label>
 </div>
-<div class="forgot-pass-row">
-<button type="button" class="forgot-pass-link" id="forgotPassBtn" onclick="handleForgotPasswordClick()">${t('forgotPassBtn')}</button>
-</div>
-<button type="submit" class="add-btn" style="width:100%;justify-content:center">${t('loginBtn')}</button>
+${!isReg ? `<div class="forgot-pass-row"><button type="button" class="forgot-pass-link" id="forgotPassBtn" onclick="handleForgotPasswordClick()">${t('forgotPassBtn')}</button></div>` : ''}
+<button type="submit" class="add-btn" style="width:100%;justify-content:center">${isReg ? t('regBtn') : t('loginBtn')}</button>
 <div class="auth-feedback-msg" id="authFeedbackMsg"></div>
-</form>` : `
-<form onsubmit="submitAccountRegister(event)">
-<div class="form-group"><input type="text" id="regName" required placeholder="${t('addAlias')}" /></div>
-<div class="form-group"><input type="email" id="regEmail" required placeholder="E-mail" /></div>
-<div class="form-group"><input type="password" id="regPass" required placeholder="${t('passPh')}" /></div>
-<div class="auth-checks-row">
-<label><input type="checkbox" id="toggleRegPassCb" onchange="toggleLoginPassword(this.checked, 'regPass')" /> ${t('showPass')}</label>
-</div>
-<button type="submit" class="add-btn" style="width:100%;justify-content:center">${t('regBtn')}</button>
-<div class="auth-feedback-msg" id="authFeedbackMsg"></div>
-</form>`}
+</form>
 <div class="alt-login-divider">${t('orLabel')}</div>
 <button type="button" class="alt-login-btn" onclick="loginWithGoogle()"><span class="google-g-badge">G</span> Google</button>`;
 return;
 }
 
-if (modalBox) { modalBox.classList.add('hub-modal'); modalBox.style.maxWidth = '1180px'; }
 const displayNick = getFirstNameOrNick(currentUser.name, currentUser.email);
-if (heading) heading.textContent = `${t('hello')} ${displayNick}!`;
-const myAds = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).filter(isListingOwnedByMe).map(item => ({ ...item, _country: c })));
-const me = (currentUser.email || '').trim().toLowerCase();
+const initial = displayNick.charAt(0).toUpperCase();
+box.className = 'modal hub-modal';
+box.style.maxWidth = '1180px';
+heading.textContent = t('account');
+
+const myAds = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).filter(isListingOwnedByMe));
+const meEmail = (currentUser.email || '').toLowerCase();
 
 const myMsgs = userMessagesDb.filter(m => {
-const sender = (m.sender_email || '').trim().toLowerCase();
-const recip = (m.recipient_email || '').trim().toLowerCase();
-if (sender === me || recip === me) return true;
-if (!recip && m.listing_id) {
-const item = Object.values(listingsData).flat().find(x => String(x.id) === String(m.listing_id));
-return item && isListingOwnedByMe(item);
+if (isMessageMarkedDeleted(m)) return false;
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+if (s === meEmail || r === meEmail) return true;
+if (!r && m.listing_id) {
+const foundItem = Object.values(listingsData).flat().find(x => String(x.id) === String(m.listing_id));
+return foundItem && isListingOwnedByMe(foundItem);
 }
 return false;
 });
 
-const myOffers = priceOffersDb.filter(o =>
-(o.seller_email || '').trim().toLowerCase() === me ||
-(o.buyer_email || '').trim().toLowerCase() === me
-);
+const threadsMap = new Map();
+myMsgs.forEach(m => {
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+const isOutgoing = (s === meEmail);
+const partnerEmail = isOutgoing
+? (r || ADMIN_EMAIL.toLowerCase())
+: (s || ADMIN_EMAIL.toLowerCase());
+const partnerLabel = isOutgoing
+? (r || m.listing_title || t('account'))
+: (m.sender_name || s || t('account'));
+const threadKey = `${partnerEmail || partnerLabel}__${String(m.listing_id || 'general')}`;
+if (!threadsMap.has(threadKey)) {
+threadsMap.set(threadKey, {
+key: threadKey,
+partnerEmail,
+partnerLabel,
+listingId: m.listing_id || '',
+listingTitle: m.listing_title || '',
+msgs: []
+});
+}
+threadsMap.get(threadKey).msgs.push({ ...m, isOutgoing });
+});
 
-const pendingOffersCount = myOffers.filter(o => (o.seller_email || '').trim().toLowerCase() === me && o.status === 'pending').length;
+const threadsList = Array.from(threadsMap.values()).map(th => {
+th.msgs.sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+const lastMsg = th.msgs[th.msgs.length - 1];
+return { ...th, lastTs: new Date(lastMsg?.created_at || 0).getTime() };
+}).sort((a, b) => b.lastTs - a.lastTs);
+
+const selectedCount = selectedThreadKeysForDelete.length;
 
 let rightHtml = '';
 if (hubTopTab === 'sell') {
-rightHtml = `
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-<h3>${t('myAds')} (${myAds.length})</h3>
-<button type="button" class="add-btn" onclick="closeModal('accountModal');openAddModal()">${t('add')}</button>
-</div>
-<div class="admin-list">
-${myAds.length ? myAds.map(ad => `
-<div class="admin-row">
-<div>
-<button type="button" class="my-ad-title-link" onclick="openOwnListingFromAccount('${ad._country}', '${ad.id}')">${ad.title}</button>
-<div style="font-size:12px;color:var(--muted)">${formatPrice(ad.price, ad.type === 'free')}</div>
-</div>
-<div class="admin-row-actions">
-<button type="button" class="mini-btn blue" onclick="closeModal('accountModal');openAddModal('${ad._country}', '${ad.id}')">${t('editBtn')}</button>
-<button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${ad._country}', '${ad.id}')">${t('delBtn')}</button>
-</div>
-</div>`).join('') : `<p style="color:var(--muted)">${t('myAds')}: 0</p>`}
-</div>`;
+rightHtml = myAds.length
+? myAds.map(a => {
+const adCountry = a.country || currentCountry;
+return `<div class="admin-row"><div><button type="button" class="my-ad-title-link" onclick="openOwnListingFromAccount('${adCountry}', '${a.id}')">${a.title}</button><div style="font-size:12px;color:var(--muted)">${a.city} &bull; ${formatPrice(a.price, a.type === 'free')}</div></div><div class="admin-row-actions"><button type="button" class="mini-btn blue" onclick="closeModal('accountModal');openAddModal('${adCountry}', '${a.id}')">${t('editBtn')}</button><button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${adCountry}', '${a.id}')">${t('delBtn')}</button></div></div>`;
+}).join('')
+: `<div class="admin-row"><span>${t('myAds')}: 0</span></div>`;
 } else if (hubTopTab === 'messages') {
-const offersHtml = myOffers.length ? `
-<div class="admin-list" style="margin-bottom:14px">
-${myOffers.map(o => {
-const isSeller = (o.seller_email || '').trim().toLowerCase() === me;
-const statusBadge = o.status === 'accepted'
-? `<span class="offer-status-pill accepted">${t('offerAcceptedTxt')} ${formatPrice(o.proposed_price, false)}</span>`
-: o.status === 'rejected'
-? `<span class="offer-status-pill rejected">${t('offerRejectedTxt')}</span>`
-: `<span class="offer-status-pill pending">${t('offerPendingTxt')}</span>`;
-return `
-<div class="offer-proposal-card ${o.status}">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-<div>
-<strong>${o.listing_title}</strong>
-<div style="font-size:12px;color:var(--muted)">${isSeller ? `${o.buyer_name} (${o.buyer_email})` : t('youLabel')} &bull; ${formatPrice(o.original_price, false)} &rarr; <strong>${formatPrice(o.proposed_price, false)}</strong></div>
+const bulkBarHtml = threadsList.length ? `
+<div class="bulk-msg-bar">
+<span style="font-size:12px;font-weight:700">${t('msgsLabel')}: ${threadsList.length}${selectedCount ? ` (${selectedCount})` : ''}</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+${selectedCount ? `
+<button type="button" class="mini-btn red" onclick="deleteSelectedConversations()">${t('delSelectedPartnersBtn')} (${selectedCount})</button>
+<button type="button" class="mini-btn" onclick="clearSelectedThreadsForDelete()">${t('clearSelectionBtn')}</button>
+` : ''}
 </div>
-${statusBadge}
-</div>
-${isSeller && o.status === 'pending' ? `
-<div class="admin-row-actions" style="margin-top:10px">
-<button type="button" class="mini-btn green" onclick="respondToPriceProposal('${o.id}', 'accepted')">${t('acceptOfferBtn')}</button>
-<button type="button" class="mini-btn red" onclick="respondToPriceProposal('${o.id}', 'rejected')">${t('rejectOfferBtn')}</button>
-</div>` : ''}
-</div>`;
-}).join('')}
 </div>` : '';
 
-const threadsMap = new Map();
-myMsgs.forEach(m => {
-const sender = (m.sender_email || '').trim().toLowerCase();
-const recip = (m.recipient_email || '').trim().toLowerCase();
-const partnerEmail = sender === me ? (recip || ADMIN_EMAIL.toLowerCase()) : sender;
-const listingKey = m.listing_id ? String(m.listing_id) : 'general';
-const key = `${partnerEmail}__${listingKey}`;
-if (!threadsMap.has(key)) {
-const partnerName = sender === me
-? getFirstNameOrNick('', partnerEmail)
-: getFirstNameOrNick(m.sender_name, partnerEmail);
-threadsMap.set(key, {
-key,
-partnerEmail,
-partnerName,
-listingId: m.listing_id || '',
-listingTitle: m.listing_title || 'PlacoMarkt',
-messages: []
-});
-}
-threadsMap.get(key).messages.push(m);
-});
+const threadsHtml = threadsList.length
+? threadsList.map((th, idx) => {
+const safePartnerEmail = String(th.partnerEmail || '').replace(/'/g, '');
+const safeListingId = String(th.listingId || '').replace(/'/g, '');
+const safeTitle = String(th.listingTitle || '').replace(/'/g, '');
+const safeKey = String(th.key || '').replace(/'/g, '');
+const isChecked = selectedThreadKeysForDelete.includes(safeKey);
 
-threadsMap.forEach(th => {
-th.messages.sort((a, b) => getMessageTimestampMs(a) - getMessageTimestampMs(b));
-});
-
-const threadsHtml = Array.from(threadsMap.values()).map(th => {
-const runs = [];
-th.messages.forEach(m => {
-const isOut = (m.sender_email || '').trim().toLowerCase() === me;
-const prevRun = runs[runs.length - 1];
-if (prevRun && prevRun.isOut === isOut) {
-prevRun.items.push(m);
-} else {
-runs.push({ isOut, items: [m] });
-}
-});
-
-const bubblesHtml = runs.map(run => {
-const authorLabel = run.isOut
-? `${t('youLabel')} (${getFirstNameOrNick(currentUser.name, currentUser.email)}) &rarr; ${th.partnerName}`
-: `${th.partnerName} &rarr; ${t('youLabel')}`;
-const runIdsCsv = run.items.map(x => String(x.id)).join(',');
-const batchLabel = currentLang === 'PL'
-? `Usuń grupę (${run.items.length})`
-: `Verwijder groep (${run.items.length})`;
-
-const itemsHtml = run.items.map(m => {
-const timeStr = formatMessageTime(m);
+const streamHtml = th.msgs.map((m, mIdx) => {
+const timeStr = m.created_at ? new Date(m.created_at).toLocaleString(currentLang === 'PL' ? 'pl-PL' : 'nl-NL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+const safeMsgId = m.id !== undefined && m.id !== null ? String(m.id).replace(/'/g, '') : '';
 return `
+<div class="sms-row ${m.isOutgoing ? 'outgoing' : 'incoming'}">
+<div class="sms-direction-label">
+<span>${m.isOutgoing ? t('youLabel') : (m.sender_name || th.partnerLabel)}</span>
+${timeStr ? `<span>${timeStr}</span>` : ''}
+</div>
 <div class="sms-bubble">${m.tresc || ''}</div>
 <div class="sms-actions-row">
-${timeStr ? `<span>${timeStr}</span>` : ''}
-<button type="button" class="sms-del-link" onclick="deleteInboxMessage('${String(m.id).replace(/'/g, '')}')">${t('delBtn')}</button>
-</div>`;
-}).join('');
-
-return `
-<div class="sms-row ${run.isOut ? 'outgoing' : 'incoming'}">
-<div class="sms-direction-label">
-<span>${authorLabel}</span>
-${run.items.length > 1
-? `<button type="button" class="sms-del-link" onclick="deleteMessageRun('${runIdsCsv.replace(/'/g, '')}')">${batchLabel}</button>`
-: ''}
+<button type="button" class="sms-del-link" onclick="deleteSingleInboxMessageRow('${safeMsgId}', ${mIdx}, '${safePartnerEmail}', '${safeListingId}')">${t('delBtn')}</button>
 </div>
-${itemsHtml}
 </div>`;
 }).join('');
 
 return `
-<div class="thread-box">
+<div class="thread-box ${isChecked ? 'selected-for-delete' : ''}">
 <div class="thread-header">
 <div>
-<strong>${th.listingTitle}</strong>
-<div style="font-size:12px;color:var(--muted)">${th.partnerName} (${th.partnerEmail})</div>
+<label class="thread-partner-select">
+<input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectThreadForDelete('${safeKey}', this.checked)" />
+<strong>${th.partnerLabel}</strong>
+</label>
+${th.listingTitle ? `<div style="font-size:12px;color:var(--muted);margin-left:24px">${th.listingTitle}</div>` : ''}
 </div>
-<span style="font-size:11px;font-weight:700;color:var(--muted)">${th.messages.length}</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="mini-btn red" onclick="deleteConversationWithPartner('${safePartnerEmail}', '${safeListingId}')">${t('delConvBtn')}</button>
 </div>
-<div class="sms-stream">${bubblesHtml}</div>
+</div>
+<div class="sms-stream">${streamHtml}</div>
 <div class="sms-compose-row">
-<textarea id="threadInput_${th.key}" rows="2" placeholder="${t('replyPh')}"></textarea>
-<button type="button" class="mini-btn blue" onclick="sendThreadMessage('${th.key}', '${th.partnerEmail.replace(/'/g, '')}', '${String(th.listingTitle).replace(/'/g, '')}', '${String(th.listingId).replace(/'/g, '')}')">${t('sendReplyBtn')}</button>
+<textarea id="threadReplyInput_${idx}" rows="2" placeholder="${t('replyPh')}"></textarea>
+<button type="button" class="mini-btn blue" onclick="sendThreadReply(${idx}, '${safePartnerEmail}', '${safeListingId}', '${safeTitle}')">${t('sendReplyBtn')}</button>
 </div>
 </div>`;
-}).join('');
+}).join('')
+: `<div class="admin-row"><span>${t('msgsLabel')}: 0</span></div>`;
 
-rightHtml = `
-<h3 style="margin-bottom:12px">${t('msgsLabel')} (${myMsgs.length + myOffers.length})</h3>
-${offersHtml}
-${threadsHtml || (!myOffers.length ? `<p style="color:var(--muted)">${t('msgsLabel')}: 0</p>` : '')}`;
+rightHtml = bulkBarHtml + threadsHtml;
+} else if (hubTopTab === 'buy') {
+rightHtml = `<div class="admin-row"><span>${t('tabFav')}: ${favoriteIds.length}</span><button type="button" class="mini-btn blue" onclick="closeModal('accountModal');setMode('favorites')">${t('tabFav')}</button></div>`;
 } else {
 rightHtml = `
+<div class="twofa-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<div><strong>${displayNick}</strong><div style="font-size:12px;color:var(--muted)">${currentUser.email}</div></div>
+<button type="button" class="mini-btn red" onclick="logoutUser()">${t('logout')}</button>
+</div>
+</div>
 <div class="set-section">
-<h4>${displayNick}</h4>
-<div class="form-row-2">
-<input type="text" id="accEditName" value="${displayNick}" />
-<button type="button" class="mini-btn blue" onclick="saveAccountProfile()">${t('saveBtn')}</button>
+<h4>${t('addAlias')}</h4>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input type="text" id="profNameInput" value="${displayNick}" style="flex:1;min-width:180px;padding:8px 10px;border-radius:7px;border:1px solid var(--border);background:var(--input-bg);color:var(--text)" />
+<button type="button" class="mini-btn green" onclick="saveProfileDetails()">${t('saveBtn')}</button>
 </div>
 </div>
 <div class="set-section">
 <h4>${t('changePassTitle')}</h4>
-<div class="form-row-2">
-<input type="password" id="accNewPass" placeholder="${t('newPassPh')}" />
-<button type="button" class="mini-btn" onclick="changeAccountPassword()">${t('changeBtn')}</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input type="password" id="newPassInput" placeholder="${t('newPassPh')}" style="flex:1;min-width:180px;padding:8px 10px;border-radius:7px;border:1px solid var(--border);background:var(--input-bg);color:var(--text)" />
+<button type="button" class="mini-btn blue" onclick="changeUserPassword()">${t('changeBtn')}</button>
 </div>
 </div>
 <div class="suspend-zone-box">
-<h4>${t('suspendAccountTitle')}</h4>
-<p style="font-size:12px;color:var(--muted);margin:6px 0 10px">${t('suspendAccountDesc')}</p>
-<button type="button" class="mini-btn amber" onclick="suspendCurrentUserAccount()">${t('suspendAccountBtn')}</button>
+<h4 style="color:#92400e;margin-bottom:6px">${t('suspendAccountTitle')}</h4>
+<p style="font-size:12px;color:var(--muted);margin-bottom:10px">${t('suspendAccountDesc')}</p>
+<button type="button" class="mini-btn amber" onclick="suspendCurrentAccount()">${t('suspendAccountBtn')}</button>
 </div>`;
 }
 
@@ -4980,149 +4935,275 @@ body.innerHTML = `
 <div class="hub-shell">
 <div class="hub-sidebar">
 <div>
-<strong>${displayNick}</strong>
-<div style="font-size:12px;color:var(--muted);margin-bottom:10px">${currentUser.email}</div>
-<button type="button" class="hub-nav-link" onclick="closeModal('accountModal');openAddModal()">${t('add')}</button>
-<button type="button" class="hub-nav-link" onclick="closeModal('accountModal');setMode('favorites')">${t('tabFav')} (${favoriteIds.length})</button>
-<button type="button" class="hub-nav-link" onclick="closeModal('accountModal');openSettings()">&#9881;&#65039; ${t('settingsTitle')}</button>
+<div class="mega-avatar">${initial}</div>
+<div style="font-size:17px;font-weight:800">${t('hello')} ${displayNick}!</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:12px">${currentUser.email}</div>
+<button type="button" class="hub-nav-link" onclick="hubTopTab='sell';renderAccountModal()">${t('myAds')} (${myAds.length})</button>
+<button type="button" class="hub-nav-link" onclick="hubTopTab='messages';renderAccountModal()">${t('msgsLabel')} (${threadsList.length})</button>
+<button type="button" class="hub-nav-link" onclick="hubTopTab='buy';renderAccountModal()">${t('tabFav')} (${favoriteIds.length})</button>
+<button type="button" class="hub-nav-link" onclick="hubTopTab='account';renderAccountModal()">${t('account')}</button>
 </div>
-<button type="button" class="mini-btn red" onclick="logoutUser()">${t('logout')}</button>
+<button type="button" class="mini-btn" style="width:100%" onclick="closeModal('accountModal');openSettings()">&#9881;&#65039; ${t('settingsTitle')}</button>
 </div>
 <div>
 <div class="hub-top-tabs">
-<button type="button" class="hub-top-tab ${hubTopTab === 'sell' ? 'active' : ''}" onclick="hubTopTab='sell';renderAccountModal()">${t('myAds')}</button>
-<button type="button" class="hub-top-tab ${hubTopTab === 'messages' ? 'active' : ''}" onclick="hubTopTab='messages';renderAccountModal()">${t('msgsLabel')} (${myMsgs.length + pendingOffersCount})</button>
-<button type="button" class="hub-top-tab ${hubTopTab === 'account' ? 'active' : ''}" onclick="hubTopTab='account';renderAccountModal()">${t('account')}</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'sell' ? 'active' : ''}" onclick="hubTopTab='sell';renderAccountModal()">${t('megaSell')}</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'messages' ? 'active' : ''}" onclick="hubTopTab='messages';renderAccountModal()">${t('msgsLabel')}</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'buy' ? 'active' : ''}" onclick="hubTopTab='buy';renderAccountModal()">${t('megaBuy')}</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'account' ? 'active' : ''}" onclick="hubTopTab='account';renderAccountModal()">${t('megaAccount')}</button>
 </div>
 ${rightHtml}
 </div>
 </div>`;
 }
 
-async function submitAccountLogin(e) {
+async function sendThreadReply(threadIdx, partnerEmail, listingId, listingTitle) {
+if (!currentUser || !currentUser.email) { openFullAccountModal('account'); return; }
+const ta = document.getElementById(`threadReplyInput_${threadIdx}`);
+const txt = (ta?.value || '').trim();
+if (!txt) return;
+const recipient = (partnerEmail || '').trim().toLowerCase() || ADMIN_EMAIL.toLowerCase();
+const msgRow = {
+listing_id: listingId || '',
+listing_title: listingTitle || '',
+sender_email: currentUser.email.toLowerCase(),
+sender_name: getFirstNameOrNick(currentUser.name, currentUser.email),
+recipient_email: recipient,
+tresc: txt,
+seller_notified: true,
+sender_confirmed: true
+};
+let saved = { id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), ...msgRow, created_at: new Date().toISOString() };
+let dbSaved = false;
+let dbErrMsg = '';
+if (sb) {
+try {
+const { data, error } = await sb.from(SUPABASE_TABLE_WIADOMOSCI).insert([msgRow]).select();
+if (error) dbErrMsg = error.message || error.code || 'Błąd zapisu';
+else {
+dbSaved = true;
+if (Array.isArray(data) && data[0]) saved = data[0];
+}
+} catch (e) {
+dbErrMsg = e?.message || 'Błąd sieci';
+}
+}
+userMessagesDb.unshift(saved);
+saveUserMessagesLocal();
+if (ta) ta.value = '';
+updateAccountButton();
+renderAccountModal();
+if (!dbSaved) {
+alert(`Wiadomość zapisana lokalnie (${dbErrMsg || 'brak zapisu w bazie Supabase'}).`);
+}
+}
+
+async function deleteMessagesMatchingInSupabase(msgList = []) {
+if (!sb || !Array.isArray(msgList) || !msgList.length) return { ok: true, error: null };
+const numericOrUuidIds = msgList
+.map(m => m.id)
+.filter(id => id !== undefined && id !== null && String(id).trim() !== '' && !String(id).startsWith('msg-'));
+
+if (numericOrUuidIds.length) {
+const { error } = await sb.from(SUPABASE_TABLE_WIADOMOSCI).delete().in('id', numericOrUuidIds);
+if (error) return { ok: false, error };
+}
+
+for (const m of msgList) {
+if (m.id !== undefined && m.id !== null && !String(m.id).startsWith('msg-')) continue;
+if (m.sender_email && m.recipient_email && m.tresc) {
+const { error } = await sb
+.from(SUPABASE_TABLE_WIADOMOSCI)
+.delete()
+.eq('sender_email', m.sender_email)
+.eq('recipient_email', m.recipient_email)
+.eq('tresc', m.tresc);
+if (error) return { ok: false, error };
+}
+}
+return { ok: true, error: null };
+}
+
+async function deleteSingleInboxMessageRow(msgId, rowIdx, partnerEmail = '', listingId = '') {
+if (!confirm(t('confirmDelMsg'))) return;
+const meEmail = (currentUser?.email || '').toLowerCase();
+
+const visibleMsgs = userMessagesDb.filter(m => {
+if (isMessageMarkedDeleted(m)) return false;
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+if (s === meEmail || r === meEmail) return true;
+if (!r && m.listing_id) {
+const foundItem = Object.values(listingsData).flat().find(x => String(x.id) === String(m.listing_id));
+return foundItem && isListingOwnedByMe(foundItem);
+}
+return false;
+});
+
+const matchedThreadMsgs = partnerEmail || listingId
+? visibleMsgs.filter(m => {
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+const p = isOutgoingMsg(m, meEmail) ? (r || ADMIN_EMAIL.toLowerCase()) : (s || ADMIN_EMAIL.toLowerCase());
+return p === String(partnerEmail || '').toLowerCase() && String(m.listing_id || '') === String(listingId || '');
+}).sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0))
+: visibleMsgs;
+
+const targetMsg = msgId
+? (userMessagesDb.find(m => String(m.id) === String(msgId)) || matchedThreadMsgs[rowIdx])
+: matchedThreadMsgs[rowIdx];
+
+if (targetMsg) {
+const res = await deleteMessagesMatchingInSupabase([targetMsg]);
+if (!res.ok) {
+alert('Nie udało się usunąć wiadomości w bazie: ' + (res.error?.message || res.error));
+return;
+}
+markMessageDeletedKey(targetMsg);
+userMessagesDb = userMessagesDb.filter(m => m !== targetMsg && String(m.id || '') !== String(targetMsg.id || ''));
+} else if (msgId) {
+if (sb && !String(msgId).startsWith('msg-')) {
+const { error } = await sb.from(SUPABASE_TABLE_WIADOMOSCI).delete().eq('id', msgId);
+if (error) {
+alert('Nie udało się usunąć wiadomości w bazie: ' + (error.message || error));
+return;
+}
+}
+deletedMessageKeys.push(`id:${String(msgId)}`);
+userMessagesDb = userMessagesDb.filter(m => String(m.id) !== String(msgId));
+}
+
+saveUserMessagesLocal();
+updateAccountButton();
+renderAccountModal();
+}
+
+function isOutgoingMsg(m, meEmail) {
+return (m.sender_email || '').trim().toLowerCase() === meEmail;
+}
+
+async function deleteConversationWithPartner(partnerEmail, listingId = '') {
+const meEmail = (currentUser?.email || '').toLowerCase();
+const pLow = String(partnerEmail || '').trim().toLowerCase();
+const lStr = String(listingId || '');
+
+const toDelete = userMessagesDb.filter(m => {
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+const involvesMe = (s === meEmail || r === meEmail);
+if (!involvesMe) return false;
+const p = isOutgoingMsg(m, meEmail) ? (r || ADMIN_EMAIL.toLowerCase()) : (s || ADMIN_EMAIL.toLowerCase());
+return p === pLow && String(m.listing_id || '') === lStr;
+});
+
+if (!toDelete.length) return;
+if (!confirm(`${t('delConvBtn')} (${toDelete.length})?`)) return;
+
+const res = await deleteMessagesMatchingInSupabase(toDelete);
+if (!res.ok) {
+alert('Nie udało się usunąć rozmowy w bazie: ' + (res.error?.message || res.error));
+return;
+}
+
+toDelete.forEach(m => markMessageDeletedKey(m));
+const toDeleteSet = new Set(toDelete);
+userMessagesDb = userMessagesDb.filter(m => !toDeleteSet.has(m));
+selectedThreadKeysForDelete = selectedThreadKeysForDelete.filter(k => k !== `${pLow || partnerEmail}__${lStr || 'general'}`);
+
+saveUserMessagesLocal();
+updateAccountButton();
+renderAccountModal();
+}
+
+async function deleteSelectedConversations() {
+if (!selectedThreadKeysForDelete.length) return;
+const meEmail = (currentUser?.email || '').toLowerCase();
+
+const toDelete = userMessagesDb.filter(m => {
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+const involvesMe = (s === meEmail || r === meEmail);
+if (!involvesMe) return false;
+const p = isOutgoingMsg(m, meEmail) ? (r || ADMIN_EMAIL.toLowerCase()) : (s || ADMIN_EMAIL.toLowerCase());
+const key = `${p || ''}__${String(m.listing_id || 'general')}`;
+return selectedThreadKeysForDelete.includes(key);
+});
+
+if (!toDelete.length) {
+selectedThreadKeysForDelete = [];
+renderAccountModal();
+return;
+}
+
+if (!confirm(`${t('delSelectedPartnersBtn')} (${toDelete.length})?`)) return;
+
+const res = await deleteMessagesMatchingInSupabase(toDelete);
+if (!res.ok) {
+alert('Nie udało się usunąć zaznaczonych rozmów w bazie: ' + (res.error?.message || res.error));
+return;
+}
+
+toDelete.forEach(m => markMessageDeletedKey(m));
+const toDeleteSet = new Set(toDelete);
+userMessagesDb = userMessagesDb.filter(m => !toDeleteSet.has(m));
+selectedThreadKeysForDelete = [];
+
+saveUserMessagesLocal();
+updateAccountButton();
+renderAccountModal();
+}
+
+async function loginAccount(e) {
 e.preventDefault();
 const email = document.getElementById('loginEmail').value.trim().toLowerCase();
 const pass = document.getElementById('loginPass').value;
-const rememberCb = document.getElementById('rememberPassCb');
-if (rememberCb && rememberCb.checked) {
-try {
-localStorage.setItem('placomarkt_remember_email', email);
-localStorage.setItem('placomarkt_remember_pass', pass);
-} catch (err) {}
-} else {
-try {
-localStorage.removeItem('placomarkt_remember_email');
-localStorage.removeItem('placomarkt_remember_pass');
-} catch (err) {}
-}
-
 const ban = isUserBanned(email);
-if (ban) {
-alert(`Konto jest zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`);
-return;
-}
+if (ban) { alert(`Konto jest zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); return; }
 
-if (sb && sb.auth) {
-try {
+if (sb) {
 const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-if (error) {
-alert('Błąd logowania: ' + error.message);
-return;
-}
-if (data?.user) {
+if (!error && data?.user) {
 applySupabaseAuthUser(data.user);
 closeModal('accountModal');
-syncFromSupabase();
-return;
-}
-} catch (err) {
-alert('Błąd logowania: ' + (err?.message || err));
+await syncFromSupabase();
 return;
 }
 }
 
-const existing = registeredUsers.find(u => (u.email || '').toLowerCase() === email);
-if (existing && existing.password && existing.password !== pass) {
-alert('Nieprawidłowe hasło.');
-return;
-}
-const shortNick = getFirstNameOrNick(existing?.name, email);
-if (existing?.status === 'suspended') {
+const found = registeredUsers.find(u => (u.email || '').toLowerCase() === email);
+if (found) {
+if (found.password && found.password !== pass) { alert('Nieprawidłowe hasło.'); return; }
+const wasSuspended = found.status === 'suspended';
+if (wasSuspended) {
 setUserSuspendedState(email, false);
 }
-currentUser = {
-id: existing?.id || ('u-' + Date.now()),
-name: shortNick,
-email,
-phone: existing?.phone || '',
-country: existing?.country || currentCountry,
-status: 'active',
-isPremium: Boolean(existing?.isPremium || ADMIN_EMAILS.includes(email)),
-isAdmin: Boolean(existing?.isAdmin || ADMIN_EMAILS.includes(email))
-};
-if (!existing) {
-registeredUsers.push({ ...currentUser, password: pass, status: 'active', bannedUntil: null, banReason: '' });
-saveUsersDb();
-}
+currentUser = { ...found, status: 'active', name: getFirstNameOrNick(found.name, found.email), isAdmin: Boolean(found.isAdmin || ADMIN_EMAILS.includes(email)) };
 try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (err) {}
 updateAccountButton();
 closeModal('accountModal');
 renderCountryUI();
+return;
+}
+alert('Nieprawidłowy e-mail lub hasło.');
 }
 
-async function submitAccountRegister(e) {
+async function registerAccount(e) {
 e.preventDefault();
-const rawName = document.getElementById('regName').value.trim();
-const email = document.getElementById('regEmail').value.trim().toLowerCase();
-const pass = document.getElementById('regPass').value;
-const shortNick = getFirstNameOrNick(rawName, email);
-
+const name = getFirstNameOrNick(document.getElementById('regName')?.value || '', '');
+const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+const pass = document.getElementById('loginPass').value;
 const ban = isUserBanned(email);
-if (ban) {
-alert(`Ten adres e-mail jest zablokowany (${ban.banReason || 'Naruszenie regulaminu'}).`);
-return;
+if (ban) { alert(`Konto jest zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); return; }
+if (sb) {
+const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name } } });
+if (error) { alert('Błąd rejestracji: ' + error.message); return; }
+if (data?.user) applySupabaseAuthUser(data.user);
 }
-
-if (sb && sb.auth) {
-try {
-const { data, error } = await sb.auth.signUp({
-email,
-password: pass,
-options: { data: { name: shortNick, display_name: shortNick } }
-});
-if (error) {
-alert('Błąd rejestracji: ' + error.message);
-return;
-}
-if (data?.user && data?.session) {
-applySupabaseAuthUser(data.user);
-closeModal('accountModal');
-syncFromSupabase();
-return;
-} else {
-alert('Konto utworzone. Potwierdź adres e-mail, jeśli wymagane, a następnie zaloguj się.');
-authModalTab = 'login';
-renderAccountModal();
-return;
-}
-} catch (err) {
-alert('Błąd rejestracji: ' + (err?.message || err));
-return;
-}
-}
-
-currentUser = {
-id: 'u-' + Date.now(),
-name: shortNick,
-email,
-phone: '',
-country: currentCountry,
-status: 'active',
-isPremium: ADMIN_EMAILS.includes(email),
-isAdmin: ADMIN_EMAILS.includes(email)
-};
-registeredUsers.push({ ...currentUser, password: pass, status: 'active', bannedUntil: null, banReason: '' });
+const newUser = { id: 'u-' + Date.now(), name, email, password: pass, phone: '', country: currentCountry, status: 'active', isPremium: false, isAdmin: ADMIN_EMAILS.includes(email) };
+const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === email);
+if (idx >= 0) registeredUsers[idx] = newUser; else registeredUsers.push(newUser);
 saveUsersDb();
+currentUser = { ...newUser };
 try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (err) {}
 updateAccountButton();
 closeModal('accountModal');
@@ -5130,128 +5211,78 @@ renderCountryUI();
 }
 
 async function loginWithGoogle() {
-if (!sb || !sb.auth) {
-alert('Logowanie Google wymaga aktywnego Supabase Auth.');
-return;
+if (sb) {
+const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
+if (!error) return;
 }
-try {
-const { error } = await sb.auth.signInWithOAuth({
-provider: 'google',
-options: { redirectTo: window.location.origin + window.location.pathname }
-});
-if (error) alert('Błąd logowania Google: ' + error.message);
-} catch (err) {
-alert('Błąd logowania Google: ' + (err?.message || err));
-}
+alert('Logowanie Google wymaga konfiguracji OAuth w Supabase.');
 }
 
-function saveAccountProfile() {
+async function logoutUser() {
+if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+currentUser = null;
+try { localStorage.removeItem('placomarkt_user'); } catch (e) {}
+closeHeaderMenus();
+closeModal('accountModal');
+updateAccountButton();
+renderCountryUI();
+}
+
+function saveProfileDetails() {
 if (!currentUser) return;
-const rawNewName = document.getElementById('accEditName').value.trim();
-if (!rawNewName) return;
-const shortName = getFirstNameOrNick(rawNewName, currentUser.email);
-currentUser.name = shortName;
+const nextName = getFirstNameOrNick(document.getElementById('profNameInput')?.value || '', currentUser.email);
+currentUser.name = nextName;
 try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
 const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === (currentUser.email || '').toLowerCase());
-if (idx >= 0) {
-registeredUsers[idx].name = shortName;
-saveUsersDb();
-}
-if (sb) {
-sb.from('profiles').upsert([{
-id: currentUser.id, email: currentUser.email, name: shortName,
-country: currentUser.country || currentCountry, status: 'active', is_admin: Boolean(currentUser.isAdmin)
-}], { onConflict: 'email' }).then(() => {}).catch(() => {});
+if (idx >= 0) { registeredUsers[idx].name = nextName; saveUsersDb(); }
+if (sb && currentUser.email) {
+sb.from('profiles').update({ name: nextName }).eq('email', currentUser.email.toLowerCase()).then(() => {}).catch(() => {});
 }
 updateAccountButton();
 renderAccountModal();
 }
 
-async function changeAccountPassword() {
-const newPass = (document.getElementById('accNewPass')?.value || '').trim();
-if (newPass.length < 4) return;
-if (sb && sb.auth) {
-const { error } = await sb.auth.updateUser({ password: newPass });
+async function changeUserPassword() {
+if (!currentUser) return;
+const nextPass = (document.getElementById('newPassInput')?.value || '').trim();
+if (nextPass.length < 4) return;
+if (sb) {
+const { error } = await sb.auth.updateUser({ password: nextPass });
 if (error) { alert('Błąd zmiany hasła: ' + error.message); return; }
 }
-if (currentUser) {
 const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === (currentUser.email || '').toLowerCase());
-if (idx >= 0) { registeredUsers[idx].password = newPass; saveUsersDb(); }
-}
+if (idx >= 0) { registeredUsers[idx].password = nextPass; saveUsersDb(); }
+document.getElementById('newPassInput').value = '';
 alert('Hasło zostało zmienione.');
 }
 
-async function suspendCurrentUserAccount() {
+async function suspendCurrentAccount() {
 if (!currentUser || !currentUser.email) return;
-const ok = confirm(t('suspendAccountDesc'));
-if (!ok) return;
-setUserSuspendedState(currentUser.email, true);
+if (!confirm(t('suspendAccountDesc'))) return;
+const emailLow = currentUser.email.toLowerCase();
+setUserSuspendedState(emailLow, true);
 if (sb) {
 try {
-await sb.from('profiles').update({ status: 'suspended' }).eq('email', currentUser.email.toLowerCase());
+await sb.from('profiles').update({ status: 'suspended' }).eq('email', emailLow);
+await sb.auth.signOut();
 } catch (e) {}
-}
-await logoutUser();
-alert(currentLang === 'PL'
-? 'Konto zostało tymczasowo zawieszone, a Twoje ogłoszenia ukryte. Ponowne zalogowanie przywróci konto.'
-: 'Je account is tijdelijk opgeschort en je advertenties zijn verborgen. Opnieuw inloggen herstelt je account.');
-}
-
-async function logoutUser() {
-closeHeaderMenus();
-if (sb && sb.auth) {
-try { await sb.auth.signOut(); } catch (e) {}
 }
 currentUser = null;
 try { localStorage.removeItem('placomarkt_user'); } catch (e) {}
+closeHeaderMenus();
+closeModal('accountModal');
 updateAccountButton();
 renderCountryUI();
-closeModal('accountModal');
-}
-
-function openSettings() {
-closeHeaderMenus();
-setSettingsFolder(activeSettingsFolder || 'locale');
-document.getElementById('settingsModal').classList.add('open');
-}
-
-function toggleSettingPref(key, val) {
-userPrefs[key] = Boolean(val);
-savePrefs();
-if (key === 'darkMode') document.body.classList.toggle('dark-mode', Boolean(val));
-}
-
-function setDefaultCityPref(val) {
-userPrefs['defaultCity' + currentCountry] = val;
-savePrefs();
-document.getElementById('cityInput').value = val;
-renderListings();
-}
-
-function exportUserData() {
-const blob = new Blob([JSON.stringify({
-country: currentCountry, lang: currentLang, scene: activeScene, bannerPreset, customBannerText,
-prefs: userPrefs, favorites: favoriteIds, user: currentUser
-}, null, 2)], { type: 'application/json' });
-const a = document.createElement('a');
-a.href = URL.createObjectURL(blob);
-a.download = 'placomarkt-backup.json';
-a.click();
-}
-
-function resetLocalStorageData() {
-if (!confirm('Zresetować ustawienia lokalne?')) return;
-localStorage.clear();
-location.reload();
 }
 
 async function openAdminPanel() {
 if (!hasAdminPermission()) { alert('Brak uprawnień administratora.'); return; }
+closeHeaderMenus();
+await fetchAllSupabaseUsersForAdmin();
 renderAdminScenePicker();
 renderAdminBannerControls();
-document.getElementById('adminModal').classList.add('open');
-await fetchAllSupabaseUsersForAdmin();
 renderAdminPanel();
+document.getElementById('adminModal').classList.add('open');
 }
 
 function setAdminTab(tab) {
@@ -5264,99 +5295,71 @@ renderAdminPanel();
 }
 
 function renderAdminPanel() {
-const allList = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).map(x => ({ ...x, _country: c })));
-const activeBannedUsers = registeredUsers.filter(u => isUserBanned(u.email));
+if (!hasAdminPermission()) return;
+renderAdminScenePicker();
+renderAdminBannerControls();
+const allItems = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).map(item => ({ ...item, _country: c })));
+const bannedUsers = registeredUsers.filter(u => isUserBanned(u.email));
 document.getElementById('adminStats').innerHTML = `
-<div class="stat-card"><span>Ogłoszenia</span><strong>${allList.length}</strong></div>
+<div class="stat-card"><span>Ogłoszenia</span><strong>${allItems.length}</strong></div>
 <div class="stat-card"><span>Użytkownicy</span><strong>${registeredUsers.length}</strong></div>
-<div class="stat-card"><span>Zbanowani</span><strong>${activeBannedUsers.length}</strong></div>
+<div class="stat-card"><span>Zbanowani</span><strong>${bannedUsers.length}</strong></div>
 <div class="stat-card"><span>Zgłoszenia</span><strong>${adminMessages.length}</strong></div>`;
-
 const body = document.getElementById('adminBody');
+
 if (activeAdminTab === 'listings') {
-body.innerHTML = `<div class="admin-list">${allList.map(item => `
+body.innerHTML = `<div class="admin-list">${allItems.map(item => `
 <div class="admin-row">
-<div>
-<strong>${item.title}</strong> (${item._country}) &bull; ${formatPrice(item.price, item.type === 'free')}
-<div>${getHonestyBadgeHtml(getSellerRatingStats(item), Boolean(item.pirateFlag))}</div>
-</div>
+<div><strong>${item.title}</strong> <span style="font-size:11px;color:var(--muted)">[${item._country}]</span><div style="font-size:12px;color:var(--muted)">${item.sellerName} &bull; ${formatPrice(item.price, item.type === 'free')}</div></div>
 <div class="admin-row-actions">
-<button type="button" class="mini-btn gold" onclick="toggleListingFlag('${item._country}', '${item.id}', 'top')">TOP</button>
-<button type="button" class="mini-btn amber" onclick="toggleListingFlag('${item._country}', '${item.id}', 'hasSubscription')">SUB</button>
-<button type="button" class="mini-btn dark" onclick="toggleListingFlag('${item._country}', '${item.id}', 'pirateFlag')">PIRAT</button>
-<button type="button" class="mini-btn blue" onclick="closeModal('adminModal');openAddModal('${item._country}', '${item.id}')">${t('editBtn')}</button>
+<button type="button" class="mini-btn gold" onclick="adminToggleFlag('${item._country}', '${item.id}', 'top')">TOP</button>
+<button type="button" class="mini-btn amber" onclick="adminToggleFlag('${item._country}', '${item.id}', 'hasSubscription')">${t('badgeSub')}</button>
+<button type="button" class="mini-btn dark" onclick="adminToggleFlag('${item._country}', '${item.id}', 'pirateFlag')">PIRAT</button>
 <button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${item._country}', '${item.id}')">${t('delBtn')}</button>
 </div>
 </div>`).join('')}</div>`;
 } else if (activeAdminTab === 'users') {
 body.innerHTML = `<div class="admin-list">${registeredUsers.map(u => {
 const ban = isUserBanned(u.email);
-const suspended = isUserSuspended(u.email);
-const isRootAdmin = (u.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
-return `
-<div class="admin-row">
+const isMainAdmin = (u.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+return `<div class="admin-row">
 <div>
-<strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email || '—'})
-<div style="font-size:12px;color:var(--muted)">
-${ban ? `<span style="color:var(--red);font-weight:700">Zbanowany do: ${new Date(ban.bannedUntil).toLocaleString()} (${ban.banReason || ''})</span>`
-: suspended ? `<span style="color:#b45309;font-weight:700">Zawieszone przez użytkownika</span>`
-: `<span style="color:var(--green);font-weight:700">Aktywne</span>`}
-</div>
+<strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email})
+<div style="font-size:12px;color:var(--muted)">Status: ${ban ? `Zablokowany (${ban.banReason || 'blokada'})` : (u.status === 'suspended' ? 'Zawieszony' : 'Aktywny')}</div>
 </div>
 <div class="admin-row-actions">
-${isRootAdmin ? `<span style="font-size:12px;color:var(--muted)">Konto główne admina</span>` : `
+${isMainAdmin ? '<span style="font-size:12px;color:var(--muted)">Admin</span>' : `
 <select id="banDuration-${u.id}">
 <option value="1h">1 godzina</option>
 <option value="2h">2 godziny</option>
 <option value="168h">7 dni</option>
 <option value="336h">14 dni</option>
 <option value="720h">30 dni</option>
-<option value="none">Odblokuj</option>
+<option value="none">Odblokuj konto</option>
 <option value="permanent">Usuń konto na stałe</option>
 </select>
-<button type="button" class="mini-btn red" onclick="applyUserModerationChoice('${u.id}', '${(u.email || '').replace(/'/g, '')}')">Zastosuj</button>
+<button type="button" class="mini-btn red" onclick="applyUserModerationChoice('${u.id}', '${u.email}')">Zastosuj</button>
 `}
 </div>
 </div>`;
 }).join('')}</div>`;
 } else if (activeAdminTab === 'banned') {
-body.innerHTML = `<div class="admin-list">${activeBannedUsers.length ? activeBannedUsers.map(u => {
-const ban = isUserBanned(u.email);
-return `
-<div class="admin-row">
-<div>
-<strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email || '—'})
-<div style="font-size:12px;color:var(--red)">Do: ${new Date(ban.bannedUntil).toLocaleString()} &bull; Powód: ${ban.banReason || '—'}</div>
-</div>
-<div class="admin-row-actions">
-<button type="button" class="mini-btn green" onclick="unbanUser('${u.id}')">Odblokuj</button>
-</div>
-</div>`;
-}).join('') : '<p style="color:var(--muted)">Brak zbanowanych użytkowników.</p>'}</div>`;
+body.innerHTML = `<div class="admin-list">${bannedUsers.length
+? bannedUsers.map(u => `<div class="admin-row"><div><strong>${u.email}</strong><div style="font-size:12px;color:var(--muted)">${u.banReason || 'Blokada'}</div></div></div>`).join('')
+: '<div class="admin-row"><span>Brak zbanowanych użytkowników.</span></div>'}</div>`;
 } else if (activeAdminTab === 'ads') {
-body.innerHTML = `<div class="admin-list">${adSubmissions.length ? adSubmissions.map(a => `<div class="admin-row"><div><strong>${a.company}</strong> (${a.email})</div></div>`).join('') : '<p style="color:var(--muted)">Brak reklam.</p>'}</div>`;
+body.innerHTML = `<div class="admin-row"><span>Reklamy: ${adSubmissions.length}</span></div>`;
 } else {
-body.innerHTML = `<div class="admin-list">${adminMessages.length ? adminMessages.map(m => `<div class="admin-row"><div><strong>${m.subject}</strong> — ${m.text}</div></div>`).join('') : '<p style="color:var(--muted)">Brak zgłoszeń.</p>'}</div>`;
+body.innerHTML = `<div class="admin-list">${adminMessages.length
+? adminMessages.map(m => `<div class="admin-row"><div><strong>${m.sender_email}</strong><div>${m.tresc}</div></div></div>`).join('')
+: '<div class="admin-row"><span>Brak zgłoszeń.</span></div>'}</div>`;
 }
 }
 
-async function unbanUser(userId) {
-const idx = registeredUsers.findIndex(u => String(u.id) === String(userId));
-if (idx < 0) return;
-const targetEmail = (registeredUsers[idx].email || '').toLowerCase();
-await invokeDeleteUserEdgeFn({ userId: registeredUsers[idx].id, email: targetEmail, action: 'ban', duration: 'none' });
-registeredUsers[idx].bannedUntil = null;
-registeredUsers[idx].banReason = '';
-saveUsersDb();
-if (sb && targetEmail) {
-try { await sb.from('profiles').update({ banned_until: null, ban_reason: '', status: 'active' }).eq('email', targetEmail); } catch (e) {}
-}
-renderAdminPanel();
-}
-
-async function toggleListingFlag(country, id, flag) {
-const list = listingsData[country] || [];
-const item = list.find(x => String(x.id) === String(id));
+function adminToggleFlag(country, id, flag) {
+if (!hasAdminPermission()) return;
+const arr = listingsData[country] || [];
+const item = arr.find(x => String(x.id) === String(id));
 if (!item) return;
 item[flag] = !item[flag];
 if (!item.isPlaceholder) upsertLocalListing(country, item);
@@ -5365,102 +5368,161 @@ renderAdminPanel();
 }
 
 async function deleteListingByAuthorOrAdmin(country, id) {
-const list = listingsData[country] || [];
-const item = list.find(x => String(x.id) === String(id));
-const isAdmin = hasAdminPermission();
-const isOwner = item && isListingOwnedByMe(item);
-if (!item || item.isPlaceholder) { alert('Tego ogłoszenia nie można usunąć.'); return; }
-if (!isAdmin && !isOwner) { alert('Brak uprawnień do usunięcia tego ogłoszenia.'); return; }
-if (!confirm(currentLang === 'PL' ? 'Czy na pewno chcesz usunąć to ogłoszenie?' : 'Weet je zeker dat je deze advertentie wilt verwijderen?')) return;
+const arr = listingsData[country] || [];
+const item = arr.find(x => String(x.id) === String(id));
+if (!item || item.isPlaceholder) return;
+if (!isListingOwnedByMe(item) && !hasAdminPermission()) return;
+if (!confirm(`${t('delBtn')}: „${item.title}”?`)) return;
 
 const photosToDelete = collectListingPhotos(item);
-await deletePhotosFromStorage(photosToDelete);
 
-const strId = String(id);
-const numId = Number(id);
-const isNumericId = !Number.isNaN(numId) && String(numId) === strId;
+removeLocalListing(country, id);
+listingsData[country] = (listingsData[country] || []).filter(x => String(x.id) !== String(id));
+favoriteIds = favoriteIds.filter(x => String(x) !== String(id));
+persistFavoritesState();
 
 if (sb) {
 try {
-if (isNumericId) {
-const { error: e1 } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).delete().eq('id', numId);
-if (e1) {
-const { error: e2 } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).delete().eq('id', strId);
-if (e2) console.warn('Błąd usuwania wiersza ogłoszenia z bazy:', e2.message);
+const { error: delError } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).delete().eq('id', id);
+if (delError) {
+console.warn('Błąd usuwania ogłoszenia z bazy:', delError.message);
 }
-} else {
-const { error: eStr } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).delete().eq('id', strId);
-if (eStr) console.warn('Błąd usuwania wiersza ogłoszenia z bazy:', eStr.message);
-}
-} catch (e) {
-console.warn('Wyjątek podczas usuwania ogłoszenia z Supabase:', e);
-}
+} catch (e) {}
+await deletePhotosFromStorage(photosToDelete);
 }
 
-removeLocalListing(country, id);
-listingsData[country] = (listingsData[country] || []).filter(x => String(x.id) !== strId);
 renderCountryUI();
-if (document.getElementById('adminModal')?.classList.contains('open')) renderAdminPanel();
-if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal();
+if (document.getElementById('accountModal').classList.contains('open')) renderAccountModal();
+if (document.getElementById('adminModal').classList.contains('open')) renderAdminPanel();
 }
 
-function setMode(mode) { currentMode = mode; renderCountryUI(); }
-function resetFilters() {
-currentCategory = 'all'; currentSubcategory = 'all'; currentMode = 'all';
-document.getElementById('searchInput').value = '';
-document.getElementById('cityInput').value = userPrefs['defaultCity' + currentCountry] || '';
-document.getElementById('searchCatSelect').value = 'all';
+function openLegalModal(docKey = 'about') {
+const titles = {
+about: 'Over ons — PlacoMarkt.online',
+terms: 'Voorwaarden — PlacoMarkt.online',
+privacy: 'Privacy (AVG) — PlacoMarkt.online',
+dsa: 'DSA & Contact — PlacoMarkt.online'
+};
+const bodies = {
+about: `<h3>Over PlacoMarkt.online</h3><p>PlacoMarkt.online is een regionaal advertentieplatform voor particuliere en zakelijke aanbiedingen in Nederland en Polen.</p>`,
+terms: `<h3>Gebruiksvoorwaarden</h3><p>Gebruikers zijn zelf verantwoordelijk voor de inhoud van hun advertenties, prijzen en afspraken tussen koper en verkoper.</p>`,
+privacy: `<h3>Privacyverklaring (AVG / RODO)</h3><p>Wij verwerken uitsluitend gegevens die nodig zijn voor accountbeheer, advertenties en communicatie op het platform. Contact: adminplacomarkt@gmail.com.</p>`,
+dsa: `<h3>Digital Services Act (DSA) &amp; Contact</h3><p>Vragen, meldingen of verzoeken tot verwijdering kun je richten aan: <strong>adminplacomarkt@gmail.com</strong>.</p>`
+};
+document.getElementById('legalContent').innerHTML = `
+<button type="button" class="close-modal" onclick="closeModal('legalModal')">&times;</button>
+<div class="legal-doc-tabs">
+<button type="button" class="mini-btn ${docKey === 'about' ? 'blue' : ''}" onclick="openLegalModal('about')">${t('footerAbout')}</button>
+<button type="button" class="mini-btn ${docKey === 'terms' ? 'blue' : ''}" onclick="openLegalModal('terms')">${t('footerTerms')}</button>
+<button type="button" class="mini-btn ${docKey === 'privacy' ? 'blue' : ''}" onclick="openLegalModal('privacy')">${t('footerPrivacy')}</button>
+<button type="button" class="mini-btn ${docKey === 'dsa' ? 'blue' : ''}" onclick="openLegalModal('dsa')">${t('footerDsa')}</button>
+</div>
+<div class="legal-doc-body">${bodies[docKey] || bodies.about}</div>`;
+document.getElementById('legalModal').classList.add('open');
+}
+
+function openSettings() {
+closeHeaderMenus();
+setSettingsFolder(activeSettingsFolder);
+document.getElementById('settingsModal').classList.add('open');
+}
+
+function toggleSettingPref(key, val) {
+userPrefs[key] = val;
+savePrefs();
+if (key === 'darkMode') document.body.classList.toggle('dark-mode', Boolean(val));
+}
+
+function setDefaultCityPref(val) {
+userPrefs['defaultCity' + currentCountry] = val;
+savePrefs();
+document.getElementById('cityInput').value = val;
+renderListings();
+}
+
+function setLayoutView(view) {
+userPrefs.layoutView = view;
+savePrefs();
+document.getElementById('listingsGrid').classList.toggle('list-view', view === 'list');
+document.getElementById('subscribersGrid').classList.toggle('list-view', view === 'list');
+document.getElementById('btnViewGrid').classList.toggle('active', view === 'grid');
+document.getElementById('btnViewList').classList.toggle('active', view === 'list');
+}
+
+function setMode(m) {
+currentMode = m;
 renderCountryUI();
 }
-function quickSearch(term) { document.getElementById('searchInput').value = term; renderListings(); }
+
 function selectCategoryFromSearch(catId) {
-currentCategory = catId;
+currentCategory = catId || 'all';
 currentSubcategory = 'all';
 renderSubcategoryStrip();
 renderBreadcrumb();
 renderListings();
 }
-function setLayoutView(view) {
-userPrefs.layoutView = view; savePrefs();
-document.getElementById('btnViewGrid').classList.toggle('active', view === 'grid');
-document.getElementById('btnViewList').classList.toggle('active', view === 'list');
-document.getElementById('listingsGrid').classList.toggle('list-view', view === 'list');
-}
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-function openLegalModal(docKey = 'about') {
-const box = document.getElementById('legalContent');
-const tabs = [
-{ id: 'about', label: t('footerAbout') },
-{ id: 'terms', label: t('footerTerms') },
-{ id: 'privacy', label: t('footerPrivacy') },
-{ id: 'dsa', label: t('footerDsa') }
-];
-let bodyHtml = '';
-if (docKey === 'about') {
-bodyHtml = `<h3>${t('footerAbout')} — PlacoMarkt.online</h3><p>Platforma ogłoszeń lokalnych w Europie.</p>`;
-} else if (docKey === 'terms') {
-bodyHtml = `<h3>${t('footerTerms')}</h3><p>Ogłoszenia publikują bezpośrednio użytkownicy.</p>`;
-} else if (docKey === 'privacy') {
-bodyHtml = `<h3>${t('footerPrivacy')}</h3><p>Kontakt: adminplacomarkt@gmail.com</p>`;
-} else {
-bodyHtml = `<h3>${t('footerDsa')}</h3><p>Kontakt: adminplacomarkt@gmail.com</p>`;
+function quickSearch(term) {
+document.getElementById('searchInput').value = term;
+currentCategory = 'all';
+currentSubcategory = 'all';
+document.getElementById('searchCatSelect').value = 'all';
+renderSubcategoryStrip();
+renderBreadcrumb();
+renderListings();
 }
-box.innerHTML = `<button type="button" class="close-modal" onclick="closeModal('legalModal')">&times;</button><div class="legal-doc-tabs">${tabs.map(tb => `<button type="button" class="admin-tab ${tb.id === docKey ? 'active' : ''}" onclick="openLegalModal('${tb.id}')">${tb.label}</button>`).join('')}</div><div class="legal-doc-body">${bodyHtml}</div>`;
-document.getElementById('legalModal').classList.add('open');
+
+function resetFilters() {
+currentMode = 'all';
+currentCategory = 'all';
+currentSubcategory = 'all';
+document.getElementById('searchInput').value = '';
+document.getElementById('cityInput').value = userPrefs['defaultCity' + currentCountry] || '';
+document.getElementById('searchCatSelect').value = 'all';
+document.getElementById('filterCondition').value = 'all';
+document.getElementById('filterMinPrice').value = '';
+document.getElementById('filterMaxPrice').value = '';
+document.getElementById('sortSelect').value = 'featured';
+renderCountryUI();
+}
+
+function exportUserData() {
+const payload = { exportedAt: new Date().toISOString(), country: currentCountry, lang: currentLang, user: currentUser, favorites: favoriteIds, listings: listingsData };
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url; a.download = `placomarkt-backup-${currentCountry.toLowerCase()}.json`;
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function resetLocalStorageData() {
+if (!confirm('Zresetować lokalne ustawienia?')) return;
+['placomarkt_prefs', 'placomarkt_favs', 'placomarkt_favorites_v1', 'placomarkt_country', 'placomarkt_lang', 'placomarkt_scene', 'placomarkt_banner_preset', 'placomarkt_banner_custom', 'placomarkt_deleted_msg_keys'].forEach(k => {
+try { localStorage.removeItem(k); } catch (e) {}
+});
+location.reload();
+}
+
+function closeModal(id) {
+const el = document.getElementById(id);
+if (el) el.classList.remove('open');
 }
 
 document.addEventListener('click', (e) => {
 const mega = document.getElementById('profileMegaDropdown');
 const profBtn = document.getElementById('navProfileBtn');
-if (mega && mega.classList.contains('open')) {
-if (!mega.contains(e.target) && (!profBtn || !profBtn.contains(e.target))) {
+if (mega && mega.classList.contains('open') && !mega.contains(e.target) && (!profBtn || !profBtn.contains(e.target))) {
 closeHeaderMenus();
-}
 }
 });
 
-window.addEventListener('DOMContentLoaded', initApp);
+['detailModal', 'legalModal', 'adminModal', 'addModal', 'accountModal', 'settingsModal'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.addEventListener('click', e => { if (e.target === el) closeModal(id); });
+});
+
+initApp();
 </script>
 </body>
 </html>
