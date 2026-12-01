@@ -48,7 +48,7 @@ body.dark-mode {
 --hub-left-bg: #162032;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-body { background: var(--bg); color: var(--text); padding-bottom: 24px; transition: background 0.2s, color 0.2s; }
+body { background: var(--bg); color: var(--text); padding-bottom: 24px; transition: background 0.2s, color 0.2s; font-weight: 400; }
 
 .country-btn {
 background: #1e293b;
@@ -57,7 +57,7 @@ border: 1px solid #334155;
 padding: 6px 12px;
 border-radius: 20px;
 font-size: 12px;
-font-weight: 700;
+font-weight: 600;
 cursor: pointer;
 display: inline-flex;
 align-items: center;
@@ -90,7 +90,7 @@ position: relative;
 }
 .logo {
 font-size: 23px;
-font-weight: 900;
+font-weight: 800;
 letter-spacing: -0.5px;
 display: flex;
 align-items: center;
@@ -114,7 +114,7 @@ padding: 7px 11px;
 border-radius: 9px;
 cursor: pointer;
 font-size: 13px;
-font-weight: 600;
+font-weight: 500;
 display: inline-flex;
 align-items: center;
 gap: 5px;
@@ -137,7 +137,7 @@ color: #ffffff;
 background: var(--red);
 color: #fff;
 font-size: 10px;
-font-weight: 800;
+font-weight: 700;
 padding: 1px 6px;
 border-radius: 10px;
 }
@@ -147,7 +147,7 @@ color: #fff;
 border: 1px solid rgba(255,255,255,0.25);
 padding: 9px 15px;
 border-radius: 9px;
-font-weight: 700;
+font-weight: 600;
 font-size: 14px;
 cursor: pointer;
 display: inline-flex;
@@ -184,33 +184,33 @@ border-right: 1px solid var(--border);
 }
 .mega-avatar {
 width: 52px; height: 52px; border-radius: 50%; background: var(--accent);
-color: #fff; font-size: 22px; font-weight: 800; display: flex;
+color: #fff; font-size: 22px; font-weight: 700; display: flex;
 align-items: center; justify-content: center; margin-bottom: 10px;
 }
-.mega-greeting { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
-.mega-sub { font-size: 12px; color: var(--muted); word-break: break-all; }
+.mega-greeting { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+.mega-sub { font-size: 12px; color: var(--muted); word-break: break-all; font-weight: 400; }
 .mega-settings-link {
 background: none; border: none; color: var(--accent); font-size: 12px;
-font-weight: 800; text-transform: uppercase; cursor: pointer; text-align: left; padding: 8px 0;
+font-weight: 600; text-transform: uppercase; cursor: pointer; text-align: left; padding: 8px 0;
 }
 .mega-right { padding: 16px 22px; display: flex; flex-direction: column; justify-content: space-between; }
 .mega-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
 .mega-tab {
-background: none; border: none; padding: 8px 2px 10px; font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--muted); cursor: pointer;
+background: none; border: none; padding: 8px 2px 10px; font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--muted); cursor: pointer;
 border-bottom: 3px solid transparent; margin-bottom: -1px;
 }
 .mega-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 .mega-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 @media (max-width: 640px) { .mega-cols { grid-template-columns: 1fr; } }
-.mega-col h4 { font-size: 13px; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+.mega-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
 .mega-link-btn {
 display: block; width: 100%; text-align: left; background: none; border: none;
-color: var(--muted); font-size: 13px; font-weight: 600; padding: 5px 0; cursor: pointer;
+color: var(--muted); font-size: 13px; font-weight: 400; padding: 5px 0; cursor: pointer;
 }
 .mega-link-btn:hover { color: var(--accent); }
 .mega-bottom-bar {
 margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--border);
-display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted);
+display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 400;
 }
 
 .hero {
@@ -243,7 +243,7 @@ max-width: 1120px;
 .hero-top-banner {
 display: inline-block;
 font-size: clamp(24px, 3.8vw, 38px);
-font-weight: 900;
+font-weight: 800;
 letter-spacing: 0.4px;
 color: #ffffff;
 text-shadow: 0 3px 14px rgba(15, 23, 42, 0.82);
@@ -278,8 +278,9 @@ border-radius: 9px;
 font-size: 14px;
 color: var(--text);
 outline: none;
+font-weight: 400;
 }
-.search-box input.main-q { flex: 2.1; min-width: 200px; font-weight: 500; }
+.search-box input.main-q { flex: 2.1; min-width: 200px; font-weight: 400; }
 .search-box select.radius-select { flex: 0.75; min-width: 115px; }
 .search-btn {
 background: var(--blue);
@@ -287,7 +288,7 @@ color: #fff;
 border: none;
 padding: 11px 24px;
 border-radius: 9px;
-font-weight: 700;
+font-weight: 600;
 font-size: 14px;
 cursor: pointer;
 transition: background 0.15s;
@@ -310,7 +311,7 @@ border: 1px solid rgba(255,255,255,0.36);
 padding: 5px 12px;
 border-radius: 16px;
 cursor: pointer;
-font-weight: 600;
+font-weight: 400;
 transition: background 0.15s;
 }
 .quick-tag:hover { background: #0f172a; }
@@ -320,26 +321,26 @@ transition: background 0.15s;
 
 .status-banner {
 display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px;
-font-size: 13px; font-weight: 700; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;
+font-size: 13px; font-weight: 400; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;
 }
 
 .offer-progress-banner {
 display: none; margin-bottom: 14px; padding: 12px 16px; border-radius: 12px;
 background: var(--card); border: 2px solid var(--accent);
 }
-.offer-progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+.offer-progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
 .offer-progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--soft-bg); overflow: hidden; border: 1px solid var(--border); }
 .offer-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #16a34a); transition: width 0.25s ease; }
 
 .mode-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
 .mode-tab {
 background: var(--card); border: 1px solid var(--border); padding: 8px 14px;
-border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer;
+border-radius: 20px; font-size: 13px; font-weight: 400; cursor: pointer;
 white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; color: var(--text);
 }
-.mode-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mode-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 .mode-tab.fav-tab.active { background: var(--red); border-color: var(--red); }
-.count-pill { background: rgba(148,163,184,0.22); padding: 1px 7px; border-radius: 10px; font-size: 11px; }
+.count-pill { background: rgba(148,163,184,0.22); padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 400; }
 .mode-tab.active .count-pill { background: rgba(255,255,255,0.22); color: #fff; }
 
 .subcat-strip {
@@ -349,12 +350,12 @@ padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px sol
 .subcat-strip.open { display: flex; }
 .subcat-pill {
 background: var(--soft-bg); border: 1px solid var(--border); color: var(--text);
-padding: 5px 11px; border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+padding: 5px 11px; border-radius: 14px; font-size: 12px; font-weight: 400; cursor: pointer;
 }
-.subcat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.subcat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 500; }
 
-.breadcrumb-bar { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
-.breadcrumb-bar span.crumb-link { color: var(--blue); font-weight: 700; cursor: pointer; }
+.breadcrumb-bar { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; font-weight: 400; }
+.breadcrumb-bar span.crumb-link { color: var(--blue); font-weight: 500; cursor: pointer; }
 .toolbar-bar {
 display: flex; justify-content: space-between; align-items: center;
 margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
@@ -363,12 +364,12 @@ background: var(--card); border: 1px solid var(--border); padding: 10px 14px; bo
 .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .toolbar-right select, .toolbar-right input {
 padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
-background: var(--input-bg); color: var(--text); font-size: 12px; font-weight: 600;
+background: var(--input-bg); color: var(--text); font-size: 12px; font-weight: 400;
 }
 .view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
 .view-toggle button {
 background: var(--input-bg); color: var(--text); border: none;
-padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+padding: 6px 10px; font-size: 12px; font-weight: 400; cursor: pointer;
 }
 .view-toggle button.active { background: var(--accent); color: #fff; }
 
@@ -378,6 +379,7 @@ padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
 background: var(--card); border: 1px solid var(--border); border-radius: 12px;
 overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
 transition: box-shadow 0.2s, transform 0.15s; position: relative;
+font-weight: 400;
 }
 .grid.list-view .card { flex-direction: row; align-items: stretch; }
 .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.09); transform: translateY(-2px); }
@@ -391,7 +393,7 @@ justify-content: center; font-size: 48px; position: relative; overflow: hidden;
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; pointer-events: none; }
 .badges-col { display: flex; flex-direction: column; gap: 4px; }
-.badge { padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; width: fit-content; }
+.badge { padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 500; text-transform: uppercase; width: fit-content; }
 .badge-top { background: var(--gold); color: #fff; }
 .badge-sub { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; }
 .badge-urgent { background: var(--red); color: #fff; }
@@ -405,41 +407,42 @@ position: absolute; bottom: 8px; right: 8px; background: rgba(255,255,255,0.94);
 border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 50%;
 display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; z-index: 5;
 }
-.card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.card-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; line-height: 1.35; }
-.card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; font-weight: 400; }
+.card-title { font-size: 14px; font-weight: 400; margin-bottom: 5px; line-height: 1.45; }
+.card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 400; }
 .auction-timer-pill {
-display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 400;
 color: #6d28d9; background: #ede9fe; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; width: fit-content;
 }
 .seller-mini-tag {
-display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 400;
 color: #0369a1; background: #e0f2fe; padding: 3px 8px; border-radius: 5px;
 margin-bottom: 6px; width: fit-content; flex-wrap: wrap;
 }
-.trust-pct-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+.trust-pct-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 400; }
 .trust-high { background: #dcfce7; color: #15803d; }
 .trust-mid { background: #fef3c7; color: #b45309; }
 .trust-low { background: #fee2e2; color: #b91c1c; }
 .trust-none { background: #e2e8f0; color: #475569; }
-.honesty-icon-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-.card-footer { border-top: 1px solid var(--border); padding-top: 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.price { font-size: 18px; font-weight: 800; color: var(--text); }
+.honesty-icon-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 400; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+.card-footer { border-top: 1px solid var(--border); padding-top: 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 400; }
+.price { font-size: 17px; font-weight: 500; color: var(--text); }
 .price.free-price { color: var(--green); }
 .card-offer-btn {
 padding: 5px 9px; border-radius: 7px; border: 1px solid var(--green);
 background: rgba(22,163,74,0.1); color: var(--green); font-size: 11px;
-font-weight: 800; cursor: pointer;
+font-weight: 400; cursor: pointer;
 }
 .card-offer-btn:hover { background: var(--green); color: #ffffff; }
 
 .subscribers-bottom-section {
 margin-top: 34px; padding: 20px; border-radius: 14px;
 background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #f59e0b;
+font-weight: 400;
 }
 .subscribers-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(245,158,11,0.35); }
-.subscribers-header h2 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.subscribers-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.subscribers-header h2 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.subscribers-header p { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 400; }
 
 .modal-backdrop {
 display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55);
@@ -450,13 +453,14 @@ backdrop-filter: blur(2px); z-index: 260; align-items: center; justify-content: 
 background: var(--card); color: var(--text); border: 1px solid var(--border);
 border-radius: 14px; max-width: 680px; width: 100%; max-height: 92vh;
 overflow-y: auto; padding: 22px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+font-weight: 400;
 }
 .modal.admin-modal { max-width: 1040px; width: 96%; }
 .modal.hub-modal { max-width: 1180px; width: 96%; min-height: 540px; }
 .close-modal {
 position: absolute; top: 14px; right: 16px; background: var(--soft-bg); color: var(--text);
 border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 50%;
-font-size: 18px; cursor: pointer; font-weight: 700;
+font-size: 18px; cursor: pointer; font-weight: 500;
 }
 
 .detail-hero {
@@ -496,7 +500,7 @@ border: 1px solid rgba(255, 255, 255, 0.4);
 padding: 5px 10px;
 border-radius: 8px;
 font-size: 12px;
-font-weight: 800;
+font-weight: 500;
 cursor: pointer;
 box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
@@ -515,7 +519,7 @@ background: rgba(220, 38, 38, 0.92);
 color: #ffffff;
 font-size: 20px;
 line-height: 1;
-font-weight: 900;
+font-weight: 700;
 cursor: pointer;
 display: inline-flex;
 align-items: center;
@@ -537,7 +541,7 @@ border: 1px solid rgba(255, 255, 255, 0.25);
 padding: 5px 10px;
 border-radius: 8px;
 font-size: 12px;
-font-weight: 700;
+font-weight: 400;
 pointer-events: none;
 }
 
@@ -589,7 +593,7 @@ border: 1px solid rgba(255, 255, 255, 0.4);
 padding: 6px 12px;
 border-radius: 999px;
 font-size: 13px;
-font-weight: 800;
+font-weight: 500;
 cursor: pointer;
 }
 .lightbox-rotate-btn:hover {
@@ -607,7 +611,7 @@ background: #dc2626;
 color: #ffffff;
 font-size: 24px;
 line-height: 1;
-font-weight: 900;
+font-weight: 700;
 cursor: pointer;
 display: inline-flex;
 align-items: center;
@@ -630,7 +634,7 @@ border: 1px solid rgba(255, 255, 255, 0.35);
 background: rgba(15, 23, 42, 0.88);
 color: #ffffff;
 font-size: 22px;
-font-weight: 700;
+font-weight: 500;
 cursor: pointer;
 z-index: 420;
 }
@@ -639,7 +643,7 @@ z-index: 420;
 .lightbox-counter {
 color: #e2e8f0;
 font-size: 13px;
-font-weight: 700;
+font-weight: 400;
 background: rgba(15, 23, 42, 0.75);
 padding: 5px 12px;
 border-radius: 999px;
@@ -670,9 +674,9 @@ height: 100%;
 object-fit: cover;
 display: block;
 }
-.seller-card-box { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.seller-card-box { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-weight: 400; }
 .detail-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin: 14px 0; }
-.btn-action { padding: 10px 12px; border-radius: 8px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; text-align: center; }
+.btn-action { padding: 10px 12px; border-radius: 8px; border: none; font-weight: 400; font-size: 13px; cursor: pointer; text-align: center; }
 .btn-phone { background: #0f172a; color: #fff; }
 .btn-chat { background: var(--blue); color: #fff; }
 .btn-negotiate { background: var(--green); color: #fff; }
@@ -681,13 +685,13 @@ display: block;
 
 .negotiate-inline-box {
 background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px;
-padding: 12px; margin-top: 10px; display: none;
+padding: 12px; margin-top: 10px; display: none; font-weight: 400;
 }
 .negotiate-inline-box.open { display: block; }
 .negotiate-inline-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .negotiate-inline-row input, .negotiate-inline-row textarea {
 flex: 1; min-width: 140px; padding: 9px 11px; border-radius: 8px;
-border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px;
+border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px; font-weight: 400;
 }
 
 .quick-replies-row {
@@ -702,7 +706,7 @@ background: var(--card);
 border: 1px solid var(--border);
 color: var(--text);
 font-size: 11px;
-font-weight: 600;
+font-weight: 400;
 padding: 4px 9px;
 border-radius: 999px;
 cursor: pointer;
@@ -718,6 +722,7 @@ border-radius: 12px;
 background: var(--soft-bg);
 padding: 14px;
 margin-bottom: 14px;
+font-weight: 400;
 }
 .thread-box.selected-for-delete {
 border-color: var(--red);
@@ -738,7 +743,7 @@ display: inline-flex;
 align-items: center;
 gap: 8px;
 cursor: pointer;
-font-weight: 700;
+font-weight: 500;
 }
 .thread-partner-select input[type="checkbox"] {
 width: 16px;
@@ -757,6 +762,7 @@ border-radius: 10px;
 background: var(--soft-bg);
 border: 1px solid var(--border);
 margin-bottom: 12px;
+font-weight: 400;
 }
 .sms-stream {
 display: flex;
@@ -779,7 +785,7 @@ align-items: flex-start;
 }
 .sms-direction-label {
 font-size: 11px;
-font-weight: 800;
+font-weight: 400;
 color: var(--muted);
 margin-bottom: 3px;
 display: flex;
@@ -790,7 +796,8 @@ flex-wrap: wrap;
 .sms-bubble {
 padding: 9px 13px;
 border-radius: 12px;
-font-size: 13px;
+font-size: 14px;
+font-weight: 400;
 line-height: 1.45;
 word-break: break-word;
 }
@@ -812,6 +819,7 @@ border-radius: 8px;
 background: rgba(2, 132, 199, 0.1);
 border: 1px solid rgba(2, 132, 199, 0.25);
 font-size: 12px;
+font-weight: 400;
 color: var(--text);
 }
 .sms-actions-row {
@@ -820,6 +828,7 @@ align-items: center;
 gap: 10px;
 margin-top: 4px;
 font-size: 11px;
+font-weight: 400;
 color: var(--muted);
 }
 .sms-del-link {
@@ -827,7 +836,7 @@ background: none;
 border: none;
 color: var(--red);
 font-size: 11px;
-font-weight: 700;
+font-weight: 400;
 cursor: pointer;
 padding: 0;
 }
@@ -839,7 +848,7 @@ background: none;
 border: none;
 color: var(--accent);
 font-size: 11px;
-font-weight: 700;
+font-weight: 400;
 cursor: pointer;
 padding: 0;
 }
@@ -863,6 +872,7 @@ border: 1px solid var(--border);
 background: var(--input-bg);
 color: var(--text);
 font-size: 13px;
+font-weight: 400;
 resize: vertical;
 }
 
@@ -877,7 +887,7 @@ padding: 8px 12px;
 border-radius: 8px;
 border: 1px solid var(--border);
 font-size: 12px;
-font-weight: 700;
+font-weight: 400;
 cursor: pointer;
 display: inline-flex;
 align-items: center;
@@ -897,8 +907,8 @@ text-decoration: none;
 background: none;
 border: none;
 padding: 0;
-font-size: 15px;
-font-weight: 700;
+font-size: 14px;
+font-weight: 400;
 color: var(--text);
 text-align: left;
 cursor: pointer;
@@ -910,12 +920,12 @@ text-decoration: underline;
 
 .offer-proposal-card {
 border: 2px solid #0284c7; background: rgba(2,132,199,0.06);
-border-radius: 10px; padding: 12px; width: 100%;
+border-radius: 10px; padding: 12px; width: 100%; font-weight: 400;
 }
 .offer-proposal-card.accepted { border-color: var(--green); background: rgba(22,163,74,0.08); }
 .offer-proposal-card.rejected { border-color: var(--red); background: rgba(220,38,38,0.06); opacity: 0.85; }
 .offer-status-pill {
-display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 400;
 }
 .offer-status-pill.pending { background: #e0f2fe; color: #0369a1; }
 .offer-status-pill.accepted { background: #dcfce7; color: #166534; }
@@ -923,16 +933,16 @@ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; 
 
 .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 18px; }
 .stat-card { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-.stat-card span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-.stat-card strong { display: block; font-size: 22px; color: var(--text); margin-top: 3px; }
+.stat-card span { font-size: 11px; color: var(--muted); font-weight: 400; text-transform: uppercase; }
+.stat-card strong { display: block; font-size: 22px; color: var(--text); margin-top: 3px; font-weight: 600; }
 .admin-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-.admin-tab { background: var(--soft-bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); }
-.admin-tab.active { background: #0f172a; color: #fff; }
+.admin-tab { background: var(--soft-bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 400; cursor: pointer; color: var(--text); }
+.admin-tab.active { background: #0f172a; color: #fff; font-weight: 500; }
 .admin-list { display: flex; flex-direction: column; gap: 10px; }
-.admin-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); }
+.admin-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); font-weight: 400; }
 .admin-row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.admin-row-actions select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 12px; font-weight: 600; }
-.mini-btn { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; cursor: pointer; background: var(--soft-bg); color: var(--text); }
+.admin-row-actions select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 12px; font-weight: 400; }
+.mini-btn { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; font-weight: 400; cursor: pointer; background: var(--soft-bg); color: var(--text); }
 .mini-btn.blue { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
 .mini-btn.gold { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
 .mini-btn.green { background: #dcfce7; border-color: #86efac; color: #166534; }
@@ -943,10 +953,10 @@ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; 
 .form-group { margin-bottom: 12px; }
 .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 560px) { .form-row-2 { grid-template-columns: 1fr; } }
-.form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
 .form-group input, .form-group select, .form-group textarea {
 width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-background-color: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 14px;
+background-color: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 14px; font-weight: 400;
 }
 select option {
 background-color: #ffffff;
@@ -957,15 +967,15 @@ background-color: #0f172a;
 color: #f1f5f9;
 }
 .auth-checks-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.auth-checks-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; margin: 0; font-weight: 600; }
+.auth-checks-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; margin: 0; font-weight: 400; }
 .auth-checks-row input[type="checkbox"] { width: auto; }
 .forgot-pass-row { display: flex; justify-content: flex-end; margin-top: -4px; margin-bottom: 12px; }
 .forgot-pass-link {
 background: none; border: none; color: var(--accent); font-size: 12px;
-font-weight: 700; cursor: pointer; text-decoration: underline; padding: 2px 0;
+font-weight: 400; cursor: pointer; text-decoration: underline; padding: 2px 0;
 }
 .forgot-pass-link:hover { color: var(--accent-hover); }
-.auth-feedback-msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; }
+.auth-feedback-msg { font-size: 12px; font-weight: 400; margin-top: 8px; min-height: 16px; }
 
 .photo-preview-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .photo-preview-item {
@@ -987,7 +997,7 @@ border: 1px solid var(--border);
 background: var(--card);
 color: var(--text);
 font-size: 11px;
-font-weight: 800;
+font-weight: 400;
 cursor: pointer;
 }
 .photo-rotate-btn:hover {
@@ -997,34 +1007,34 @@ border-color: var(--accent);
 }
 
 .promo-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-top: 6px; }
-.promo-card { border: 2px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; background: var(--soft-bg); }
+.promo-card { border: 2px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; background: var(--soft-bg); font-weight: 400; }
 .promo-card.selected { border-color: var(--accent); background: rgba(2,132,199,0.12); }
 .acc-btn { background: rgba(15,23,42,0.24); border-color: rgba(255,255,255,0.4); color: #ffffff; }
-.alt-login-divider { text-align: center; font-size: 12px; color: var(--muted); margin: 12px 0; font-weight: 700; }
+.alt-login-divider { text-align: center; font-size: 12px; color: var(--muted); margin: 12px 0; font-weight: 400; }
 .alt-login-btn {
 width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-background: var(--soft-bg); color: var(--text); font-weight: 700; font-size: 13px;
+background: var(--soft-bg); color: var(--text); font-weight: 400; font-size: 13px;
 cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;
 }
 .google-g-badge {
 display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
-border-radius: 50%; background: #ffffff; color: #ea4335; font-weight: 900; font-size: 13px; border: 1px solid #cbd5e1;
+border-radius: 50%; background: #ffffff; color: #ea4335; font-weight: 700; font-size: 13px; border: 1px solid #cbd5e1;
 }
 .auth-switch-tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-.auth-switch-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--soft-bg); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
-.auth-switch-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.auth-switch-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--soft-bg); color: var(--text); font-weight: 400; font-size: 13px; cursor: pointer; }
+.auth-switch-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 500; }
 .hub-shell { display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin-top: 8px; }
 @media (max-width: 720px) { .hub-shell { grid-template-columns: 1fr; } }
 .hub-sidebar { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-.hub-nav-link { display: block; width: 100%; text-align: left; background: transparent; border: none; color: var(--text); padding: 9px 11px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hub-nav-link { display: block; width: 100%; text-align: left; background: transparent; border: none; color: var(--text); padding: 9px 11px; border-radius: 7px; font-size: 13px; font-weight: 400; cursor: pointer; }
 .hub-nav-link:hover { background: var(--card); color: var(--accent); }
 .hub-top-tabs { display: flex; gap: 16px; border-bottom: 2px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
-.hub-top-tab { background: none; border: none; padding: 8px 4px; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.hub-top-tab { background: none; border: none; padding: 8px 4px; font-size: 12px; font-weight: 500; text-transform: uppercase; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
 .hub-top-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 .twofa-box { background: rgba(22,163,74,0.08); border: 1px solid #86efac; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
 .suspend-zone-box { background: rgba(245,158,11,0.1); border: 1px solid #fbbf24; border-radius: 10px; padding: 14px; margin-top: 14px; }
 .set-section { border: 1px solid var(--border); background: var(--soft-bg); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-.set-section h4 { font-size: 13px; font-weight: 800; margin-bottom: 10px; color: var(--accent); }
+.set-section h4 { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--accent); }
 
 .settings-folders {
 display: grid;
@@ -1040,7 +1050,7 @@ color: var(--text);
 padding: 10px 12px;
 border-radius: 10px;
 font-size: 13px;
-font-weight: 800;
+font-weight: 500;
 cursor: pointer;
 display: flex;
 align-items: center;
@@ -1069,7 +1079,7 @@ border: 1px solid var(--border);
 background: var(--card);
 color: var(--text);
 font-size: 12px;
-font-weight: 700;
+font-weight: 400;
 cursor: pointer;
 text-align: left;
 }
@@ -1099,6 +1109,7 @@ border: 1px solid var(--border);
 background: var(--input-bg);
 color: var(--text);
 font-size: 13px;
+font-weight: 400;
 }
 
 .legal-doc-tabs {
@@ -1109,18 +1120,18 @@ margin-bottom: 14px;
 padding-bottom: 10px;
 border-bottom: 1px solid var(--border);
 }
-.legal-doc-body h3 { font-size: 17px; margin-bottom: 8px; color: var(--accent); }
-.legal-doc-body h4 { font-size: 14px; margin: 12px 0 4px; color: var(--text); }
-.legal-doc-body p, .legal-doc-body li { font-size: 13px; line-height: 1.6; color: var(--text); margin-bottom: 6px; }
+.legal-doc-body h3 { font-size: 17px; margin-bottom: 8px; color: var(--accent); font-weight: 600; }
+.legal-doc-body h4 { font-size: 14px; margin: 12px 0 4px; color: var(--text); font-weight: 600; }
+.legal-doc-body p, .legal-doc-body li { font-size: 13px; line-height: 1.6; color: var(--text); margin-bottom: 6px; font-weight: 400; }
 .legal-doc-body ul { padding-left: 18px; margin-bottom: 10px; }
 
 footer.site-footer {
 max-width: 1280px; margin: 28px auto 0; padding: 18px 16px; border-top: 1px solid var(--border);
 display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-font-size: 12px; color: var(--muted);
+font-size: 12px; color: var(--muted); font-weight: 400;
 }
 .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
-.footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; cursor: pointer; }
+.footer-links a { color: var(--muted); text-decoration: none; font-weight: 400; cursor: pointer; }
 .footer-links a:hover { color: var(--accent); text-decoration: underline; }
 </style>
 </head>
@@ -1187,7 +1198,7 @@ font-size: 12px; color: var(--muted);
 
 <div class="toolbar-bar">
 <div class="toolbar-left">
-<strong style="font-size:15px" id="resultsHeading">Gevonden advertenties</strong>
+<strong style="font-size:15px;font-weight:500" id="resultsHeading">Gevonden advertenties</strong>
 </div>
 <div class="toolbar-right">
 <select id="filterCondition" onchange="renderListings()">
@@ -1405,15 +1416,15 @@ font-size: 12px; color: var(--muted);
 <label id="lblAddVis">Zichtbaarheid</label>
 <div class="promo-options">
 <div class="promo-card selected" id="promoStd" onclick="selectPromo('std')">
-<strong style="color:var(--green)" id="promoPriceStd">0,00</strong>
+<strong style="color:var(--green);font-weight:500" id="promoPriceStd">0,00</strong>
 <div style="font-size:11px;color:var(--muted)" id="promoDaysStd">30 dagen</div>
 </div>
 <div class="promo-card" id="promoUrgent" onclick="selectPromo('urgent')">
-<strong style="color:var(--red)" id="promoPriceUrgent">0,00</strong>
+<strong style="color:var(--red);font-weight:500" id="promoPriceUrgent">0,00</strong>
 <div style="font-size:11px;color:var(--muted)" id="promoTagUrgent">SPOED</div>
 </div>
 <div class="promo-card" id="promoTop" onclick="selectPromo('top')">
-<strong style="color:var(--accent)" id="promoPriceTop">0,00</strong>
+<strong style="color:var(--accent);font-weight:500" id="promoPriceTop">0,00</strong>
 <div style="font-size:11px;color:var(--muted)">TOP</div>
 </div>
 </div>
@@ -3604,7 +3615,7 @@ tabContentHtml = `
 <h4>PlacoMarkt</h4>
 <button type="button" class="mega-link-btn" onclick="closeHeaderMenus();openLegalModal('terms')">${t('footerTerms')}</button>
 <button type="button" class="mega-link-btn" onclick="closeHeaderMenus();openLegalModal('privacy')">${t('footerPrivacy')}</button>
-${isAdmin ? `<button type="button" class="mega-link-btn" style="color:var(--red);font-weight:800" onclick="closeHeaderMenus();openAdminPanel()">Admin</button>` : ''}
+${isAdmin ? `<button type="button" class="mega-link-btn" style="color:var(--red);font-weight:600" onclick="closeHeaderMenus();openAdminPanel()">Admin</button>` : ''}
 </div>
 <div class="mega-col">
 <h4>&nbsp;</h4>
@@ -3959,7 +3970,7 @@ ${item.type === 'free' ? `<span class="badge badge-free">${t('freeLabel')}</span
 <div>
 <div class="card-title">${item.title}</div>
 <div class="card-meta"><span>📍 ${item.city}</span><span>👁️ ${item.views || 1}</span>${photos.length > 1 ? `<span>📷 ${photos.length}</span>` : ''}</div>
-${subObj ? `<div style="font-size:11px;color:var(--muted);margin-bottom:5px">${getSubcatLabel(subObj)}</div>` : ''}
+${subObj ? `<div style="font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:400">${getSubcatLabel(subObj)}</div>` : ''}
 ${auctionInfo ? `<div class="auction-timer-pill">${auctionInfo}</div>` : ''}
 <div class="seller-mini-tag">
 <span>${displayNick}</span>
@@ -3968,14 +3979,14 @@ ${getHonestyBadgeHtml(ratingStats, Boolean(item.pirateFlag))}
 </div>
 <div class="card-footer">
 <div class="price ${item.type === 'free' ? 'free-price' : ''}">
-${item.type === 'auction' ? `<span style="display:block;font-size:11px;color:var(--muted);font-weight:700">${t('addStartPrice')}:</span>` : ''}
+${item.type === 'auction' ? `<span style="display:block;font-size:11px;color:var(--muted);font-weight:400">${t('addStartPrice')}:</span>` : ''}
 ${formatPrice(effectivePrice, item.type === 'free')}
-${item.type === 'auction' && Number(item.buyNowPrice) > 0 ? `<span style="display:block;font-size:11px;color:var(--blue);font-weight:700">${t('addBuyNow')}: ${formatPrice(item.buyNowPrice, false)}</span>` : ''}
-${acceptedOffer ? `<div style="font-size:11px;color:var(--green);font-weight:700">${t('offerAcceptedTxt')}</div>` : ''}
+${item.type === 'auction' && Number(item.buyNowPrice) > 0 ? `<span style="display:block;font-size:11px;color:var(--blue);font-weight:400">${t('addBuyNow')}: ${formatPrice(item.buyNowPrice, false)}</span>` : ''}
+${acceptedOffer ? `<div style="font-size:11px;color:var(--green);font-weight:400">${t('offerAcceptedTxt')}</div>` : ''}
 </div>
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
 ${canOfferOnCard ? `<button type="button" class="card-offer-btn" onclick="openDetailWithOffer('${item.id}', event)">${t('proposePriceBtn')}</button>` : ''}
-<span style="font-size:12px;font-weight:700;color:var(--blue)">${t('details')} &rarr;</span>
+<span style="font-size:12px;font-weight:400;color:var(--blue)">${t('details')} &rarr;</span>
 </div>
 </div>
 </div>
@@ -4078,7 +4089,7 @@ currentMode === 'favorites' ? `${t('tabFav')} (${list.length})` : `${t('foundOff
 const grid = document.getElementById('listingsGrid');
 grid.innerHTML = list.length
 ? list.map(i => buildListingCardHtml(i, false)).join('')
-: `<div style="grid-column:1/-1;text-align:center;padding:36px;background:var(--card);border-radius:12px;border:1px solid var(--border)"><h3>${t('foundOffers')}: 0</h3></div>`;
+: `<div style="grid-column:1/-1;text-align:center;padding:36px;background:var(--card);border-radius:12px;border:1px solid var(--border);font-weight:400"><h3>${t('foundOffers')}: 0</h3></div>`;
 
 const subItems = (listingsData[currentCountry] || []).filter(i => !i.hidden && i.hasSubscription);
 const subSection = document.getElementById('subscribersSection');
@@ -4284,21 +4295,21 @@ ${photos.map((src, idx) => `
 </div>
 ` : ''}
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-<h2>${item.title}</h2>
+<h2 style="font-weight:500">${item.title}</h2>
 ${statusVal === 'reserved' ? `<span class="badge badge-reserved">${t('badgeReserved')}</span>` : ''}
 ${statusVal === 'sold' ? `<span class="badge badge-sold">${t('badgeSold')}</span>` : ''}
 </div>
-<div style="font-size:12px;color:var(--muted);margin-top:4px">📍 ${item.city} &bull; 👁️ ${item.views || 1}</div>
+<div style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:400">📍 ${item.city} &bull; 👁️ ${item.views || 1}</div>
 ${auctionInfo ? `<div class="auction-timer-pill" style="margin-top:6px">${auctionInfo}</div>` : ''}
-<div class="price ${item.type === 'free' ? 'free-price' : ''}" style="font-size:22px;margin:8px 0">
+<div class="price ${item.type === 'free' ? 'free-price' : ''}" style="font-size:21px;margin:8px 0;font-weight:500">
 ${formatPrice(effectivePrice, item.type === 'free')}
-${acceptedOffer ? `<span style="display:block;font-size:13px;color:var(--green);font-weight:700">${t('offerAcceptedTxt')} ${formatPrice(acceptedOffer.proposed_price, false)}</span>` : ''}
+${acceptedOffer ? `<span style="display:block;font-size:13px;color:var(--green);font-weight:400">${t('offerAcceptedTxt')} ${formatPrice(acceptedOffer.proposed_price, false)}</span>` : ''}
 </div>
 ${latestOffer && latestOffer.status === 'pending' ? `<div style="margin:6px 0"><span class="offer-status-pill pending">${t('offerPendingTxt')}: ${formatPrice(latestOffer.proposed_price, false)}</span></div>` : ''}
 ${latestOffer && latestOffer.status === 'rejected' ? `<div style="margin:6px 0"><span class="offer-status-pill rejected">${t('offerRejectedTxt')}: ${formatPrice(latestOffer.proposed_price, false)}</span></div>` : ''}
-<p style="line-height:1.55;margin:10px 0">${item.desc}</p>
+<p style="line-height:1.5;margin:10px 0;font-weight:400">${item.desc}</p>
 <div class="seller-card-box">
-<div><strong>${displayNick}</strong><div>${getHonestyBadgeHtml(ratingStats, Boolean(item.pirateFlag))}</div></div>
+<div><span style="font-weight:400">${displayNick}</span><div>${getHonestyBadgeHtml(ratingStats, Boolean(item.pirateFlag))}</div></div>
 ${!isMine ? `<button type="button" class="btn-action btn-report" style="padding:6px 10px;font-size:12px" onclick="reportListingById('${item.id}')">&#9888;&#65039; ${t('reportOfferBtn')}</button>` : ''}
 </div>
 <div class="detail-actions">
@@ -4317,7 +4328,7 @@ ${isMine && !item.isPlaceholder ? `
 </div>` : ''}
 ${!isMine ? `
 <div class="negotiate-inline-box" id="directMsgBox_${item.id}">
-<label style="font-size:13px;font-weight:700;display:block">${t('msgBtn')} &rarr; ${displayNick}</label>
+<label style="font-size:13px;font-weight:400;display:block">${t('msgBtn')} &rarr; ${displayNick}</label>
 <div class="quick-replies-row">
 ${quickReplies.map(qr => `<button type="button" class="quick-reply-chip" onclick="insertQuickReplyToBox('${item.id}', '${qr.replace(/'/g, '')}')">${qr}</button>`).join('')}
 </div>
@@ -4327,14 +4338,14 @@ ${quickReplies.map(qr => `<button type="button" class="quick-reply-chip" onclick
 </div>
 </div>` : ''}
 <div class="negotiate-inline-box" id="shareBox_${item.id}">
-<label style="font-size:13px;font-weight:700;display:block">${t('shareBtn')}</label>
+<label style="font-size:13px;font-weight:400;display:block">${t('shareBtn')}</label>
 <div class="share-platforms-row">
 ${buildShareLinksForOffer(item)}
 </div>
 </div>
 ${canProposePrice ? `
 <div class="negotiate-inline-box" id="negotiateBox_${item.id}">
-<label style="font-size:13px;font-weight:700;display:block">${t('proposePriceLabel')} (${curSymbol})</label>
+<label style="font-size:13px;font-weight:400;display:block">${t('proposePriceLabel')} (${curSymbol})</label>
 <div class="negotiate-inline-row">
 <input type="number" id="proposedPriceInput_${item.id}" min="1" step="0.01" placeholder="${Math.max(1, Math.round(Number(item.price) * 0.9))}" />
 <button type="button" class="btn-action btn-negotiate" onclick="submitPriceProposal('${item.id}')">${t('sendProposalBtn')}</button>
@@ -4637,15 +4648,16 @@ alert(t('loginRequiredMsg'));
 openFullAccountModal('account');
 return;
 }
-const input = document.getElementById(`threadReplyInput_${threadIdx}`);
-const txt = (input?.value || '').trim();
+const ta = document.getElementById(`threadReplyInput_${threadIdx}`);
+const txt = (ta?.value || '').trim();
 if (!txt) return;
+
 const targetEmail = String(recipientEmail || '').trim().toLowerCase();
 if (!targetEmail || targetEmail === currentUser.email.toLowerCase()) return;
 
 const msgRow = {
-listing_id: listingId ? String(listingId) : '',
-listing_title: listingTitle || 'PlacoMarkt',
+listing_id: listingId ? String(listingId) : null,
+listing_title: listingTitle || '',
 sender_email: currentUser.email.toLowerCase(),
 sender_name: getFirstNameOrNick(currentUser.name, currentUser.email),
 recipient_email: targetEmail,
@@ -4659,130 +4671,148 @@ hidden_by_recipient: false
 let savedMsg = { id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), ...msgRow, created_at: new Date().toISOString() };
 let dbSaved = false;
 let dbErrMsg = '';
+let emailSent = false;
+let emailErrMsg = '';
+
 if (sb) {
 try {
 const { data, error } = await sb.from(SUPABASE_TABLE_WIADOMOSCI).insert([msgRow]).select();
-if (error) dbErrMsg = error.message || error.code || 'Błąd zapisu w bazie';
-else {
+if (error) {
+dbErrMsg = error.message || error.code || 'Błąd zapisu w bazie';
+} else {
 dbSaved = true;
 if (Array.isArray(data) && data[0]) savedMsg = data[0];
 }
 } catch (e) {
-dbErrMsg = e?.message || 'Błąd sieci';
+dbErrMsg = e?.message || 'Błąd połączenia z Supabase';
+}
+
+try {
+const { error: fnErr } = await sb.functions.invoke('send-offer-email', {
+body: {
+to: targetEmail,
+buyerName: msgRow.sender_name,
+senderEmail: msgRow.sender_email,
+listingTitle: listingTitle || 'Wiadomość w dialogu PlacoMarkt',
+messageText: txt,
+listingUrl: `${window.location.origin}${window.location.pathname}`
+}
+});
+if (fnErr) emailErrMsg = fnErr.message || 'Błąd Edge Function send-offer-email';
+else emailSent = true;
+} catch (e) {
+emailErrMsg = e?.message || 'Brak połączenia z Edge Function';
 }
 }
 
 userMessagesDb.unshift(savedMsg);
 saveUserMessagesLocal();
-if (input) input.value = '';
+if (ta) ta.value = '';
 updateAccountButton();
 renderAccountModal();
 
 if (!sb) {
-alert('Odpowiedź zapisana lokalnie (brak połączenia z Supabase).');
+alert('Odpowiedź zapisana tylko lokalnie (brak połączenia z Supabase).');
 } else if (!dbSaved) {
-alert(`Odpowiedź zapisana lokalnie, ale NIE wysłana do Supabase (${dbErrMsg}).`);
+alert(`Odpowiedź zapisana lokalnie, ale NIE dotarła do bazy Supabase (${dbErrMsg}).`);
+} else if (!emailSent) {
+alert(`Odpowiedź wysłana do skrzynki odbiorcy, ale powiadomienie e-mail nie zostało wysłane (${emailErrMsg}).`);
 }
 }
 
-async function translateMessageBubble(msgKey, rawText) {
-const targetEl = document.getElementById(`msgTrans_${msgKey}`);
-if (!targetEl) return;
-if (translatedMessagesCache[msgKey]) {
-delete translatedMessagesCache[msgKey];
-targetEl.style.display = 'none';
-targetEl.textContent = '';
-return;
-}
-targetEl.style.display = 'block';
-targetEl.textContent = '...';
-const hasPlChars = /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|czy|jest|cena|wysyłk|odbiór|witam|dzień/i.test(rawText);
-const pair = hasPlChars ? 'pl|nl' : 'nl|pl';
-try {
-const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawText)}&langpair=${pair}`);
-const json = await res.json();
-const translated = json?.responseData?.translatedText || rawText;
-translatedMessagesCache[msgKey] = translated;
-targetEl.textContent = `${hasPlChars ? 'NL' : 'PL'}: ${translated}`;
-} catch (e) {
-targetEl.textContent = currentLang === 'PL' ? 'Nie udało się przetłumaczyć teraz.' : 'Vertalen is nu niet gelukt.';
-}
-}
-
-async function hideSingleMessageForCurrentUser(msg) {
-if (!msg || !currentUser || !currentUser.email) return;
-const me = currentUser.email.trim().toLowerCase();
-const isSender = (msg.sender_email || '').trim().toLowerCase() === me;
-const updatePatch = isSender ? { hidden_by_sender: true } : { hidden_by_recipient: true };
-
-markMessageDeletedKey(msg);
-if (isSender) msg.hidden_by_sender = true;
-else msg.hidden_by_recipient = true;
-
-if (sb && msg.id && !String(msg.id).startsWith('msg-')) {
-try {
-await sb.from(SUPABASE_TABLE_WIADOMOSCI).update(updatePatch).eq('id', msg.id);
-} catch (e) {}
-}
-}
-
-async function deleteSingleMessageByKey(msgKey) {
-if (!confirm(t('confirmDelMsg'))) return;
-const target = userMessagesDb.find(m => getMessageDedupKey(m) === msgKey);
-if (target) await hideSingleMessageForCurrentUser(target);
-userMessagesDb = userMessagesDb.filter(m => !isMessageHiddenForCurrentUser(m));
-saveUserMessagesLocal();
-updateAccountButton();
-renderAccountModal();
-}
-
-async function deleteConversationThread(partnerEmail, listingKey) {
-if (!confirm(t('confirmDelMsg'))) return;
+function deleteSingleMessageForMe(msgId) {
 if (!currentUser || !currentUser.email) return;
+if (!confirm(t('confirmDelMsg'))) return;
 const me = currentUser.email.trim().toLowerCase();
-const partnerLow = String(partnerEmail || '').trim().toLowerCase();
-const listLow = String(listingKey || '').trim().toLowerCase();
-
-const toHide = userMessagesDb.filter(m => {
-const s = (m.sender_email || '').trim().toLowerCase();
-const r = (m.recipient_email || '').trim().toLowerCase();
-const isMine = s === me || r === me;
-if (!isMine) return false;
-const other = s === me ? (r || ADMIN_EMAIL.toLowerCase()) : s;
-const mListKey = String(m.listing_id || m.listing_title || 'ogolne').trim().toLowerCase();
-return other === partnerLow && mListKey === listLow;
-});
-
-for (const m of toHide) {
-await hideSingleMessageForCurrentUser(m);
+const target = userMessagesDb.find(m => String(m.id) === String(msgId));
+if (target) {
+markMessageDeletedKey(target);
+const isSender = (target.sender_email || '').trim().toLowerCase() === me;
+const isRecipient = (target.recipient_email || '').trim().toLowerCase() === me;
+if (isSender) target.hidden_by_sender = true;
+if (isRecipient) target.hidden_by_recipient = true;
+if (sb && target.id && !String(target.id).startsWith('msg-')) {
+const updatePayload = {};
+if (isSender) updatePayload.hidden_by_sender = true;
+if (isRecipient) updatePayload.hidden_by_recipient = true;
+if (Object.keys(updatePayload).length) {
+sb.from(SUPABASE_TABLE_WIADOMOSCI).update(updatePayload).eq('id', target.id).then(() => {}).catch(() => {});
+}
+}
 }
 userMessagesDb = userMessagesDb.filter(m => !isMessageHiddenForCurrentUser(m));
-const combinedThreadKey = `${partnerLow}||${listLow}`;
-selectedThreadKeysForDelete = selectedThreadKeysForDelete.filter(k => k !== combinedThreadKey);
 saveUserMessagesLocal();
 updateAccountButton();
 renderAccountModal();
 }
 
-async function deleteSelectedPartnerThreads() {
-if (!selectedThreadKeysForDelete.length || !currentUser || !currentUser.email) return;
-if (!confirm(t('confirmDelMsg'))) return;
+function deleteConversationForMe(partnerEmail, listingId = '') {
+if (!currentUser || !currentUser.email) return;
+const pLow = String(partnerEmail || '').trim().toLowerCase();
+const lKey = String(listingId || '');
+if (!pLow) return;
+if (!confirm('Usunąć cały ten dialog u Ciebie? (Druga strona nadal będzie widzieć swoją kopię)')) return;
 const me = currentUser.email.trim().toLowerCase();
-const selectedSet = new Set(selectedThreadKeysForDelete.map(k => String(k).toLowerCase()));
 
-const toHide = userMessagesDb.filter(m => {
+userMessagesDb.forEach(m => {
 const s = (m.sender_email || '').trim().toLowerCase();
 const r = (m.recipient_email || '').trim().toLowerCase();
-const isMine = s === me || r === me;
-if (!isMine) return false;
-const other = s === me ? (r || ADMIN_EMAIL.toLowerCase()) : s;
-const mListKey = String(m.listing_id || m.listing_title || 'ogolne').trim().toLowerCase();
-return selectedSet.has(`${other}||${mListKey}`);
+const mLid = String(m.listing_id || '');
+const matchesPartner = (s === me && r === pLow) || (r === me && s === pLow);
+const matchesListing = !lKey || mLid === lKey;
+if (matchesPartner && matchesListing) {
+markMessageDeletedKey(m);
+if (s === me) m.hidden_by_sender = true;
+if (r === me) m.hidden_by_recipient = true;
+if (sb && m.id && !String(m.id).startsWith('msg-')) {
+const upd = {};
+if (s === me) upd.hidden_by_sender = true;
+if (r === me) upd.hidden_by_recipient = true;
+if (Object.keys(upd).length) {
+sb.from(SUPABASE_TABLE_WIADOMOSCI).update(upd).eq('id', m.id).then(() => {}).catch(() => {});
+}
+}
+}
 });
 
-for (const m of toHide) {
-await hideSingleMessageForCurrentUser(m);
+userMessagesDb = userMessagesDb.filter(m => !isMessageHiddenForCurrentUser(m));
+selectedThreadKeysForDelete = selectedThreadKeysForDelete.filter(k => k !== `${pLow}::${lKey}`);
+saveUserMessagesLocal();
+updateAccountButton();
+renderAccountModal();
 }
+
+function deleteSelectedConversationsForMe() {
+if (!currentUser || !currentUser.email || !selectedThreadKeysForDelete.length) return;
+if (!confirm(`Usunąć zaznaczone dialogi (${selectedThreadKeysForDelete.length}) u Ciebie? (U rozmówców pozostaną widoczne)`)) return;
+const me = currentUser.email.trim().toLowerCase();
+
+selectedThreadKeysForDelete.forEach(key => {
+const parts = String(key).split('::');
+const pLow = parts[0] || '';
+const lKey = parts.slice(1).join('::') || '';
+userMessagesDb.forEach(m => {
+const s = (m.sender_email || '').trim().toLowerCase();
+const r = (m.recipient_email || '').trim().toLowerCase();
+const mLid = String(m.listing_id || '');
+const matchesPartner = (s === me && r === pLow) || (r === me && s === pLow);
+const matchesListing = !lKey || mLid === lKey;
+if (matchesPartner && matchesListing) {
+markMessageDeletedKey(m);
+if (s === me) m.hidden_by_sender = true;
+if (r === me) m.hidden_by_recipient = true;
+if (sb && m.id && !String(m.id).startsWith('msg-')) {
+const upd = {};
+if (s === me) upd.hidden_by_sender = true;
+if (r === me) upd.hidden_by_recipient = true;
+if (Object.keys(upd).length) {
+sb.from(SUPABASE_TABLE_WIADOMOSCI).update(upd).eq('id', m.id).then(() => {}).catch(() => {});
+}
+}
+}
+});
+});
+
 userMessagesDb = userMessagesDb.filter(m => !isMessageHiddenForCurrentUser(m));
 selectedThreadKeysForDelete = [];
 saveUserMessagesLocal();
@@ -4790,111 +4820,314 @@ updateAccountButton();
 renderAccountModal();
 }
 
-function toggleAddFields() {
-const type = document.getElementById('newType').value;
-const isAuction = type === 'auction';
-const isFree = type === 'free';
-document.getElementById('salePriceBox').style.display = (!isAuction && !isFree) ? 'block' : 'none';
-document.getElementById('auctionFieldsBox').style.display = isAuction ? 'block' : 'none';
-document.getElementById('newPrice').required = (!isAuction && !isFree);
-document.getElementById('newStartPrice').required = isAuction;
-if (isFree) {
-document.getElementById('newPrice').value = 0;
+function translateSingleMessage(msgId, rawText) {
+const key = String(msgId || rawText || '');
+if (translatedMessagesCache[key]) {
+delete translatedMessagesCache[key];
+renderAccountModal();
+return;
 }
+const text = String(rawText || '').trim();
+if (!text) return;
+
+const hasPolishChars = /[ąćęłńóśźż]/i.test(text) || /\b(czy|jest|mam|cena|wysyłka|odbiór|dzisiaj|można|proszę|dziękuję|ogłoszenie|sprzedam|kupię|witam|cześć)\b/i.test(text);
+const plToNl = [
+[/\bczy ogłoszenie jest aktualne\??/gi, 'Is deze advertentie nog beschikbaar?'],
+[/\bczy możliwa jest wysyłka\??/gi, 'Is verzenden mogelijk?'],
+[/\bmogę odebrać dzisiaj\.?/gi, 'Ik kan het vandaag ophalen.'],
+[/\bjaka jest ostateczna cena\??/gi, 'Wat is de laagste prijs?'],
+[/\bdzień dobry\b/gi, 'Goedendag'],
+[/\bwitam\b/gi, 'Hallo'],
+[/\bcześć\b/gi, 'Hoi'],
+[/\bdziękuję\b/gi, 'Dank je'],
+[/\bproszę\b/gi, 'Alstublieft'],
+[/\bstan idealny\b/gi, 'In nieuwstaat'],
+[/\bstan bardzo dobry\b/gi, 'Zeer goede staat'],
+[/\bdo negocjacji\b/gi, 'Bieden mogelijk'],
+[/\bodbiór osobisty\b/gi, 'Ophalen'],
+[/\bwysyłka\b/gi, 'Verzending'],
+[/\bcena\b/gi, 'Prijs']
+];
+const nlToPl = [
+[/\bis deze advertentie nog beschikbaar\??/gi, 'Czy ogłoszenie jest aktualne?'],
+[/\bis verzenden mogelijk\??/gi, 'Czy możliwa jest wysyłka?'],
+[/\bik kan het vandaag ophalen\.?/gi, 'Mogę odebrać dzisiaj.'],
+[/\bwat is de laagste prijs\??/gi, 'Jaka jest ostateczna cena?'],
+[/\bgoedendag\b/gi, 'Dzień dobry'],
+[/\bhallo\b/gi, 'Cześć'],
+[/\bhoi\b/gi, 'Cześć'],
+[/\bdank je\b/gi, 'Dziękuję'],
+[/\balstublieft\b/gi, 'Proszę'],
+[/\bnieuwstaat\b/gi, 'Stan idealny'],
+[/\bzeer goede staat\b/gi, 'Stan bardzo dobry'],
+[/\bbieden mogelijk\b/gi, 'Do negocjacji'],
+[/\bophalen\b/gi, 'Odbiór osobisty'],
+[/\bverzending\b/gi, 'Wysyłka'],
+[/\bprijs\b/gi, 'Cena']
+];
+
+let out = text;
+if (hasPolishChars) {
+plToNl.forEach(([rx, rep]) => { out = out.replace(rx, rep); });
+if (out === text) out = `[NL] ${text}`;
+} else {
+nlToPl.forEach(([rx, rep]) => { out = out.replace(rx, rep); });
+if (out === text) out = `[PL] ${text}`;
+}
+
+translatedMessagesCache[key] = out;
+renderAccountModal();
+}
+
+function submitSellerRating(listingId, sellerEmail, stars) {
+if (!currentUser || !currentUser.email) {
+alert(t('loginRequiredMsg'));
+return;
+}
+const numStars = Math.max(1, Math.min(5, Number(stars) || 5));
+const buyerMail = currentUser.email.trim().toLowerCase();
+const targetSeller = String(sellerEmail || '').trim().toLowerCase();
+if (!targetSeller || targetSeller === buyerMail) return;
+
+sellerRatingsDb = sellerRatingsDb.filter(r =>
+!((r.buyer_email || '').toLowerCase() === buyerMail && (r.seller_email || '').toLowerCase() === targetSeller)
+);
+sellerRatingsDb.unshift({
+id: 'rate-' + Date.now(),
+listing_id: String(listingId || ''),
+seller_email: targetSeller,
+buyer_email: buyerMail,
+stars: numStars,
+created_at: new Date().toISOString()
+});
+try { localStorage.setItem('placomarkt_seller_ratings', JSON.stringify(sellerRatingsDb)); } catch (e) {}
+renderAccountModal();
+renderListings();
+}
+
+function shareOfferLink(id, title) {
+const url = getOfferShareUrl(id);
+if (navigator.share) {
+navigator.share({ title: title || 'PlacoMarkt', url }).catch(() => {});
+} else {
+copyOfferShareLink(id);
+}
+}
+
+function toggleFavorite(id, ev) {
+if (ev) ev.stopPropagation();
+const exists = isFavoriteListing(id);
+if (exists) {
+favoriteIds = favoriteIds.filter(x => String(x) !== String(id));
+} else {
+favoriteIds.push(typeof id === 'number' ? id : String(id));
+}
+persistFavoritesState();
+document.getElementById('favCountBadge').textContent = favoriteIds.length;
+const heartBtn = document.querySelector(`.fav-heart-btn[data-fav-id="${id}"]`);
+if (heartBtn) heartBtn.textContent = exists ? '🤍' : '❤️';
+if (currentMode === 'favorites') {
+renderCountryUI();
+} else {
+const visible = (listingsData[currentCountry] || []).filter(i => !i.hidden);
+const favTabPill = document.querySelector('#modeTabs .mode-tab.fav-tab .count-pill');
+if (favTabPill) favTabPill.textContent = visible.filter(i => isFavoriteListing(i.id)).length;
+}
+}
+
+function setMode(mode) { currentMode = mode; renderCountryUI(); }
+function selectCategoryFromSearch(cat) {
+currentCategory = cat;
+currentSubcategory = 'all';
+renderSubcategoryStrip();
+renderBreadcrumb();
+renderListings();
+}
+function quickSearch(term) {
+document.getElementById('searchInput').value = term;
+currentCategory = 'all';
+currentSubcategory = 'all';
+document.getElementById('searchCatSelect').value = 'all';
+renderSubcategoryStrip();
+renderBreadcrumb();
+renderListings();
+}
+function resetFilters() {
+currentMode = 'all';
+currentCategory = 'all';
+currentSubcategory = 'all';
+document.getElementById('searchInput').value = '';
+document.getElementById('cityInput').value = userPrefs['defaultCity' + currentCountry] || '';
+if (document.getElementById('radiusSelect')) document.getElementById('radiusSelect').value = 'all';
+document.getElementById('filterCondition').value = 'all';
+document.getElementById('filterMinPrice').value = '';
+document.getElementById('filterMaxPrice').value = '';
+document.getElementById('sortSelect').value = 'featured';
+renderCountryUI();
+}
+function setLayoutView(v) {
+userPrefs.layoutView = v; savePrefs();
+document.getElementById('listingsGrid').classList.toggle('list-view', v === 'list');
+document.getElementById('btnViewGrid').classList.toggle('active', v === 'grid');
+document.getElementById('btnViewList').classList.toggle('active', v === 'list');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openSettings() {
+setSettingsFolder(activeSettingsFolder);
+document.getElementById('settingsModal').classList.add('open');
+}
+function toggleSettingPref(key, val) {
+userPrefs[key] = val; savePrefs();
+if (key === 'darkMode') document.body.classList.toggle('dark-mode', Boolean(val));
+}
+function setDefaultCityPref(val) {
+userPrefs['defaultCity' + currentCountry] = val; savePrefs();
+document.getElementById('cityInput').value = val; renderListings();
+}
+function exportUserData() {
+const blob = new Blob([JSON.stringify({ currentCountry, currentLang, favoriteIds, userPrefs }, null, 2)], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a'); a.href = url; a.download = 'placomarkt-backup.json'; a.click(); URL.revokeObjectURL(url);
+}
+function resetLocalStorageData() {
+if (!confirm('Reset?')) return;
+localStorage.clear(); location.reload();
 }
 
 function applyAddModalTranslations() {
-const setTxt = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = t(key); };
-setTxt('addModalTitle', 'addTitleModal');
-setTxt('lblAddType', 'addType');
-setTxt('optTypeSale', 'tabSale');
-setTxt('optTypeAuction', 'tabAuction');
-setTxt('optTypeFree', 'tabFree');
-setTxt('lblAddCond', 'addCond');
-setTxt('optAddCondNew', 'condNew');
-setTxt('optAddCondUsed', 'condUsed');
-setTxt('optAddCondNa', 'addCondNa');
-setTxt('lblAddTitle', 'addOfferTitle');
-setTxt('lblAddAlias', 'addAlias');
-setTxt('lblAddPhotos', 'addPhotos');
-setTxt('lblAddCat', 'addCat');
-setTxt('lblAddSubcat', 'addSubcat');
-setTxt('lblAddCity', 'addCity');
-setTxt('lblAddPrice', 'addPrice');
-setTxt('lblAddStartPrice', 'addStartPrice');
-setTxt('lblAddAuctionDays', 'addAuctionDays');
-setTxt('optAuction7', 'optDays7');
-setTxt('optAuction10', 'optDays10');
-setTxt('optAuction14', 'optDays14');
-setTxt('lblAddReserve', 'addReserve');
-setTxt('lblAddBuyNow', 'addBuyNow');
-setTxt('lblAddShipping', 'addShipping');
-setTxt('lblAddPhoneHead', 'addPhoneHead');
-setTxt('lblAddSharePhone', 'addSharePhone');
-setTxt('lblAddDesc', 'addDesc');
-setTxt('lblAddSub', 'addSub');
-setTxt('lblAddVis', 'addVis');
-setTxt('promoDaysStd', 'addDays');
-setTxt('promoTagUrgent', 'badgeUrgent');
-setTxt('submitOfferBtn', 'addSubmit');
+const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+setText('addModalTitle', t('addTitleModal'));
+setText('lblAddType', t('addType'));
+setText('optTypeSale', t('tabSale'));
+setText('optTypeAuction', t('tabAuction'));
+setText('optTypeFree', t('tabFree'));
+setText('lblAddCond', t('addCond'));
+setText('optAddCondNew', t('condNew'));
+setText('optAddCondUsed', t('condUsed'));
+setText('optAddCondNa', t('addCondNa'));
+setText('lblAddTitle', t('addOfferTitle'));
+setText('lblAddAlias', t('addAlias'));
+setText('lblAddPhotos', t('addPhotos'));
+setText('lblAddCat', t('addCat'));
+setText('lblAddSubcat', t('addSubcat'));
+setText('lblAddCity', t('addCity'));
+setText('lblAddPrice', t('addPrice'));
+setText('lblAddStartPrice', t('addStartPrice'));
+setText('lblAddReserve', t('addReserve'));
+setText('lblAddBuyNow', t('addBuyNow'));
+setText('lblAddAuctionDays', t('addAuctionDays'));
+setText('optAuction7', t('optDays7'));
+setText('optAuction10', t('optDays10'));
+setText('optAuction14', t('optDays14'));
+setText('lblAddShipping', t('addShipping'));
+setText('lblAddPhoneHead', t('addPhoneHead'));
+setText('lblAddSharePhone', t('addSharePhone'));
+setText('lblAddDesc', t('addDesc'));
+setText('lblAddSub', t('addSub'));
+setText('lblAddVis', t('addVis'));
+setText('promoDaysStd', t('addDays'));
+setText('promoTagUrgent', t('badgeUrgent'));
+const subBtn = document.getElementById('submitOfferBtn');
+if (subBtn) subBtn.textContent = editingListingId !== null ? t('saveBtn') : t('addSubmit');
 }
 
-function openAddModal(editCountry = null, editId = null) {
+function openAddModal(country = null, editId = null) {
 if (!currentUser) {
+alert(t('loginRequiredMsg'));
 openFullAccountModal('account');
 return;
 }
 applyAddModalTranslations();
-editingListingCountry = editCountry;
-editingListingId = editId;
-uploadedPhotosTemp = [];
-uploadedPhotoFilesTemp = [];
-document.getElementById('newPhotos').value = '';
+editingListingCountry = null; editingListingId = null; uploadedPhotosTemp = []; uploadedPhotoFilesTemp = [];
 document.getElementById('photoPreviewStrip').innerHTML = '';
+if (document.getElementById('newPhotos')) document.getElementById('newPhotos').value = '';
+document.getElementById('newHasSubscription').checked = false;
+document.getElementById('newPhone').value = currentUser.phone || '';
 document.getElementById('newSharePhone').checked = false;
-document.getElementById('newSharePhone').disabled = true;
-document.getElementById('newPhone').value = '';
+toggleSharePhoneCheckbox();
+
+if (editId !== null) {
+const targetCountry = country || currentCountry;
+const item = (listingsData[targetCountry] || []).find(x => String(x.id) === String(editId));
+if (item && !item.isPlaceholder) {
+editingListingCountry = targetCountry; editingListingId = item.id;
+document.getElementById('newType').value = item.type || 'sale';
+document.getElementById('newCondition').value = item.condition || 'na';
+document.getElementById('newTitle').value = item.title || '';
+document.getElementById('newSellerAlias').value = getFirstNameOrNick(item.sellerName, item.ownerEmail);
+document.getElementById('newCategory').value = item.category || 'electronics';
+populateSubcategorySelect(item.category || 'electronics', item.subcategory || '');
+document.getElementById('newCity').value = item.city || '';
+document.getElementById('newPrice').value = item.price || 0;
+document.getElementById('newStartPrice').value = item.price || 0;
+document.getElementById('newAuctionDays').value = String(item.auctionDays || 7);
+document.getElementById('newReservePrice').value = item.reservePrice || '';
+document.getElementById('newBuyNow').value = item.buyNowPrice || '';
+document.getElementById('newDesc').value = item.desc || '';
+document.getElementById('newHasSubscription').checked = Boolean(item.hasSubscription);
+document.getElementById('newPhone').value = item.phone || '';
+document.getElementById('newSharePhone').checked = Boolean(item.sharePhone && item.phone);
+toggleSharePhoneCheckbox();
+if (Array.isArray(item.photos) && item.photos.length) {
+uploadedPhotosTemp = item.photos.slice(0, MAX_PHOTOS_PER_OFFER);
+renderPhotoPreviews();
+}
+selectPromo(item.top ? 'top' : (item.urgent ? 'urgent' : 'std'));
+toggleAddFields();
+document.getElementById('submitOfferBtn').textContent = t('saveBtn');
+document.getElementById('addModal').classList.add('open');
+return;
+}
+}
+
+document.getElementById('newType').value = 'sale';
+document.getElementById('newCondition').value = 'na';
+document.getElementById('newTitle').value = '';
+document.getElementById('newSellerAlias').value = getFirstNameOrNick(currentUser.name, currentUser.email);
+const defaultCat = (currentCategory && currentCategory !== 'all') ? currentCategory : 'electronics';
+const defaultSub = (currentCategory && currentCategory !== 'all' && currentSubcategory && currentSubcategory !== 'all') ? currentSubcategory : '';
+document.getElementById('newCategory').value = defaultCat;
+populateSubcategorySelect(defaultCat, defaultSub);
+document.getElementById('newCity').value = userPrefs['defaultCity' + currentCountry] || '';
+document.getElementById('newPrice').value = '';
 document.getElementById('newStartPrice').value = '';
 document.getElementById('newAuctionDays').value = '7';
 document.getElementById('newReservePrice').value = '';
 document.getElementById('newBuyNow').value = '';
-
-if (editCountry && editId !== null) {
-const item = (listingsData[editCountry] || []).find(i => String(i.id) === String(editId));
-if (item && !item.isPlaceholder) {
-document.getElementById('newType').value = item.type || 'sale';
-document.getElementById('newCondition').value = item.condition || 'na';
-document.getElementById('newTitle').value = item.title;
-document.getElementById('newSellerAlias').value = item.sellerName || '';
-document.getElementById('newCategory').value = item.category;
-populateSubcategorySelect(item.category, item.subcategory || '');
-document.getElementById('newCity').value = item.city;
-document.getElementById('newPrice').value = item.price;
-document.getElementById('newStartPrice').value = item.price || '';
-document.getElementById('newAuctionDays').value = String(item.auctionDays || 7);
-document.getElementById('newReservePrice').value = item.reservePrice || '';
-document.getElementById('newBuyNow').value = item.buyNowPrice || '';
-document.getElementById('newShipping').value = item.shipping || 'pickup';
-document.getElementById('newPhone').value = item.phone || '';
-toggleSharePhoneCheckbox();
-document.getElementById('newSharePhone').checked = Boolean(item.sharePhone && item.phone);
-document.getElementById('newDesc').value = item.desc;
-document.getElementById('newHasSubscription').checked = Boolean(item.hasSubscription);
-uploadedPhotosTemp = Array.isArray(item.photos) ? [...item.photos].slice(0, MAX_PHOTOS_PER_OFFER) : [];
-renderPhotoPreviews();
-}
-} else {
-document.getElementById('newType').value = 'sale';
-document.getElementById('newTitle').value = '';
-document.getElementById('newPrice').value = '';
 document.getElementById('newDesc').value = '';
-document.getElementById('newCategory').value = 'electronics';
-populateSubcategorySelect('electronics', '');
-document.getElementById('newCity').value = userPrefs['defaultCity' + currentCountry] || '';
-document.getElementById('newSellerAlias').value = getFirstNameOrNick(currentUser.name, currentUser.email);
-}
-toggleAddFields();
+selectPromo('std'); toggleAddFields();
+document.getElementById('submitOfferBtn').textContent = t('addSubmit');
 document.getElementById('addModal').classList.add('open');
+}
+
+function toggleAddFields() {
+const type = document.getElementById('newType').value;
+const saleBox = document.getElementById('salePriceBox');
+const auctionBox = document.getElementById('auctionFieldsBox');
+const priceInput = document.getElementById('newPrice');
+const startPriceInput = document.getElementById('newStartPrice');
+
+if (type === 'free') {
+saleBox.style.display = 'block';
+auctionBox.style.display = 'none';
+if (priceInput) { priceInput.value = 0; priceInput.required = false; }
+if (startPriceInput) startPriceInput.required = false;
+} else if (type === 'auction') {
+saleBox.style.display = 'none';
+auctionBox.style.display = 'block';
+if (priceInput) priceInput.required = false;
+if (startPriceInput) startPriceInput.required = true;
+} else {
+saleBox.style.display = 'block';
+auctionBox.style.display = 'none';
+if (priceInput) { priceInput.required = true; if (Number(priceInput.value) === 0) priceInput.value = ''; }
+if (startPriceInput) startPriceInput.required = false;
+}
+}
+
+function selectPromo(p) {
+selectedPromo = p;
+['std', 'urgent', 'top'].forEach(k => document.getElementById('promo' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('selected', k === p));
 }
 
 function renderPhotoPreviews() {
@@ -4902,407 +5135,336 @@ const strip = document.getElementById('photoPreviewStrip');
 if (!strip) return;
 strip.innerHTML = uploadedPhotosTemp.map((src, idx) =>
 `<div class="photo-preview-item">
-<img src="${src}" alt="Preview ${idx + 1}" />
-<button type="button" class="photo-rotate-btn" onclick="rotateUploadedPhoto(${idx}, 90)">&#8635; ${t('rotateBtn')}</button>
+<img src="${src}" alt="Zdjęcie ${idx + 1}" />
+<button type="button" class="photo-rotate-btn" onclick="rotateUploadedPhoto(${idx}, 90)">&#8635; 90°</button>
 </div>`
 ).join('');
 }
 
-function handlePhotoUpload(event) {
-const files = Array.from(event.target.files || []).slice(0, MAX_PHOTOS_PER_OFFER);
-uploadedPhotosTemp = [];
-uploadedPhotoFilesTemp = files;
-if (!files.length) { renderPhotoPreviews(); return; }
-files.forEach(file => {
+function handlePhotoUpload(e) {
+const files = Array.from(e.target.files || []).slice(0, MAX_PHOTOS_PER_OFFER);
+uploadedPhotosTemp = []; uploadedPhotoFilesTemp = files;
+document.getElementById('photoPreviewStrip').innerHTML = '';
+files.forEach((f, idx) => {
 const reader = new FileReader();
-reader.onload = e => {
-uploadedPhotosTemp.push(e.target.result);
+reader.onload = ev => {
+uploadedPhotosTemp.push(ev.target.result);
 renderPhotoPreviews();
 };
-reader.readAsDataURL(file);
+reader.readAsDataURL(f);
 });
 }
 
 async function submitListing(e) {
 e.preventDefault();
 if (!currentUser) {
+alert(t('loginRequiredMsg'));
 closeModal('addModal');
 openFullAccountModal('account');
 return;
 }
 const submitBtn = document.getElementById('submitOfferBtn');
 if (submitBtn) submitBtn.disabled = true;
+setOfferProgress(12, 'Przygotowanie ogłoszenia...');
 
-try {
-setOfferProgress(15, '15%');
 const type = document.getElementById('newType').value;
 const cat = document.getElementById('newCategory').value;
 const subcat = document.getElementById('newSubcategory').value || '';
 const catObj = getCatById(cat);
-const isFree = type === 'free';
-const isAuction = type === 'auction';
-const rawPrice = isFree ? 0 : isAuction ? Number(document.getElementById('newStartPrice').value || 0) : Number(document.getElementById('newPrice').value || 0);
-const auctionDays = isAuction ? Number(document.getElementById('newAuctionDays').value || 7) : null;
-const auctionEndsAt = isAuction ? new Date(Date.now() + auctionDays * 24 * 60 * 60 * 1000).toISOString() : null;
-const reservePrice = isAuction && document.getElementById('newReservePrice').value ? Number(document.getElementById('newReservePrice').value) : null;
-const buyNowPrice = isAuction && document.getElementById('newBuyNow').value ? Number(document.getElementById('newBuyNow').value) : null;
-const rawPhone = document.getElementById('newPhone').value.trim();
-const sharePhone = Boolean(rawPhone && document.getElementById('newSharePhone').checked);
-const aliasVal = getFirstNameOrNick(document.getElementById('newSellerAlias').value.trim() || currentUser.name, currentUser.email);
+const subObj = (catObj && subcat) ? (catObj.subs || []).find(s => s.id === subcat) : null;
+const title = document.getElementById('newTitle').value.trim();
+const sellerAliasInput = document.getElementById('newSellerAlias').value.trim();
+const finalSellerName = sellerAliasInput || getFirstNameOrNick(currentUser?.name, currentUser?.email);
+const city = document.getElementById('newCity').value.trim();
+const desc = document.getElementById('newDesc').value.trim();
+const hasSubscription = Boolean(document.getElementById('newHasSubscription')?.checked);
+const phone = document.getElementById('newPhone').value.trim();
+const sharePhone = Boolean(phone && document.getElementById('newSharePhone').checked);
+const auctionDays = Number(document.getElementById('newAuctionDays')?.value || 7);
+const reservePriceRaw = Number(document.getElementById('newReservePrice')?.value || 0);
+const buyNowPriceRaw = Number(document.getElementById('newBuyNow')?.value || 0);
+const reservePrice = (type === 'auction' && reservePriceRaw > 0) ? reservePriceRaw : null;
+const buyNowPrice = (type === 'auction' && buyNowPriceRaw > 0) ? buyNowPriceRaw : null;
+const auctionEndsAt = type === 'auction' ? new Date(Date.now() + auctionDays * 24 * 60 * 60 * 1000).toISOString() : null;
 
-let finalPhotos = uploadedPhotosTemp.filter(src => typeof src === 'string' && !src.startsWith('data:'));
-if (sb && uploadedPhotoFilesTemp.length) {
-setOfferProgress(45, '45%');
-for (const file of uploadedPhotoFilesTemp) {
-const uploadedUrl = await uploadFileToBucket(file, 'oferty/');
-if (uploadedUrl) finalPhotos.push(uploadedUrl);
+let price = 0;
+if (type === 'free') price = 0;
+else if (type === 'auction') price = Number(document.getElementById('newStartPrice')?.value || 0);
+else price = Number(document.getElementById('newPrice').value || 0);
+
+setOfferProgress(35, 'Przetwarzanie zdjęć...');
+let finalPhotos = uploadedPhotosTemp.filter(src => src && !src.startsWith('data:'));
+if (uploadedPhotoFilesTemp.length && sb) {
+for (let i = 0; i < uploadedPhotoFilesTemp.length; i++) {
+const url = await uploadFileToBucket(uploadedPhotoFilesTemp[i], '');
+if (url) finalPhotos.push(url);
+setOfferProgress(35 + Math.round(((i + 1) / uploadedPhotoFilesTemp.length) * 30), `Przesyłanie zdjęcia ${i + 1}/${uploadedPhotoFilesTemp.length}...`);
 }
 }
-if (!finalPhotos.length && uploadedPhotosTemp.length) finalPhotos = [...uploadedPhotosTemp];
+if (!finalPhotos.length && uploadedPhotosTemp.length) finalPhotos = uploadedPhotosTemp.slice(0, MAX_PHOTOS_PER_OFFER);
 finalPhotos = finalPhotos.slice(0, MAX_PHOTOS_PER_OFFER);
 
-const titleVal = document.getElementById('newTitle').value.trim();
-const cityVal = document.getElementById('newCity').value.trim();
-const descVal = document.getElementById('newDesc').value.trim();
+const targetCountry = editingListingCountry || currentCountry;
 
-const newItem = {
-id: editingListingId || ('local-' + Date.now()),
-country: currentCountry,
-fromSupabaseOgloszenia: false,
-isPlaceholder: false,
-offerStatus: 'active',
-ownerId: currentUser.id,
-ownerEmail: currentUser.email,
-type,
-auctionDays,
-auctionEndsAt,
-reservePrice,
-buyNowPrice,
-category: cat,
-subcategory: subcat,
-condition: document.getElementById('newCondition').value,
-title: titleVal,
-city: cityVal,
-price: rawPrice,
-shipping: document.getElementById('newShipping').value,
-icon: catObj ? catObj.icon : '📦',
-photos: finalPhotos,
-top: selectedPromo === 'top',
-hasSubscription: document.getElementById('newHasSubscription').checked,
-urgent: selectedPromo === 'urgent',
-pirateFlag: false,
-hidden: false,
-views: 1,
-sellerName: aliasVal,
-sellerVerified: true,
-phone: rawPhone,
-sharePhone,
-desc: descVal
+if (editingListingId !== null) {
+setOfferProgress(78, 'Zapisywanie zmian...');
+const idx = (listingsData[targetCountry] || []).findIndex(x => String(x.id) === String(editingListingId));
+if (idx >= 0) {
+const existingItem = listingsData[targetCountry][idx];
+const updatedItem = {
+...existingItem,
+type, category: cat, subcategory: subcat, condition: document.getElementById('newCondition').value,
+title, city, price, auctionDays, auctionEndsAt, reservePrice, buyNowPrice,
+photos: finalPhotos.length ? finalPhotos : existingItem.photos,
+top: selectedPromo === 'top', urgent: selectedPromo === 'urgent', hasSubscription,
+sellerName: finalSellerName, phone, sharePhone, desc
 };
-
-let savedToDb = false;
-let dbErrorMessage = '';
-
-if (sb) {
-setOfferProgress(75, '75%');
-const basePayload = {
-tytul: titleVal,
-cena: rawPrice,
-kategoria: cat,
-kraj: currentCountry,
-miejscowosc: cityVal,
-opis: descVal,
-zdjecie_url: finalPhotos[0] || null,
-zdjecia: finalPhotos,
-seller_name: aliasVal,
-owner_email: currentUser.email,
-forma_sprzedazy: type,
-status_oferty: 'active'
-};
-
-const extendedPayload = {
-...basePayload,
-podkategoria: subcat || null,
-...(isAuction ? {
-auction_days: auctionDays,
-auction_ends_at: auctionEndsAt,
-reserve_price: reservePrice,
-buy_now_price: buyNowPrice
-} : {})
-};
-
-if (editingListingCountry && editingListingId !== null) {
-const existingItem = (listingsData[editingListingCountry] || []).find(x => String(x.id) === String(editingListingId));
-if (existingItem && existingItem.fromSupabaseOgloszenia) {
-let { error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).update(extendedPayload).eq('id', editingListingId);
-if (error) {
-const fallbackRes = await sb.from(SUPABASE_TABLE_OGLOSZENIA).update(basePayload).eq('id', editingListingId);
-error = fallbackRes.error;
-}
-if (!error) { newItem.id = editingListingId; newItem.fromSupabaseOgloszenia = true; savedToDb = true; }
-else { dbErrorMessage = error.message || error.code || 'Błąd aktualizacji w Supabase'; }
-}
-} else {
-let { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([extendedPayload]).select();
-if (error) {
-const fallbackRes = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([basePayload]).select();
-data = fallbackRes.data;
-error = fallbackRes.error;
-}
-if (!error && Array.isArray(data) && data[0]) {
-newItem.id = data[0].id;
-newItem.fromSupabaseOgloszenia = true;
-savedToDb = true;
-} else if (error) {
-dbErrorMessage = error.message || error.code || 'Błąd zapisu w Supabase';
+listingsData[targetCountry][idx] = updatedItem;
+upsertLocalListing(targetCountry, updatedItem);
+if (sb && existingItem.fromSupabaseOgloszenia) {
+try {
+await sb.from(SUPABASE_TABLE_OGLOSZENIA).update({
+tytul: title, cena: price, kategoria: cat, podkategoria: subcat, miejscowosc: city, opis: desc,
+forma_sprzedazy: type, auction_days: auctionDays, auction_ends_at: auctionEndsAt,
+reserve_price: reservePrice, buy_now_price: buyNowPrice,
+zdjecie_url: finalPhotos[0] || existingItem.photos?.[0] || null,
+zdjecia: finalPhotos.length ? finalPhotos : (existingItem.photos || [])
+}).eq('id', editingListingId);
+} catch (err) {}
 }
 }
-}
-
-if (editingListingCountry && editingListingId !== null) {
-const idx = (listingsData[editingListingCountry] || []).findIndex(i => String(i.id) === String(editingListingId));
-if (idx >= 0) listingsData[editingListingCountry][idx] = newItem;
-upsertLocalListing(editingListingCountry, newItem);
-} else {
-listingsData[currentCountry].unshift(newItem);
-upsertLocalListing(currentCountry, newItem);
-}
-
-setOfferProgress(100, '100%', 2500);
+setOfferProgress(100, 'Zapisano zmiany!', 1200);
+if (submitBtn) submitBtn.disabled = false;
 closeModal('addModal');
 renderCountryUI();
-if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal();
-if (savedToDb) {
-await syncFromSupabase();
-} else if (sb && dbErrorMessage) {
-setDbStatus(`Ogłoszenie zapisane w tej przeglądarce, ale baza Supabase zwróciła błąd: ${dbErrorMessage}`);
-}
-} finally {
-if (submitBtn) submitBtn.disabled = false;
-}
+return;
 }
 
-async function deleteListingByAuthorOrAdmin(country, id) {
-const arr = listingsData[country] || [];
-const item = arr.find(x => String(x.id) === String(id));
-if (!item || item.isPlaceholder) return;
-if (!isListingOwnedByMe(item) && !hasAdminPermission()) return;
+setOfferProgress(72, 'Zapisywanie ogłoszenia...');
+const newEntry = {
+id: Date.now(), country: targetCountry, fromSupabaseOgloszenia: false, isPlaceholder: false,
+offerStatus: 'active',
+ownerEmail: currentUser?.email || null, ownerId: currentUser?.id || null,
+type, category: cat, subcategory: subcat, condition: document.getElementById('newCondition').value,
+title, city, price, auctionDays, auctionEndsAt, reservePrice, buyNowPrice,
+icon: catObj ? catObj.icon : '📦', photos: finalPhotos,
+top: selectedPromo === 'top', urgent: selectedPromo === 'urgent', hasSubscription,
+views: 1, sellerName: finalSellerName, sellerVerified: true, phone, sharePhone, desc
+};
 
-const ok = confirm(currentLang === 'PL'
-? `Czy na pewno chcesz usunąć ogłoszenie „${item.title}”?`
-: `Weet je zeker dat je advertentie "${item.title}" wilt verwijderen?`);
-if (!ok) return;
-
-const photoUrlsToDelete = collectListingPhotos(item);
-
-if (sb && item.fromSupabaseOgloszenia) {
+if (sb) {
 try {
-await sb.from(SUPABASE_TABLE_OGLOSZENIA).delete().eq('id', id);
-} catch (e) {}
+const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([{
+tytul: title, cena: price, kategoria: cat, podkategoria: subcat, kraj: targetCountry,
+miejscowosc: city, opis: desc, zdjecie_url: finalPhotos[0] || null, zdjecia: finalPhotos,
+seller_name: finalSellerName, owner_email: currentUser?.email || null, forma_sprzedazy: type,
+auction_days: auctionDays, auction_ends_at: auctionEndsAt, reserve_price: reservePrice, buy_now_price: buyNowPrice
+}]).select();
+if (!error && Array.isArray(data) && data[0]) {
+newEntry.id = data[0].id;
+newEntry.fromSupabaseOgloszenia = true;
+}
+} catch (err) {}
 }
 
-await deletePhotosFromStorage(photoUrlsToDelete);
+markAsMyListing(newEntry.id);
+upsertLocalListing(targetCountry, newEntry);
+if (!listingsData[targetCountry]) listingsData[targetCountry] = [];
+listingsData[targetCountry].unshift(newEntry);
 
-listingsData[country] = arr.filter(x => String(x.id) !== String(id));
-removeLocalListing(country, id);
-favoriteIds = favoriteIds.filter(fid => String(fid) !== String(id));
-persistFavoritesState();
+setOfferProgress(100, 'Ogłoszenie dodane!', 1500);
+if (submitBtn) submitBtn.disabled = false;
+closeModal('addModal');
 renderCountryUI();
-if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal();
-if (document.getElementById('adminModal')?.classList.contains('open')) renderAdminPanel();
+}
+
+function getAllUserListings() {
+const out = [];
+['NL', 'PL'].forEach(c => {
+(listingsData[c] || []).forEach(item => {
+if (!item.isPlaceholder && isListingOwnedByMe(item)) out.push({ ...item, country: c });
+});
+});
+return out;
 }
 
 function renderAccountModal() {
-const box = document.getElementById('accountModalBox');
 const body = document.getElementById('accountModalBody');
 const heading = document.getElementById('accountModalHeading');
+if (!body) return;
+if (heading) heading.textContent = t('account');
+
 if (!currentUser) {
-box.classList.remove('hub-modal'); box.style.maxWidth = '500px';
-heading.textContent = t('account');
 body.innerHTML = `
 <div class="auth-switch-tabs">
 <button type="button" class="auth-switch-btn ${authModalTab === 'login' ? 'active' : ''}" onclick="authModalTab='login';renderAccountModal()">${t('loginTab')}</button>
 <button type="button" class="auth-switch-btn ${authModalTab === 'register' ? 'active' : ''}" onclick="authModalTab='register';renderAccountModal()">${t('regTab')}</button>
 </div>
 ${authModalTab === 'login' ? `
-<form onsubmit="handleAccountLogin(event)">
-<div class="form-group"><input type="email" id="loginEmail" required placeholder="E-mail" /></div>
-<div class="form-group" style="margin-bottom:8px"><input type="password" id="loginPass" required placeholder="${t('passPh')}" /></div>
+<form onsubmit="handleAuthLogin(event)">
+<div class="form-group"><label>E-mail</label><input type="email" id="loginEmail" required /></div>
+<div class="form-group"><label>${t('passPh')}</label><input type="password" id="loginPass" required /></div>
 <div class="auth-checks-row">
-<label><input type="checkbox" onchange="toggleLoginPassword(this.checked, 'loginPass')" /> <span>${t('showPass')}</span></label>
-<label><input type="checkbox" id="rememberPassCheck" checked /> <span>${t('rememberPass')}</span></label>
+<label><input type="checkbox" id="showPassCheckbox" onchange="toggleLoginPassword(this.checked, 'loginPass')" /> ${t('showPass')}</label>
+<label><input type="checkbox" id="rememberPassCheckbox" checked /> ${t('rememberPass')}</label>
 </div>
 <div class="forgot-pass-row">
-<button type="button" class="forgot-pass-link" id="forgotPassBtn" onclick="handleForgotPasswordClick()">${t('forgotPassBtn')}</button>
+<button type="button" id="forgotPassBtn" class="forgot-pass-link" onclick="handleForgotPasswordClick()">${t('forgotPassBtn')}</button>
 </div>
 <button type="submit" class="add-btn" style="width:100%;justify-content:center">${t('loginBtn')}</button>
-<div class="auth-feedback-msg" id="authFeedbackMsg"></div>
+<div id="authFeedbackMsg" class="auth-feedback-msg"></div>
 </form>
-<div class="alt-login-divider">&mdash; ${t('orLabel')} &mdash;</div>
-<button type="button" class="alt-login-btn" onclick="loginWithGoogleOAuth()"><span class="google-g-badge">G</span> Google</button>
 ` : `
-<form onsubmit="handleAccountRegister(event)">
-<div class="form-group"><input type="text" id="regName" required placeholder="${t('addAlias')}" /></div>
-<div class="form-group"><input type="email" id="regEmail" required placeholder="E-mail" /></div>
-<div class="form-group" style="margin-bottom:8px"><input type="password" id="regPass" required placeholder="${t('passPh')}" /></div>
-<div class="auth-checks-row">
-<label><input type="checkbox" onchange="toggleLoginPassword(this.checked, 'regPass')" /> <span>${t('showPass')}</span></label>
-</div>
-<button type="submit" class="add-btn" style="width:100%;justify-content:center;background:var(--green)">${t('regBtn')}</button>
+<form onsubmit="handleAuthRegister(event)">
+<div class="form-group"><label>${t('addAlias')}</label><input type="text" id="regName" required /></div>
+<div class="form-group"><label>E-mail</label><input type="email" id="regEmail" required /></div>
+<div class="form-group"><label>${t('passPh')}</label><input type="password" id="regPass" required /></div>
+<button type="submit" class="add-btn" style="width:100%;justify-content:center">${t('regBtn')}</button>
+<div id="authFeedbackMsg" class="auth-feedback-msg"></div>
 </form>
-<div class="alt-login-divider">&mdash; ${t('orLabel')} &mdash;</div>
-<button type="button" class="alt-login-btn" onclick="loginWithGoogleOAuth()"><span class="google-g-badge">G</span> Google</button>`}`;
+`}
+<div class="alt-login-divider">${t('orLabel')}</div>
+<button type="button" class="alt-login-btn" onclick="loginWithGoogle()"><span class="google-g-badge">G</span> Google</button>`;
 return;
 }
 
-box.classList.add('hub-modal'); box.style.maxWidth = '1180px';
-const displayNick = getFirstNameOrNick(currentUser.name, currentUser.email);
-heading.textContent = `${t('hello')} ${displayNick}!`;
-const myAds = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).filter(isListingOwnedByMe).map(i => ({ ...i, country: c })));
-const me = (currentUser.email || '').trim().toLowerCase();
+const myAds = getAllUserListings();
+const meLow = (currentUser.email || '').trim().toLowerCase();
 const myMsgs = userMessagesDb.filter(m => {
 if (isMessageHiddenForCurrentUser(m)) return false;
 const s = (m.sender_email || '').trim().toLowerCase();
 const r = (m.recipient_email || '').trim().toLowerCase();
-if (s === me || r === me) return true;
+if (s === meLow || r === meLow) return true;
 if (!r && m.listing_id) {
 const item = Object.values(listingsData).flat().find(x => String(x.id) === String(m.listing_id));
 return item && isListingOwnedByMe(item);
 }
 return false;
 });
-const myPriceOffers = priceOffersDb.filter(o =>
-(o.seller_email || '').trim().toLowerCase() === me ||
-(o.buyer_email || '').trim().toLowerCase() === me
-);
-const inboxTotal = myMsgs.length + myPriceOffers.length;
 
-let mainHtml = '';
-if (hubTopTab === 'sell') {
-mainHtml = `<h3 style="margin-bottom:10px">${t('myAds')} (${myAds.length})</h3><div class="admin-list">` +
-(myAds.map(ad => `
-<div class="admin-row">
-<div>
-<button type="button" class="my-ad-title-link" onclick="openOwnListingFromAccount('${ad.country}', '${ad.id}')">${ad.title}</button>
-<div style="font-size:12px;color:var(--muted)">${ad.country} &bull; ${ad.city} &bull; ${formatPrice(ad.price, ad.type === 'free')} &bull; <strong>${ad.offerStatus === 'reserved' ? t('badgeReserved') : ad.offerStatus === 'sold' ? t('badgeSold') : t('markActiveBtn')}</strong></div>
-</div>
-<div class="admin-row-actions">
-<button type="button" class="mini-btn green" onclick="updateOfferStatus('${ad.country}', '${ad.id}', 'active')">${t('markActiveBtn')}</button>
-<button type="button" class="mini-btn amber" onclick="updateOfferStatus('${ad.country}', '${ad.id}', 'reserved')">${t('markReservedBtn')}</button>
-<button type="button" class="mini-btn" onclick="updateOfferStatus('${ad.country}', '${ad.id}', 'sold')">${t('markSoldBtn')}</button>
-<button type="button" class="mini-btn blue" onclick="refreshListingTimestamp('${ad.country}', '${ad.id}')">&#8635; ${t('refreshOfferBtn')}</button>
-<button type="button" class="mini-btn blue" onclick="closeModal('accountModal');openAddModal('${ad.country}', '${ad.id}')">${t('editBtn')}</button>
-<button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${ad.country}', '${ad.id}')">${t('delBtn')}</button>
-</div>
-</div>`).join('') || `<p style="color:var(--muted)">0</p>`) + `</div>`;
-} else if (hubTopTab === 'buy') {
-const favItems = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).filter(i => isFavoriteListing(i.id)));
-mainHtml = `<h3 style="margin-bottom:10px">${t('tabFav')} (${favItems.length})</h3><div class="admin-list">` +
-(favItems.map(f => `<div class="admin-row"><div><strong>${f.title}</strong> (${f.city})</div><button type="button" class="mini-btn blue" onclick="closeModal('accountModal');openDetail('${f.id}')">${t('details')}</button></div>`).join('') || `<p style="color:var(--muted)">0</p>`) + `</div>`;
-} else if (hubTopTab === 'messages') {
-const offersHtml = myPriceOffers.length ? `<div class="admin-list" style="margin-bottom:16px">` + myPriceOffers.map(o => {
-const isSeller = (o.seller_email || '').toLowerCase() === me;
-const statusCls = o.status === 'accepted' ? 'accepted' : o.status === 'rejected' ? 'rejected' : 'pending';
-return `
-<div class="offer-proposal-card ${statusCls}">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-<strong>${o.listing_title}</strong>
-<span class="offer-status-pill ${statusCls}">${o.status === 'accepted' ? t('offerAcceptedTxt') : o.status === 'rejected' ? t('offerRejectedTxt') : t('offerPendingTxt')}</span>
-</div>
-<div style="font-size:13px;margin-bottom:8px">
-<strong>${formatPrice(o.proposed_price, false)}</strong> (${isSeller ? o.buyer_name : o.seller_email})
-</div>
-${isSeller && o.status === 'pending' ? `
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="mini-btn green" onclick="respondToPriceProposal('${o.id}', 'accepted')">${t('acceptOfferBtn')}</button>
-<button type="button" class="mini-btn red" onclick="respondToPriceProposal('${o.id}', 'rejected')">${t('rejectOfferBtn')}</button>
-</div>` : ''}
-</div>`;
-}).join('') + `</div>` : '';
-
-const threadsMap = new Map();
-myMsgs.forEach(m => {
+const groupedThreads = [];
+const threadMap = new Map();
+const sortedMsgs = [...myMsgs].sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
+sortedMsgs.forEach(m => {
 const s = (m.sender_email || '').trim().toLowerCase();
 const r = (m.recipient_email || '').trim().toLowerCase();
-const isOutgoing = s === me;
-const partnerEmail = isOutgoing ? (r || ADMIN_EMAIL.toLowerCase()) : s;
-const listingKey = String(m.listing_id || m.listing_title || 'ogolne').trim().toLowerCase();
-const threadKey = `${partnerEmail}||${listingKey}`;
-if (!threadsMap.has(threadKey)) {
-threadsMap.set(threadKey, {
-threadKey,
+const isOutgoing = s === meLow;
+const partnerEmail = isOutgoing ? (r || ADMIN_EMAIL.toLowerCase()) : (s || 'nieznany@placomarkt.online');
+const listingKey = String(m.listing_id || '');
+const key = `${partnerEmail}::${listingKey}`;
+if (!threadMap.has(key)) {
+const tObj = {
+key,
 partnerEmail,
-partnerName: isOutgoing ? getFirstNameOrNick('', partnerEmail) : getFirstNameOrNick(m.sender_name, partnerEmail),
-listingId: m.listing_id || '',
-listingTitle: m.listing_title || 'PlacoMarkt',
+partnerName: isOutgoing ? partnerEmail : getFirstNameOrNick(m.sender_name, partnerEmail),
+listingId: listingKey,
+listingTitle: m.listing_title || '',
 messages: []
-});
+};
+threadMap.set(key, tObj);
+groupedThreads.push(tObj);
 }
-threadsMap.get(threadKey).messages.push(m);
+threadMap.get(key).messages.push(m);
+});
+groupedThreads.sort((a, b) => {
+const lastA = a.messages[a.messages.length - 1]?.created_at || 0;
+const lastB = b.messages[b.messages.length - 1]?.created_at || 0;
+return new Date(lastB).getTime() - new Date(lastA).getTime();
 });
 
-const threads = Array.from(threadsMap.values());
-const validThreadKeys = new Set(threads.map(th => th.threadKey));
-selectedThreadKeysForDelete = selectedThreadKeysForDelete.filter(k => validThreadKeys.has(k));
+const incomingOffers = priceOffersDb.filter(o => (o.seller_email || '').toLowerCase() === meLow);
+const mySentOffers = priceOffersDb.filter(o => (o.buyer_email || '').toLowerCase() === meLow);
+const displayNick = getFirstNameOrNick(currentUser.name, currentUser.email);
 
-const bulkDeleteBarHtml = threads.length ? `
-<div class="bulk-msg-bar">
-<span style="font-size:13px;font-weight:700">${t('msgsLabel')}: ${threads.length}</span>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-${selectedThreadKeysForDelete.length > 0 ? `
-<button type="button" class="mini-btn red" onclick="deleteSelectedPartnerThreads()">
-${t('delSelectedPartnersBtn')} (${selectedThreadKeysForDelete.length})
-</button>
-<button type="button" class="mini-btn" onclick="clearSelectedThreadsForDelete()">
-${t('clearSelectionBtn')}
-</button>` : ''}
+body.innerHTML = `
+<div class="hub-top-tabs">
+<button type="button" class="hub-top-tab ${hubTopTab === 'buy' ? 'active' : ''}" onclick="hubTopTab='buy';renderAccountModal()">${t('megaBuy')} (${mySentOffers.length})</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'sell' ? 'active' : ''}" onclick="hubTopTab='sell';renderAccountModal()">${t('megaSell')} (${myAds.length})</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'messages' ? 'active' : ''}" onclick="hubTopTab='messages';renderAccountModal()">${t('msgsLabel')} (${groupedThreads.length + incomingOffers.length})</button>
+<button type="button" class="hub-top-tab ${hubTopTab === 'account' ? 'active' : ''}" onclick="hubTopTab='account';renderAccountModal()">${t('megaAccount')}</button>
 </div>
-</div>` : '';
-
-const quickReplies = t('quickRepliesList') || [];
-
-const threadsHtml = threads.length ? threads.map((th, idx) => {
-const sortedMsgs = [...th.messages].sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
-const safePartnerEmail = th.partnerEmail.replace(/'/g, '');
-const safeListingId = String(th.listingId || '').replace(/'/g, '');
-const safeListingTitle = String(th.listingTitle || '').replace(/'/g, '');
-const safeListingKey = String(th.listingId || th.listingTitle || 'ogolne').trim().toLowerCase().replace(/'/g, '');
-const safeThreadKey = th.threadKey.replace(/'/g, '');
-const isSelected = selectedThreadKeysForDelete.includes(th.threadKey);
-
+${hubTopTab === 'buy' ? `
+<div class="admin-list">
+${mySentOffers.length ? mySentOffers.map(o => `<div class="admin-row"><div><strong>${o.listing_title}</strong><div><span class="offer-status-pill ${o.status}">${o.status}</span> — ${formatPrice(o.proposed_price, false)}</div></div></div>`).join('') : `<p style="color:var(--muted)">${t('foundOffers')}: 0</p>`}
+</div>
+` : hubTopTab === 'sell' ? `
+<div class="admin-list">
+${myAds.length ? myAds.map(a => {
+const st = a.offerStatus || 'active';
 return `
-<div class="thread-box ${isSelected ? 'selected-for-delete' : ''}">
+<div class="admin-row">
+<div>
+<button type="button" class="my-ad-title-link" onclick="openOwnListingFromAccount('${a.country}', '${a.id}')">${a.title}</button>
+<div style="font-size:12px;color:var(--muted)">${a.city} &bull; ${formatPrice(a.price, a.type === 'free')} &bull; <strong>${st}</strong></div>
+</div>
+<div class="admin-row-actions">
+<button type="button" class="mini-btn green" onclick="updateOfferStatus('${a.country}', '${a.id}', 'active')">${t('markActiveBtn')}</button>
+<button type="button" class="mini-btn amber" onclick="updateOfferStatus('${a.country}', '${a.id}', 'reserved')">${t('markReservedBtn')}</button>
+<button type="button" class="mini-btn" onclick="updateOfferStatus('${a.country}', '${a.id}', 'sold')">${t('markSoldBtn')}</button>
+<button type="button" class="mini-btn blue" onclick="refreshListingTimestamp('${a.country}', '${a.id}')">&#8635; ${t('refreshOfferBtn')}</button>
+<button type="button" class="mini-btn" onclick="closeModal('accountModal');openAddModal('${a.country}', '${a.id}')">${t('editBtn')}</button>
+<button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${a.country}', '${a.id}')">${t('delBtn')}</button>
+</div>
+</div>`;
+}).join('') : `<p style="color:var(--muted)">${t('myAds')}: 0</p>`}
+</div>
+` : hubTopTab === 'messages' ? `
+<div class="admin-list">
+${incomingOffers.map(o => `
+<div class="admin-row">
+<div class="offer-proposal-card ${o.status}">
+<div><strong>${o.listing_title}</strong> (${o.buyer_email})</div>
+<div style="margin-top:4px">${formatPrice(o.original_price, false)} &rarr; <strong>${formatPrice(o.proposed_price, false)}</strong> <span class="offer-status-pill ${o.status}">${o.status}</span></div>
+${o.status === 'pending' ? `<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="mini-btn green" onclick="respondToPriceProposal('${o.id}', 'accepted')">${t('acceptOfferBtn')}</button><button type="button" class="mini-btn red" onclick="respondToPriceProposal('${o.id}', 'rejected')">${t('rejectOfferBtn')}</button></div>` : ''}
+</div>
+</div>
+`).join('')}
+
+${groupedThreads.length ? `
+<div class="bulk-msg-bar">
+<span>${t('msgsLabel')}: <strong>${groupedThreads.length}</strong> ${selectedThreadKeysForDelete.length ? `(${selectedThreadKeysForDelete.length})` : ''}</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+${selectedThreadKeysForDelete.length ? `
+<button type="button" class="mini-btn red" onclick="deleteSelectedConversationsForMe()">${t('delSelectedPartnersBtn')} (${selectedThreadKeysForDelete.length})</button>
+<button type="button" class="mini-btn" onclick="clearSelectedThreadsForDelete()">${t('clearSelectionBtn')}</button>
+` : ''}
+</div>
+</div>
+` : ''}
+
+${groupedThreads.length ? groupedThreads.map((th, idx) => {
+const isChecked = selectedThreadKeysForDelete.includes(th.key);
+const quickReplies = t('quickRepliesList') || [];
+return `
+<div class="thread-box ${isChecked ? 'selected-for-delete' : ''}">
 <div class="thread-header">
 <div>
 <label class="thread-partner-select">
-<input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelectThreadForDelete('${safeThreadKey}', this.checked)" />
-<span>${th.partnerName} <span style="font-size:12px;color:var(--muted);font-weight:600">(${th.partnerEmail})</span></span>
+<input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectThreadForDelete('${th.key.replace(/'/g, '')}', this.checked)" />
+<span>${th.partnerName}</span>
 </label>
-<div style="font-size:12px;color:var(--accent);font-weight:700;margin-top:3px;padding-left:24px">${th.listingTitle}</div>
+<div style="font-size:12px;color:var(--muted);margin-left:24px">${th.partnerEmail}${th.listingTitle ? ` &bull; ${th.listingTitle}` : ''}</div>
 </div>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
-${th.listingId ? `<button type="button" class="mini-btn blue" onclick="closeModal('accountModal');openDetail('${safeListingId}')">${t('details')}</button>` : ''}
-<button type="button" class="mini-btn red" onclick="deleteConversationThread('${safePartnerEmail}', '${safeListingKey}')">${t('delConvBtn')}</button>
-</div>
+<button type="button" class="mini-btn red" onclick="deleteConversationForMe('${th.partnerEmail.replace(/'/g, '')}', '${th.listingId.replace(/'/g, '')}')">${t('delConvBtn')}</button>
 </div>
 <div class="sms-stream">
-${sortedMsgs.map(m => {
-const isOut = (m.sender_email || '').trim().toLowerCase() === me;
-const who = isOut ? t('youLabel') : getFirstNameOrNick(m.sender_name, m.sender_email);
-const msgKey = getMessageDedupKey(m).replace(/'/g, '');
-const safeRawText = String(m.tresc || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
-const dt = m.created_at ? new Date(m.created_at).toLocaleString(currentLang === 'PL' ? 'pl-PL' : 'nl-NL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+${th.messages.map(m => {
+const isOut = (m.sender_email || '').trim().toLowerCase() === meLow;
+const msgKey = String(m.id || m.tresc || '');
+const translatedText = translatedMessagesCache[msgKey];
+const isTranslated = Boolean(translatedText);
+const safeRawForTrans = String(m.tresc || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 return `
 <div class="sms-row ${isOut ? 'outgoing' : 'incoming'}">
 <div class="sms-direction-label">
-<span>${who}</span>
-${dt ? `<span>&bull; ${dt}</span>` : ''}
+<span>${isOut ? t('youLabel') : (m.sender_name || m.sender_email || 'Rozmówca')}</span>
+<span>${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</span>
 </div>
 <div class="sms-bubble">${m.tresc}</div>
-<div class="sms-translated-note" id="msgTrans_${msgKey}" style="display:none"></div>
+${isTranslated ? `<div class="sms-translated-note">${translatedText}</div>` : ''}
 <div class="sms-actions-row">
-<button type="button" class="sms-trans-link" onclick="translateMessageBubble('${msgKey}', '${safeRawText}')">${t('translateMsgBtn')}</button>
-<button type="button" class="sms-del-link" onclick="deleteSingleMessageByKey('${msgKey}')">${t('delBtn')}</button>
+<button type="button" class="sms-trans-link" onclick="translateSingleMessage('${msgKey.replace(/'/g, '')}', '${safeRawForTrans}')">${isTranslated ? 'Oryginał' : t('translateMsgBtn')}</button>
+${m.id ? `<button type="button" class="sms-del-link" onclick="deleteSingleMessageForMe('${String(m.id).replace(/'/g, '')}')">${t('delBtn')}</button>` : ''}
 </div>
 </div>`;
 }).join('')}
@@ -5312,355 +5474,325 @@ ${quickReplies.map(qr => `<button type="button" class="quick-reply-chip" onclick
 </div>
 <div class="sms-compose-row">
 <textarea id="threadReplyInput_${idx}" rows="2" placeholder="${t('replyPh')}"></textarea>
-<button type="button" class="btn-action btn-chat" onclick="sendThreadReply(${idx}, '${safePartnerEmail}', '${safeListingId}', '${safeListingTitle}')">${t('sendReplyBtn')}</button>
+<button type="button" class="mini-btn blue" style="padding:10px 14px" onclick="sendThreadReply(${idx}, '${th.partnerEmail.replace(/'/g, '')}', '${th.listingId.replace(/'/g, '')}', '${String(th.listingTitle || '').replace(/'/g, '')}')">${t('sendReplyBtn')}</button>
 </div>
 </div>`;
-}).join('') : (!offersHtml ? `<p style="color:var(--muted)">0</p>` : '');
-
-mainHtml = `<h3 style="margin-bottom:10px">${t('msgsLabel')} (${inboxTotal})</h3>${offersHtml}${bulkDeleteBarHtml}${threadsHtml}`;
-} else {
-mainHtml = `
+}).join('') : (!incomingOffers.length ? `<p style="color:var(--muted)">${t('msgsLabel')}: 0</p>` : '')}
+</div>
+` : `
+<div class="set-section">
+<h4>${displayNick} (${currentUser.email})</h4>
+<div class="form-group"><label>${t('addAlias')}</label><input type="text" id="accEditName" value="${displayNick}" /></div>
+<div class="form-group"><label>Telefon</label><input type="tel" id="accEditPhone" value="${currentUser.phone || ''}" /></div>
+<button type="button" class="mini-btn blue" onclick="saveAccountProfile()">${t('saveBtn')}</button>
+<button type="button" class="mini-btn red" onclick="logoutUser()">${t('logout')}</button>
+</div>
 <div class="set-section">
 <h4>${t('changePassTitle')}</h4>
-<form onsubmit="changeUserPassword(event)" style="display:flex;gap:8px;flex-wrap:wrap">
-<input type="password" id="newUserPassInput" required placeholder="${t('newPassPh')}" style="flex:1;min-width:160px;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text)" />
-<button type="submit" class="mini-btn green">${t('changeBtn')}</button>
-</form>
+<div class="negotiate-inline-row"><input type="password" id="accNewPass" placeholder="${t('newPassPh')}" /><button type="button" class="mini-btn blue" onclick="changeUserPassword()">${t('changeBtn')}</button></div>
 </div>
-${!hasAdminPermission() ? `
 <div class="suspend-zone-box">
 <h4 style="color:#b45309;margin-bottom:6px">${t('suspendAccountTitle')}</h4>
-<p style="font-size:13px;margin-bottom:10px">${t('suspendAccountDesc')}</p>
+<p style="font-size:12px;color:var(--muted);margin-bottom:10px">${t('suspendAccountDesc')}</p>
 <button type="button" class="mini-btn amber" onclick="suspendOwnAccount()">${t('suspendAccountBtn')}</button>
-</div>` : ''}`;
+</div>`}`;
 }
 
-body.innerHTML = `
-<div class="hub-shell">
-<aside class="hub-sidebar">
-<div>
-<div style="font-size:17px;font-weight:800;margin-bottom:4px">${displayNick}</div>
-<div style="font-size:12px;color:var(--muted);margin-bottom:14px">${currentUser.email}</div>
-<button type="button" class="hub-nav-link" onclick="hubTopTab='buy';renderAccountModal()">${t('megaBuy')}</button>
-<button type="button" class="hub-nav-link" onclick="hubTopTab='sell';renderAccountModal()">${t('megaSell')}</button>
-<button type="button" class="hub-nav-link" onclick="hubTopTab='messages';renderAccountModal()">${t('msgsLabel')} (${inboxTotal})</button>
-<button type="button" class="hub-nav-link" onclick="hubTopTab='account';renderAccountModal()">${t('megaAccount')}</button>
-</div>
-<button type="button" class="mini-btn red" onclick="logoutUser()">${t('logout')}</button>
-</aside>
-<div>
-<div class="hub-top-tabs">
-<button type="button" class="hub-top-tab ${hubTopTab === 'buy' ? 'active' : ''}" onclick="hubTopTab='buy';renderAccountModal()">${t('megaBuy')}</button>
-<button type="button" class="hub-top-tab ${hubTopTab === 'sell' ? 'active' : ''}" onclick="hubTopTab='sell';renderAccountModal()">${t('megaSell')}</button>
-<button type="button" class="hub-top-tab ${hubTopTab === 'messages' ? 'active' : ''}" onclick="hubTopTab='messages';renderAccountModal()">${t('msgsLabel')} (${inboxTotal})</button>
-<button type="button" class="hub-top-tab ${hubTopTab === 'account' ? 'active' : ''}" onclick="hubTopTab='account';renderAccountModal()">${t('megaAccount')}</button>
-</div>
-${mainHtml}
-</div>
-</div>`;
-}
-
-function suspendOwnAccount() {
+async function suspendOwnAccount() {
 if (!currentUser || !currentUser.email) return;
-if (hasAdminPermission()) {
-alert('Konto głównego administratora nie może być zawieszone.');
-return;
-}
-const email = currentUser.email.toLowerCase();
-if (!confirm(t('suspendAccountDesc'))) return;
+if (!confirm(t('suspendAccountTitle') + '?')) return;
+const email = currentUser.email.trim().toLowerCase();
 setUserSuspendedState(email, true);
-logoutUser();
+if (sb) {
+try { await sb.from('profiles').update({ status: 'suspended' }).eq('email', email); } catch (e) {}
+try { await sb.auth.signOut(); } catch (e) {}
+}
+currentUser = null;
+try { localStorage.removeItem('placomarkt_user'); } catch (e) {}
+closeModal('accountModal');
+updateAccountButton();
+renderCountryUI();
 }
 
-async function handleAccountLogin(e) {
+async function handleAuthLogin(e) {
 e.preventDefault();
 const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-const password = document.getElementById('loginPass').value;
-const remember = Boolean(document.getElementById('rememberPassCheck')?.checked);
+const pass = document.getElementById('loginPass').value;
 const ban = isUserBanned(email);
-if (ban) { alert(`Konto zablokowane (${ban.banReason || ''}).`); return; }
-
+if (ban) { alert(`Konto zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); return; }
 if (sb) {
-const { data, error } = await sb.auth.signInWithPassword({ email, password });
+const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
 if (!error && data?.user) {
-if (!remember) { try { sessionStorage.setItem('placomarkt_session_only', '1'); } catch (err) {} }
 applySupabaseAuthUser(data.user);
-renderAccountModal(); renderCountryUI();
+closeModal('accountModal');
 await syncFromSupabase();
 return;
 }
 }
-const found = registeredUsers.find(u => (u.email || '').toLowerCase() === email && (u.password === password || email === ADMIN_EMAIL));
+const found = registeredUsers.find(u => (u.email || '').toLowerCase() === email && u.password === pass);
 if (!found) { alert('Nieprawidłowy e-mail lub hasło.'); return; }
-if (found.status === 'suspended') {
-setUserSuspendedState(email, false);
-found.status = 'active';
-}
-currentUser = { ...found, name: getFirstNameOrNick(found.name, email) };
-try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (err) {}
-updateAccountButton(); renderAccountModal(); renderCountryUI();
+if (found.status === 'suspended') setUserSuspendedState(email, false);
+currentUser = { ...found, name: getFirstNameOrNick(found.name, found.email), status: 'active' };
+try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
+updateAccountButton();
+closeModal('accountModal');
+await syncFromSupabase();
 }
 
-async function handleAccountRegister(e) {
+async function handleAuthRegister(e) {
 e.preventDefault();
 const name = getFirstNameOrNick(document.getElementById('regName').value, document.getElementById('regEmail').value);
 const email = document.getElementById('regEmail').value.trim().toLowerCase();
-const password = document.getElementById('regPass').value;
+const pass = document.getElementById('regPass').value;
 if (isEmailPermanentlyDeleted(email)) {
-alert('Ten adres e-mail został trwale zablokowany przez administratora.');
+alert('Ten adres e-mail został trwale usunięty przez administratora i nie może zostać ponownie zarejestrowany.');
 return;
 }
-
+const ban = isUserBanned(email);
+if (ban) { alert(`Konto zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); return; }
 if (sb) {
-const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name } } });
+const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name } } });
 if (!error && data?.user) {
-if (data.session) applySupabaseAuthUser(data.user);
-else { authModalTab = 'login'; alert('Konto utworzone. Sprawdź skrzynkę e-mail lub zaloguj się.'); }
-renderAccountModal(); return;
+applySupabaseAuthUser(data.user);
+closeModal('accountModal');
+await syncFromSupabase();
+return;
 }
 }
-const newUser = { id: 'usr-' + Date.now(), name, email, password, country: currentCountry, status: 'active', isPremium: false, isAdmin: ADMIN_EMAILS.includes(email) };
-registeredUsers.push(newUser); saveUsersDb(); currentUser = newUser;
-try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (err) {}
+const newU = { id: 'u-' + Date.now(), name, email, password: pass, phone: '', country: currentCountry, isPremium: false, isAdmin: ADMIN_EMAILS.includes(email), status: 'active', bannedUntil: null, banReason: '' };
+registeredUsers.push(newU); saveUsersDb();
+currentUser = { ...newU };
+try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
+updateAccountButton(); closeModal('accountModal'); renderCountryUI();
+}
+
+async function loginWithGoogle() {
+if (sb) {
+const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
+if (!error) return;
+}
+const googleEmail = (prompt('Podaj adres Google:', '') || '').trim().toLowerCase();
+if (!googleEmail) return;
+const ban = isUserBanned(googleEmail);
+if (ban) { alert(`Konto zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); return; }
+const googleName = getFirstNameOrNick('', googleEmail);
+currentUser = { id: 'google-' + Date.now(), name: googleName, email: googleEmail, phone: '', country: currentCountry, status: 'active', isPremium: false, isAdmin: ADMIN_EMAILS.includes(googleEmail) };
+try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
+updateAccountButton(); closeModal('accountModal'); renderCountryUI();
+}
+
+function saveAccountProfile() {
+if (!currentUser) return;
+currentUser.name = getFirstNameOrNick(document.getElementById('accEditName').value, currentUser.email);
+currentUser.phone = document.getElementById('accEditPhone').value.trim();
+try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
+const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === (currentUser.email || '').toLowerCase());
+if (idx >= 0) { registeredUsers[idx].name = currentUser.name; registeredUsers[idx].phone = currentUser.phone; saveUsersDb(); }
 updateAccountButton(); renderAccountModal();
 }
 
-async function loginWithGoogleOAuth() {
-if (!sb) return;
-await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
+async function changeUserPassword() {
+const p = document.getElementById('accNewPass').value;
+if (!p || p.length < 4) return;
+if (sb) { try { await sb.auth.updateUser({ password: p }); } catch (e) {} }
+const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === (currentUser.email || '').toLowerCase());
+if (idx >= 0) { registeredUsers[idx].password = p; saveUsersDb(); }
+document.getElementById('accNewPass').value = '';
+alert('OK');
 }
 
-async function changeUserPassword(e) {
-e.preventDefault();
-const newPass = document.getElementById('newUserPassInput').value;
-if (!currentUser || !newPass) return;
-if (sb) await sb.auth.updateUser({ password: newPass }).catch(() => {});
-const idx = registeredUsers.findIndex(u => u.email === currentUser.email);
-if (idx >= 0) { registeredUsers[idx].password = newPass; saveUsersDb(); }
-e.target.reset();
-}
-
-function logoutUser() {
-closeHeaderMenus();
-if (sb) sb.auth.signOut().catch(() => {});
+async function logoutUser() {
+if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
 currentUser = null;
 try { localStorage.removeItem('placomarkt_user'); } catch (e) {}
 updateAccountButton(); closeModal('accountModal'); renderCountryUI();
 }
 
 async function openAdminPanel() {
-if (!hasAdminPermission()) return;
+if (!hasAdminPermission()) { alert('Brak uprawnień administratora.'); return; }
 renderAdminScenePicker();
 renderAdminBannerControls();
-renderAdminPanel();
-document.getElementById('adminModal').classList.add('open');
 await fetchAllSupabaseUsersForAdmin();
 renderAdminPanel();
+document.getElementById('adminModal').classList.add('open');
 }
 
 function setAdminTab(tab) {
 activeAdminTab = tab;
-['Listings', 'Users', 'Banned', 'Ads', 'Help'].forEach(k => {
-const el = document.getElementById('admTab' + k);
-if (el) el.classList.toggle('active', k.toLowerCase() === tab);
+['listings', 'users', 'banned', 'ads', 'help'].forEach(k => {
+const map = { listings: 'admTabListings', users: 'admTabUsers', banned: 'admTabBanned', ads: 'admTabAds', help: 'admTabHelp' };
+const el = document.getElementById(map[k]);
+if (el) el.classList.toggle('active', k === tab);
 });
 renderAdminPanel();
 }
 
 function renderAdminPanel() {
 if (!hasAdminPermission()) return;
-renderAdminScenePicker();
-renderAdminBannerControls();
-const allItems = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).map(i => ({ ...i, country: c })));
-const activeUsers = registeredUsers.filter(u => !isUserBanned(u.email));
-const bannedUsers = registeredUsers.filter(u => Boolean(isUserBanned(u.email)));
-
+const allItems = [];
+['NL', 'PL'].forEach(c => (listingsData[c] || []).forEach(item => allItems.push({ ...item, country: c })));
+const bannedUsers = registeredUsers.filter(u => isUserBanned(u.email));
 document.getElementById('adminStats').innerHTML = `
 <div class="stat-card"><span>Ogłoszenia</span><strong>${allItems.length}</strong></div>
-<div class="stat-card"><span>Konta aktywne</span><strong>${activeUsers.length}</strong></div>
+<div class="stat-card"><span>Użytkownicy</span><strong>${registeredUsers.length}</strong></div>
 <div class="stat-card"><span>Zbanowani</span><strong>${bannedUsers.length}</strong></div>
-<div class="stat-card"><span>Zgłoszenia</span><strong>${adminMessages.length}</strong></div>
-`;
+<div class="stat-card"><span>Zgłoszenia</span><strong>${adminMessages.length}</strong></div>`;
+
 const body = document.getElementById('adminBody');
 if (activeAdminTab === 'listings') {
-body.innerHTML = `<div class="admin-list">` + allItems.map(item => `
+body.innerHTML = `<div class="admin-list">${allItems.map(item => `
 <div class="admin-row">
-<div><strong>${item.title}</strong> (${item.country} &bull; ${item.city})</div>
+<div><strong>${item.title}</strong> (${item.country})<div>${formatPrice(item.price, item.type === 'free')} &bull; ${item.city}</div></div>
 <div class="admin-row-actions">
-<button type="button" class="mini-btn dark" onclick="toggleAdminFlag('${item.country}', '${item.id}', 'pirateFlag')">${item.pirateFlag ? 'Zdejmij PIRAT' : 'Oznacz PIRAT'}</button>
-<button type="button" class="mini-btn gold" onclick="toggleAdminFlag('${item.country}', '${item.id}', 'top')">TOP</button>
-${!item.isPlaceholder ? `<button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${item.country}', '${item.id}')">${t('delBtn')}</button>` : ''}
+<button type="button" class="mini-btn gold" onclick="adminToggleFlag('${item.country}', '${item.id}', 'top')">TOP</button>
+<button type="button" class="mini-btn amber" onclick="adminToggleFlag('${item.country}', '${item.id}', 'urgent')">PILNE</button>
+<button type="button" class="mini-btn dark" onclick="adminToggleFlag('${item.country}', '${item.id}', 'pirateFlag')">PIRAT</button>
+<button type="button" class="mini-btn" onclick="adminToggleFlag('${item.country}', '${item.id}', 'hidden')">${item.hidden ? 'Pokaż' : 'Ukryj'}</button>
+<button type="button" class="mini-btn red" onclick="deleteListingByAuthorOrAdmin('${item.country}', '${item.id}')">Usuń</button>
 </div>
-</div>`).join('') + `</div>`;
+</div>`).join('')}</div>`;
 } else if (activeAdminTab === 'users') {
-body.innerHTML = `<div class="admin-list">` + activeUsers.map(u => {
+body.innerHTML = `<div class="admin-list">${registeredUsers.map(u => {
+const ban = isUserBanned(u.email);
 const isMainAdmin = (u.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
-const statusTag = u.status === 'suspended' ? '<span style="color:#b45309;font-weight:700">[Zawieszone przez użytkownika]</span>' : '';
 return `
 <div class="admin-row">
 <div>
-<strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email}) ${statusTag}
+<strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email})
+<div>Status: ${ban ? `ZBANOWANY (${ban.banReason || ''})` : (u.status === 'suspended' ? 'ZAWIESZONY' : 'Aktywny')}</div>
 </div>
 <div class="admin-row-actions">
-${isMainAdmin ? `<span style="font-size:12px;font-weight:700;color:var(--accent)">Administrator</span>` : `
+${isMainAdmin ? `<span>Główny Admin</span>` : `
 <select id="banDuration-${u.id}">
-<option value="1h">Ban 1 godzina</option>
-<option value="2h">Ban 2 godziny</option>
-<option value="168h">Ban 7 dni</option>
-<option value="336h">Ban 14 dni</option>
-<option value="720h">Ban 30 dni</option>
-<option value="permanent">Usuń konto na stałe (Permanent)</option>
+<option value="1h">1 godzina</option>
+<option value="2h">2 godziny</option>
+<option value="168h">7 dni</option>
+<option value="336h">14 dni</option>
+<option value="720h">30 dni</option>
+<option value="none">Odblokuj (brak blokady)</option>
+<option value="permanent">Usuń trwale konto</option>
 </select>
 <button type="button" class="mini-btn red" onclick="applyUserModerationChoice('${u.id}', '${u.email}')">Zastosuj</button>
 `}
 </div>
 </div>`;
-}).join('') + `</div>`;
+}).join('')}</div>`;
 } else if (activeAdminTab === 'banned') {
-body.innerHTML = `<div class="admin-list">` + (bannedUsers.map(u => `
+body.innerHTML = `<div class="admin-list">${bannedUsers.length ? bannedUsers.map(u => {
+const ban = isUserBanned(u.email);
+return `
 <div class="admin-row">
-<div>
-<strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email})
-<div style="font-size:12px;color:var(--red)">${u.banReason || 'Zablokowany'} &bull; do: ${u.bannedUntil ? new Date(u.bannedUntil).toLocaleString('pl-PL') : ''}</div>
-</div>
-<div class="admin-row-actions">
-<select id="banDuration-${u.id}">
-<option value="none">Odblokuj konto</option>
-<option value="permanent">Usuń konto na stałe (Permanent)</option>
-</select>
-<button type="button" class="mini-btn green" onclick="applyUserModerationChoice('${u.id}', '${u.email}')">Zastosuj</button>
-</div>
-</div>`).join('') || `<p style="color:var(--muted)">Brak zablokowanych użytkowników.</p>`) + `</div>`;
+<div><strong>${getFirstNameOrNick(u.name, u.email)}</strong> (${u.email})<div>${ban?.banReason || ''}</div></div>
+<button type="button" class="mini-btn green" onclick="unbanUserById('${u.id}', '${u.email}')">Odblokuj</button>
+</div>`;
+}).join('') : '<p style="color:var(--muted)">Brak zbanowanych użytkowników.</p>'}</div>`;
 } else if (activeAdminTab === 'ads') {
-body.innerHTML = `<p style="color:var(--muted)">0</p>`;
+body.innerHTML = `<div class="admin-list">${adSubmissions.length ? adSubmissions.map(a => `<div class="admin-row"><div><strong>${a.title}</strong></div></div>`).join('') : '<p style="color:var(--muted)">Brak zgłoszeń reklamowych.</p>'}</div>`;
 } else {
-body.innerHTML = `<div class="admin-list">` + (adminMessages.map((m, idx) => `
+body.innerHTML = `<div class="admin-list">${adminMessages.length ? adminMessages.map(m => `
 <div class="admin-row">
-<div>
-<strong>${m.sender_email || 'Użytkownik'}</strong>
-<div style="font-size:13px;margin-top:4px">${m.tresc || ''}</div>
-</div>
-<div class="admin-row-actions">
-${m.listing_id ? `<button type="button" class="mini-btn blue" onclick="closeModal('adminModal');openDetail('${m.listing_id}')">${t('details')}</button>` : ''}
-<button type="button" class="mini-btn red" onclick="adminMessages.splice(${idx},1);localStorage.setItem('placomarkt_admin_reports',JSON.stringify(adminMessages));updateAccountButton();renderAdminPanel()">${t('delBtn')}</button>
-</div>
-</div>`).join('') || `<p style="color:var(--muted)">0</p>`) + `</div>`;
+<div><strong>${m.sender_email}</strong><div>${m.tresc}</div></div>
+<button type="button" class="mini-btn red" onclick="deleteAdminMessageById('${m.id}')">Usuń</button>
+</div>`).join('') : '<p style="color:var(--muted)">Brak zgłoszeń.</p>'}</div>`;
 }
 }
 
-function toggleAdminFlag(country, id, field) {
-const item = (listingsData[country] || []).find(i => String(i.id) === String(id));
+async function unbanUserById(userId, email) {
+if (!hasAdminPermission()) return;
+const idx = registeredUsers.findIndex(u => String(u.id) === String(userId) || ((u.email || '').toLowerCase() === String(email || '').toLowerCase()));
+const target = idx >= 0 ? registeredUsers[idx] : { id: userId, email };
+await invokeDeleteUserEdgeFn({ userId: target.id, email: target.email, action: 'ban', duration: 'none' });
+if (idx >= 0) { registeredUsers[idx].bannedUntil = null; registeredUsers[idx].banReason = ''; registeredUsers[idx].status = 'active'; saveUsersDb(); }
+renderAdminPanel();
+}
+
+function adminToggleFlag(country, id, flag) {
+if (!hasAdminPermission()) return;
+const item = (listingsData[country] || []).find(x => String(x.id) === String(id));
 if (!item) return;
-item[field] = !item[field];
+item[flag] = !item[flag];
+if (!item.isPlaceholder) upsertLocalListing(country, item);
 renderAdminPanel(); renderCountryUI();
 }
 
-function openLegalModal(docKey = 'about') {
-const docs = {
-about: `<h3>PlacoMarkt.online</h3><p>Platforma ogłoszeń lokalnych i aukcji dla Polski (PL) i Holandii (NL).</p>`,
-terms: `<h3>Regulamin PlacoMarkt.online</h3><p>Ogłoszenia nie mogą naruszać prawa ani praw autorskich.</p>`,
-privacy: `<h3>Polityka prywatności (RODO / AVG)</h3><p>Kontakt administratora: adminplacomarkt@gmail.com.</p>`,
-dsa: `<h3>DSA & Kontakt</h3><p>Zgłoszenia nadużyć: adminplacomarkt@gmail.com.</p>`
-};
-document.getElementById('legalContent').innerHTML = `
-<button type="button" class="close-modal" onclick="closeModal('legalModal')">&times;</button>
-<div class="legal-doc-tabs">
-<button type="button" class="mini-btn" onclick="openLegalModal('about')">${t('footerAbout')}</button>
-<button type="button" class="mini-btn" onclick="openLegalModal('terms')">${t('footerTerms')}</button>
-<button type="button" class="mini-btn" onclick="openLegalModal('privacy')">${t('footerPrivacy')}</button>
-<button type="button" class="mini-btn" onclick="openLegalModal('dsa')">${t('footerDsa')}</button>
-</div>
-<div class="legal-doc-body">${docs[docKey] || docs.about}</div>`;
+async function deleteListingByAuthorOrAdmin(country, id) {
+const item = (listingsData[country] || []).find(x => String(x.id) === String(id));
+if (!item || item.isPlaceholder) return;
+if (!isListingOwnedByMe(item) && !hasAdminPermission()) return;
+if (!confirm('Czy na pewno chcesz usunąć to ogłoszenie?')) return;
+const photosToRemove = collectListingPhotos(item);
+listingsData[country] = (listingsData[country] || []).filter(x => String(x.id) !== String(id));
+removeLocalListing(country, id);
+await deletePhotosFromStorage(photosToRemove);
+if (sb) {
+try {
+let query = sb.from(SUPABASE_TABLE_OGLOSZENIA).delete();
+if (typeof id === 'number' || /^\d+$/.test(String(id))) {
+query = query.or(`id.eq.${id},id.eq."${id}"`);
+} else {
+query = query.eq('id', String(id));
+}
+await query;
+} catch (e) {}
+}
+renderCountryUI();
+if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal();
+if (document.getElementById('adminModal')?.classList.contains('open')) renderAdminPanel();
+}
+
+function deleteAdminMessageById(msgId) {
+adminMessages = adminMessages.filter(m => String(m.id) !== String(msgId));
+try { localStorage.setItem('placomarkt_admin_reports', JSON.stringify(adminMessages)); } catch (e) {}
+updateAccountButton(); renderAdminPanel();
+}
+
+function openLegalModal(docKey) {
+const el = document.getElementById('legalContent');
+if (!el) return;
+const tabs = [
+{ id: 'about', label: t('footerAbout') },
+{ id: 'terms', label: t('footerTerms') },
+{ id: 'privacy', label: t('footerPrivacy') },
+{ id: 'dsa', label: t('footerDsa') }
+];
+const tabBar = `<div class="legal-doc-tabs">${tabs.map(tb =>
+`<button type="button" class="mini-btn ${tb.id === docKey ? 'blue' : ''}" onclick="openLegalModal('${tb.id}')">${tb.label}</button>`
+).join('')}</div>`;
+
+let bodyHtml = '';
+if (docKey === 'about') {
+bodyHtml = `<h3>${t('footerAbout')} — PlacoMarkt.online</h3>
+<p>PlacoMarkt.online to ogłoszenia lokalne i aukcje dla użytkowników w kraju i za granicą.</p>
+<p>Kontakt: <strong>adminplacomarkt@gmail.com</strong></p>`;
+} else if (docKey === 'terms') {
+bodyHtml = `<h3>${t('footerTerms')}</h3>
+<ul>
+<li>Użytkownik odpowiada za prawdziwość treści, cen i zdjęć dodanego ogłoszenia.</li>
+<li>Zabronione jest publikowanie treści niezgodnych z prawem, naruszających prawa osób trzecich lub oszustw.</li>
+<li>Ogłoszenia mogą być moderowane lub usuwane w przypadku naruszenia zasad.</li>
+</ul>`;
+} else if (docKey === 'privacy') {
+bodyHtml = `<h3>${t('footerPrivacy')}</h3>
+<p>Dane konta i ogłoszeń przetwarzane są w celu obsługi serwisu ogłoszeniowego i komunikacji między użytkownikami.</p>
+<p>Kontakt w sprawach danych: <strong>adminplacomarkt@gmail.com</strong></p>`;
+} else {
+bodyHtml = `<h3>${t('footerDsa')}</h3>
+<p>Punkt kontaktowy oraz zgłoszenia naruszeń (DSA / niezgodne treści): <strong>adminplacomarkt@gmail.com</strong>.</p>`;
+}
+
+el.innerHTML = `<button type="button" class="close-modal" onclick="closeModal('legalModal')">&times;</button>${tabBar}<div class="legal-doc-body">${bodyHtml}</div>`;
 document.getElementById('legalModal').classList.add('open');
 }
 
-function openSettings() {
-closeHeaderMenus();
-setSettingsFolder(activeSettingsFolder || 'locale');
-document.getElementById('settingsModal').classList.add('open');
-}
-
-function toggleSettingPref(key, val) {
-userPrefs[key] = Boolean(val); savePrefs();
-document.body.classList.toggle('dark-mode', Boolean(userPrefs.darkMode));
-}
-
-function setDefaultCityPref(val) {
-userPrefs['defaultCity' + currentCountry] = val.trim(); savePrefs();
-document.getElementById('cityInput').value = val.trim(); renderListings();
-}
-
-function exportUserData() {
-const blob = new Blob([JSON.stringify({ favorites: favoriteIds, prefs: userPrefs }, null, 2)], { type: 'application/json' });
-const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'placomarkt-backup.json'; a.click();
-}
-
-function resetLocalStorageData() {
-localStorage.clear(); location.reload();
-}
-
-function setMode(mode) { currentMode = mode; renderCountryUI(); }
-function selectCategoryFromSearch(catId) {
-currentCategory = catId;
-currentSubcategory = 'all';
-renderSubcategoryStrip();
-renderBreadcrumb();
-renderListings();
-}
-function quickSearch(word) { document.getElementById('searchInput').value = word; searchAndShowAll(); }
-function resetFilters() {
-currentCategory = 'all';
-currentSubcategory = 'all';
-currentMode = 'all';
-document.getElementById('searchInput').value = '';
-document.getElementById('cityInput').value = '';
-const rad = document.getElementById('radiusSelect');
-if (rad) rad.value = 'all';
-document.getElementById('filterMinPrice').value = '';
-document.getElementById('filterMaxPrice').value = '';
-renderCountryUI();
-}
-function setLayoutView(v) {
-userPrefs.layoutView = v; savePrefs();
-document.getElementById('listingsGrid').classList.toggle('list-view', v === 'list');
-document.getElementById('btnViewGrid').classList.toggle('active', v === 'grid');
-document.getElementById('btnViewList').classList.toggle('active', v === 'list');
-}
-function toggleFavorite(id, ev) {
-if (ev) ev.stopPropagation();
-const alreadyFav = isFavoriteListing(id);
-if (alreadyFav) {
-favoriteIds = favoriteIds.filter(x => String(x) !== String(id));
-} else {
-favoriteIds.push(typeof id === 'number' ? id : String(id));
-}
-persistFavoritesState();
-renderCountryUI();
-}
-function selectPromo(p) {
-selectedPromo = p;
-['Std', 'Urgent', 'Top'].forEach(k => document.getElementById('promo' + k).classList.toggle('selected', k.toLowerCase() === p));
-}
-function shareOfferLink(id, title) {
-const url = getOfferShareUrl(id);
-if (navigator.share) navigator.share({ title, url }).catch(() => {});
-else copyOfferShareLink(id);
-}
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
 document.addEventListener('click', (e) => {
 const mega = document.getElementById('profileMegaDropdown');
-const btn = document.getElementById('navProfileBtn');
-if (mega && mega.classList.contains('open') && !mega.contains(e.target) && btn && !btn.contains(e.target)) {
+const profBtn = document.getElementById('navProfileBtn');
+if (mega && mega.classList.contains('open') && !mega.contains(e.target) && !profBtn?.contains(e.target)) {
 closeHeaderMenus();
 }
-});
-
-['detailModal', 'addModal', 'accountModal', 'adminModal', 'settingsModal', 'legalModal'].forEach(id => {
-document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
 });
 
 initApp();
 </script>
 </body>
-</html>  
+</html>
