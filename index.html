@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PlacoMarkt.online — Ogłoszenia, Licytacje i Oferty</title>
-  <meta id="ogTitle" property="og:title" content="PlacoMarkt.online" />
-  <meta id="ogDesc" property="og:description" content="Ogłoszenia drobne, licytacje i oferty — Holandia i Polska." />
-  <meta id="ogUrl" property="og:url" content="https://placomarkt.online" />
-  <meta property="og:image" id="ogImage" content="https://placomarkt.online/og-image.png" />
+  <title>PlacoMarkt.online — Advertenties, Veilingen en Aanbiedingen</title>
+  <meta id="ogTitle" property="og:title" content="PlacoMarkt.online — Advertenties en Veilingen" />
+  <meta id="ogDesc" property="og:description" content="Koop, verkoop en bied in Nederland en Polen." />
+  <meta id="ogUrl" property="og:url" content="https://placomarkt.online/nl/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" id="ogImage" content="https://placomarkt.online/og-image-nl.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://placomarkt.online/og-image.png" />
+  <meta name="twitter:title" content="PlacoMarkt.online — Advertenties en Veilingen" />
+  <meta name="twitter:description" content="Koop, verkoop en bied in Nederland en Polen." />
+  <meta name="twitter:image" content="https://placomarkt.online/og-image-nl.png" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -2858,7 +2861,7 @@
       const priceText = formatPrice(item.price, item.type === 'free');
       const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`;
       const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`;
-      const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : 'https://placomarkt.online/og-image.png';
+      const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : 'https://placomarkt.online/og-image-nl.png';
       const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); };
       setMeta('ogTitle', ogTitleText);
       setMeta('ogDesc', ogDescText);
@@ -4422,13 +4425,20 @@
       document.getElementById('legalModal').classList.add('open');
     }
 
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      if (id === 'accountModal') closeHeaderMenus();
+      document.getElementById(id).classList.remove('open');
+    }
+
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#topHeader')) closeHeaderMenus();
-      if (e.target.classList && e.target.classList.contains('modal-backdrop')) e.target.classList.remove('open');
+      const mega = document.getElementById('profileMegaDropdown');
+      const accBtn = document.getElementById('navAccountBtn');
+      if (mega && mega.classList.contains('open') && !mega.contains(e.target) && !accBtn?.contains(e.target)) {
+        closeHeaderMenus();
+      }
     });
 
-    initApp();
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
