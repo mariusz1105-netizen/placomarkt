@@ -7,7 +7,11 @@
   <meta id="ogTitle" property="og:title" content="PlacoMarkt.online" />
   <meta id="ogDesc" property="og:description" content="Ogłoszenia drobne, licytacje i oferty — Holandia i Polska." />
   <meta id="ogUrl" property="og:url" content="https://placomarkt.online" />
-  <meta id="ogImage" property="og:image" content="" />
+  <meta property="og:image" id="ogImage" content="https://placomarkt.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://placomarkt.online/og-image.png" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -2854,7 +2858,7 @@
       const priceText = formatPrice(item.price, item.type === 'free');
       const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`;
       const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`;
-      const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : '';
+      const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : 'https://placomarkt.online/og-image.png';
       const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); };
       setMeta('ogTitle', ogTitleText);
       setMeta('ogDesc', ogDescText);
