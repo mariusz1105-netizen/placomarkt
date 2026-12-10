@@ -309,12 +309,13 @@
     }
     .badge-top { background: #eab308; color: #111827; }
     .badge-urgent { background: #dc2626; }
-    .badge-sub { background: #2563eb; }
     .badge-auction { background: #7c3aed; }
     .badge-free { background: #16a34a; }
     .badge-reserved { background: #d97706; }
     .badge-sold { background: #475569; }
     .badge-pirate { background: #111827; }
+    .badge-warn { background: #b45309; }
+    .badge-verified-ok { background: #0f766e; }
     .fav-heart-btn {
       position: absolute; bottom: 8px; right: 8px;
       background: rgba(255, 255, 255, 0.9); border: none; border-radius: 50%;
@@ -349,6 +350,26 @@
     .card-offer-btn {
       border: 1px solid var(--blue); background: transparent; color: var(--blue);
       padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .verify-alert-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .verify-alert-box.danger {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.08);
+    }
+    .verify-alert-box.warn {
+      border-color: #d97706;
+      background: rgba(217, 119, 6, 0.1);
+    }
+    .verify-alert-box.ok {
+      border-color: #169c54;
+      background: rgba(22, 156, 84, 0.08);
     }
     .sub-banner-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -490,8 +511,6 @@
     .mini-btn.green { background: var(--green); color: #fff; border-color: var(--green); }
     .mini-btn.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
     .mini-btn.red { background: var(--red); color: #fff; border-color: var(--red); }
-    .mini-btn.gold { background: var(--gold); color: #111827; border-color: var(--gold); }
-    .mini-btn.dark { background: #111827; color: #fff; border-color: #111827; }
     .hub-shell { display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
     @media (max-width: 700px) { .hub-shell { grid-template-columns: 1fr; } }
     .hub-sidebar {
@@ -516,36 +535,19 @@
     .thread-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px;
     }
-    .thread-box.selected-for-delete { border-color: var(--red); }
     .thread-header {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
     }
-    .thread-partner-select { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
-    .sms-stream { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; margin-bottom: 8px; }
-    .sms-row { display: flex; flex-direction: column; max-width: 82%; }
-    .sms-row.outgoing { align-self: flex-end; align-items: flex-end; }
-    .sms-row.incoming { align-self: flex-start; align-items: flex-start; }
-    .sms-direction-label { font-size: 11px; color: var(--muted); display: flex; gap: 8px; margin-bottom: 2px; }
-    .sms-bubble { padding: 8px 12px; border-radius: 10px; font-size: 13px; word-break: break-word; }
-    .sms-row.outgoing .sms-bubble { background: var(--blue); color: #fff; }
-    .sms-row.incoming .sms-bubble { background: var(--card); border: 1px solid var(--border); }
-    .sms-translated-note { font-size: 12px; color: var(--blue); margin-top: 3px; }
-    .sms-actions-row { display: flex; gap: 8px; margin-top: 2px; }
-    .sms-trans-link, .sms-del-link {
+    .sms-bubble { padding: 8px 12px; border-radius: 10px; font-size: 13px; word-break: break-word; background: var(--card); border: 1px solid var(--border); }
+    .sms-del-link {
       background: none; border: none; font-size: 11px; color: var(--muted); cursor: pointer; padding: 0;
     }
-    .sms-compose-row { display: flex; gap: 8px; margin-top: 8px; }
-    .sms-compose-row textarea { flex: 1; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
     .offer-proposal-card { width: 100%; }
     .offer-status-pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
     .offer-status-pill.pending { background: #fef3c7; color: #92400e; }
     .offer-status-pill.accepted { background: #dcfce7; color: #166534; }
     .offer-status-pill.rejected { background: #fee2e2; color: #991b1b; }
-    .bulk-msg-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
-    }
     .auth-switch-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
     .auth-switch-btn {
       flex: 1; padding: 8px; border: 1px solid var(--border); border-radius: 8px;
@@ -623,6 +625,8 @@
         <div class="country-pills" aria-label="Wybór języka">
           <button type="button" class="country-pill" id="langPL" onclick="setLanguage('PL')">PL</button>
           <button type="button" class="country-pill" id="langNL" onclick="setLanguage('NL')">NL</button>
+          <button type="button" class="country-pill" id="langEN" onclick="setLanguage('EN')">EN</button>
+          <button type="button" class="country-pill" id="langLT" onclick="setLanguage('LT')">LT</button>
         </div>
       </div>
 
@@ -705,11 +709,6 @@
     <h2 class="results-header" id="resultsHeading">Znalezione ogłoszenia</h2>
     <div class="listings-grid" id="listingsGrid"></div>
 
-    <section id="subscribersSection" style="display:none">
-      <h2 class="results-header">Wyróżnione oferty</h2>
-      <div class="listings-grid" id="subscribersGrid"></div>
-    </section>
-
     <section class="sub-banner-box">
       <div>
         <h3 id="subSectionTitle">Wyróżnij swoje ogłoszenia</h3>
@@ -745,7 +744,7 @@
         <div class="form-row-2">
           <div class="form-group">
             <label id="lblAddType">Typ ogłoszenia</label>
-            <select id="newType" onchange="toggleAddFields()">
+            <select id="newType" onchange="toggleAddFields();runLiveItemVerification();">
               <option value="sale" id="optTypeSale">Sprzedaż</option>
               <option value="auction" id="optTypeAuction">Licytacja</option>
               <option value="free" id="optTypeFree">Za darmo</option>
@@ -753,7 +752,7 @@
           </div>
           <div class="form-group">
             <label id="lblAddCond">Stan</label>
-            <select id="newCondition">
+            <select id="newCondition" onchange="runLiveItemVerification()">
               <option value="new" id="optAddCondNew">Nowe</option>
               <option value="used" id="optAddCondUsed">Używane</option>
               <option value="na" id="optAddCondNa">Nie dotyczy</option>
@@ -764,7 +763,7 @@
         <div class="form-row-2">
           <div class="form-group">
             <label id="lblAddTitle">Tytuł</label>
-            <input type="text" id="newTitle" required />
+            <input type="text" id="newTitle" required oninput="runLiveItemVerification()" />
           </div>
           <div class="form-group">
             <label id="lblAddAlias">Nazwa sprzedawcy</label>
@@ -775,7 +774,7 @@
         <div class="form-row-2">
           <div class="form-group">
             <label id="lblAddCat">Kategoria</label>
-            <select id="newCategory" onchange="populateSubcategorySelect(this.value, '')"></select>
+            <select id="newCategory" onchange="populateSubcategorySelect(this.value, '');runLiveItemVerification()"></select>
           </div>
           <div class="form-group">
             <label id="lblAddSubcat">Podkategoria</label>
@@ -791,7 +790,7 @@
           <div class="form-group" id="priceGroup">
             <label id="lblAddPrice">Cena</label>
             <div id="salePriceBox">
-              <input type="number" id="newPrice" min="0" step="0.01" />
+              <input type="number" id="newPrice" min="0" step="0.01" oninput="runLiveItemVerification()" />
             </div>
           </div>
         </div>
@@ -800,7 +799,7 @@
           <div class="form-row-2">
             <div class="form-group">
               <label id="lblAddStartPrice">Cena wywoławcza</label>
-              <input type="number" id="newStartPrice" min="0" step="0.01" />
+              <input type="number" id="newStartPrice" min="0" step="0.01" oninput="runLiveItemVerification()" />
             </div>
             <div class="form-group">
               <label id="lblAddAuctionDays">Czas trwania</label>
@@ -818,7 +817,7 @@
             </div>
             <div class="form-group">
               <label id="lblAddBuyNow">Kup teraz (opcjonalnie)</label>
-              <input type="number" id="newBuyNow" min="0" step="0.01" />
+              <input type="number" id="newBuyNow" min="0" step="0.01" oninput="runLiveItemVerification()" />
             </div>
           </div>
         </div>
@@ -846,13 +845,14 @@
 
         <div class="form-group">
           <label id="lblAddDesc">Opis</label>
-          <textarea id="newDesc" rows="3" required></textarea>
+          <textarea id="newDesc" rows="3" required oninput="runLiveItemVerification()"></textarea>
         </div>
 
-        <div class="form-group">
-          <label style="display:flex;align-items:center;gap:6px;font-size:13px">
-            <input type="checkbox" id="newHasSubscription" />
-            <span id="lblAddSub">Oznacz jako ofertę abonamentową</span>
+        <div id="itemVerificationBox" class="verify-alert-box ok" style="display:none"></div>
+        <div id="itemVerificationConfirmWrap" style="display:none;margin-bottom:12px">
+          <label style="display:flex;align-items:flex-start;gap:6px;font-size:12px">
+            <input type="checkbox" id="confirmVerifiedFair" style="width:auto;margin-top:2px" />
+            <span id="lblConfirmVerifiedFair">Potwierdzam, że przedmiot jest oryginalny i cena jest uzasadniona.</span>
           </label>
         </div>
 
@@ -912,6 +912,7 @@
       <div class="admin-stats" id="adminStats"></div>
       <div class="admin-tabs">
         <button type="button" class="admin-tab active" id="admTabListings" onclick="setAdminTab('listings')">Ogłoszenia</button>
+        <button type="button" class="admin-tab" id="admTabVerify" onclick="setAdminTab('verify')">Weryfikacja</button>
         <button type="button" class="admin-tab" id="admTabUsers" onclick="setAdminTab('users')">Użytkownicy</button>
         <button type="button" class="admin-tab" id="admTabBanned" onclick="setAdminTab('banned')">Zbanowani</button>
         <button type="button" class="admin-tab" id="admTabAds" onclick="setAdminTab('ads')">Reklamy</button>
@@ -960,97 +961,75 @@
     const CATEGORIES_LIST = [
       {
         id: 'electronics', icon: '🔊',
-        pl: 'Elektronika i Audio', nl: 'Elektronica & Audio',
+        pl: 'Elektronika i Audio', nl: 'Elektronica & Audio', en: 'Electronics & Audio', lt: 'Elektronika ir audio',
+        maxFairPrice: { NL: 2500, PL: 11000 },
         subs: [
-          { id: 'audio-hifi', pl: 'Audio i Hi-Fi', nl: 'Audio & Hi-Fi' },
-          { id: 'tv-video', pl: 'TV i Wideo', nl: 'TV & Video' },
-          { id: 'phones-pc', pl: 'Telefony i Komputery', nl: 'Telefoons & PC' }
+          { id: 'audio-hifi', pl: 'Audio i Hi-Fi', nl: 'Audio & Hi-Fi', en: 'Audio & Hi-Fi', lt: 'Audio ir Hi-Fi' },
+          { id: 'tv-video', pl: 'TV i Wideo', nl: 'TV & Video', en: 'TV & Video', lt: 'TV ir vaizdo' },
+          { id: 'phones-pc', pl: 'Telefony i Komputery', nl: 'Telefoons & PC', en: 'Phones & PC', lt: 'Telefonai ir kompiuteriai' }
         ]
       },
       {
         id: 'auto', icon: '🚗',
-        pl: 'Auto, Moto i Skuter', nl: 'Auto, Moto & Scooter',
+        pl: 'Auto, Moto i Skuter', nl: 'Auto, Moto & Scooter', en: 'Auto, Moto & Scooter', lt: 'Auto, moto ir motoroleriai',
+        maxFairPrice: { NL: 45000, PL: 190000 },
         subs: [
-          { id: 'cars', pl: 'Samochody', nl: 'Auto’s' },
-          { id: 'scooters-moto', pl: 'Motocykle i Skutery', nl: 'Motoren & Scooters' },
-          { id: 'parts', pl: 'Części i Akcesoria', nl: 'Onderdelen & Accessoires' }
+          { id: 'cars', pl: 'Samochody', nl: 'Auto’s', en: 'Cars', lt: 'Automobiliai' },
+          { id: 'scooters-moto', pl: 'Motocykle i Skutery', nl: 'Motoren & Scooters', en: 'Motorcycles & Scooters', lt: 'Motociklai ir motoroleriai' },
+          { id: 'parts', pl: 'Części i Akcesoria', nl: 'Onderdelen & Accessoires', en: 'Parts & Accessories', lt: 'Dalys ir priedai' }
         ]
       },
       {
         id: 'fishing', icon: '🎣',
-        pl: 'Wędkarstwo', nl: 'Hengelsport',
+        pl: 'Wędkarstwo', nl: 'Hengelsport', en: 'Fishing', lt: 'Žvejyba',
+        maxFairPrice: { NL: 1800, PL: 7500 },
         subs: [
-          { id: 'rods-reels', pl: 'Wędki i Kołowrotki', nl: 'Hengels & Molens' },
-          { id: 'boats-gear', pl: 'Łodzie i Sprzęt', nl: 'Boten & Materiaal' }
+          { id: 'rods-reels', pl: 'Wędki i Kołowrotki', nl: 'Hengels & Molens', en: 'Rods & Reels', lt: 'Meškerės ir ritės' },
+          { id: 'boats-gear', pl: 'Łodzie i Sprzęt', nl: 'Boten & Materiaal', en: 'Boats & Gear', lt: 'Valtys ir įranga' }
         ]
       },
       {
         id: 'housing', icon: '🏡',
-        pl: 'Nieruchomości i Działki', nl: 'Woningen & Volkstuinen',
+        pl: 'Nieruchomości i Działki', nl: 'Woningen & Volkstuinen', en: 'Real Estate & Plots', lt: 'NT ir sklypai',
+        maxFairPrice: { NL: 500000, PL: 1500000 },
         subs: [
-          { id: 'allotments', pl: 'Ogródki działkowe (Volkstuin)', nl: 'Volkstuinen' },
-          { id: 'apartments', pl: 'Mieszkania i Domy', nl: 'Woningen & Appartementen' }
+          { id: 'allotments', pl: 'Ogródki działkowe (Volkstuin)', nl: 'Volkstuinen', en: 'Allotment Gardens', lt: 'Sodo sklypai' },
+          { id: 'apartments', pl: 'Mieszkania i Domy', nl: 'Woningen & Appartementen', en: 'Apartments & Houses', lt: 'Butai ir namai' }
         ]
       },
       {
         id: 'courses-training', icon: '🎓',
-        pl: 'Kursy i Szkolenia', nl: 'Cursussen & Trainingen',
+        pl: 'Kursy i Szkolenia', nl: 'Cursussen & Trainingen', en: 'Courses & Training', lt: 'Kursai ir mokymai',
+        maxFairPrice: { NL: 3000, PL: 12000 },
         subs: [
-          { id: 'language-work', pl: 'Językowe i Zawodowe', nl: 'Taal & Vaktraining' }
+          { id: 'language-work', pl: 'Językowe i Zawodowe', nl: 'Taal & Vaktraining', en: 'Language & Trade', lt: 'Kalbos ir profesiniai' }
         ]
       },
       {
         id: 'travel', icon: '✈️',
-        pl: 'Wyjazdy i Wakacje', nl: 'Reizen & Vakantie',
+        pl: 'Wyjazdy i Wakacje', nl: 'Reizen & Vakantie', en: 'Travel & Holidays', lt: 'Kelionės ir atostogos',
+        maxFairPrice: { NL: 5000, PL: 20000 },
         subs: [
-          { id: 'trips', pl: 'Wycieczki i Noclegi', nl: 'Trips & Verblijf' }
+          { id: 'trips', pl: 'Wycieczki i Noclegi', nl: 'Trips & Verblijf', en: 'Trips & Stays', lt: 'Kelionės ir nakvynė' }
         ]
       },
       {
         id: 'other', icon: '📦',
-        pl: 'Inne', nl: 'Overig',
+        pl: 'Inne', nl: 'Overig', en: 'Other', lt: 'Kita',
+        maxFairPrice: { NL: 2000, PL: 8000 },
         subs: []
       }
     ];
 
     const INITIAL_ONLINE_OFFERS = {
-      NL: [
-        {
-          id: 'nl-seed-1', country: 'NL', isPlaceholder: true, type: 'sale', condition: 'used',
-          title: 'Zestaw głośników i wzmacniacz Hi-Fi', city: 'Rotterdam', price: 240, icon: '🔊',
-          photos: [], top: true, hasSubscription: false, urgent: false, pirateFlag: false, hidden: false,
-          views: 18, sellerName: 'Marek', sellerVerified: true, phone: '', sharePhone: false,
-          desc: 'Sprawny zestaw audio do salonu, czysty dźwięk, odbiór osobisty w Rotterdamie.'
-        },
-        {
-          id: 'nl-seed-2', country: 'NL', isPlaceholder: true, type: 'free', condition: 'na',
-          title: 'Sprzęt wędkarski — podbierak i akcesoria', city: 'Schiedam', price: 0, icon: '🎣',
-          photos: [], top: false, hasSubscription: false, urgent: false, pirateFlag: false, hidden: false,
-          views: 12, sellerName: 'Pieter', sellerVerified: true, phone: '', sharePhone: false,
-          desc: 'Oddam za darmo zestaw akcesoriów wędkarskich nad wodę.'
-        }
-      ],
-      PL: [
-        {
-          id: 'pl-seed-1', country: 'PL', isPlaceholder: true, type: 'sale', condition: 'used',
-          title: 'Amplituner i kolumny stereo', city: 'Katowice', price: 850, icon: '🔊',
-          photos: [], top: true, hasSubscription: false, urgent: false, pirateFlag: false, hidden: false,
-          views: 24, sellerName: 'Kamil', sellerVerified: true, phone: '', sharePhone: false,
-          desc: 'Zadbany zestaw audio, świetny stan wizualny i techniczny.'
-        },
-        {
-          id: 'pl-seed-2', country: 'PL', isPlaceholder: true, type: 'auction', condition: 'used',
-          title: 'Wędka spinningowa + kołowrotek', city: 'Czeladź', price: 120, icon: '🎣',
-          photos: [], top: false, hasSubscription: false, urgent: false, pirateFlag: false, hidden: false,
-          views: 15, sellerName: 'Tomek', sellerVerified: true, phone: '', sharePhone: false,
-          desc: 'Licytacja kompletu spinningowego na szczupaka i okonia.'
-        }
-      ]
+      NL: [],
+      PL: []
     };
 
     const I18N = {
       PL: {
         htmlLang: 'pl',
+        heroSub: 'Ogłoszenia drobne, licytacje i oferty — Holandia i Polska.',
         account: 'Konto',
         add: '+ Dodaj ogłoszenie',
         popular: 'Popularne:',
@@ -1079,8 +1058,10 @@
         details: 'Szczegóły',
         badgeReserved: 'Zarezerwowane',
         badgeSold: 'Sprzedane',
-        badgeSub: 'Abonament',
         badgeUrgent: 'Pilne',
+        badgeFakeRisk: 'Ryzyko podróbki',
+        badgeOverpriced: 'Zawyżona cena',
+        badgeVerifiedFair: 'Zweryfikowano',
         zoomHint: 'Kliknij, aby powiększyć',
         showPhoneBtn: 'Pokaż telefon',
         msgBtn: 'Wiadomość',
@@ -1102,11 +1083,7 @@
         replyPh: 'Napisz wiadomość...',
         sendReplyBtn: 'Wyślij',
         youLabel: 'Ty',
-        translateMsgBtn: 'Tłumacz',
         confirmDelMsg: 'Usunąć tę wiadomość?',
-        delConvBtn: 'Usuń rozmowę',
-        delSelectedPartnersBtn: 'Usuń zaznaczone',
-        clearSelectionBtn: 'Odznacz',
         acceptOfferBtn: 'Akceptuj',
         rejectOfferBtn: 'Odrzuć',
         offerAcceptedTxt: 'Oferta zaakceptowana',
@@ -1138,7 +1115,6 @@
         addPhoneHead: 'Numer telefonu',
         addSharePhone: 'Pokaż numer w ogłoszeniu',
         addDesc: 'Opis ogłoszenia',
-        addSub: 'Oznacz jako ofertę abonamentową',
         addVis: 'Wyróżnienie ogłoszenia',
         addDays: 'dni',
         addSubmit: 'Opublikuj ogłoszenie',
@@ -1176,6 +1152,10 @@
         suspendAccountTitle: 'Tymczasowe zawieszenie konta',
         suspendAccountDesc: 'Ukrywa Twoje ogłoszenia do czasu ponownego zalogowania.',
         suspendAccountBtn: 'Zawieś konto',
+        verifyFakeKeywordsMsg: 'Wykryto słowa sugerujące podróbkę/replikę w tytule lub opisie.',
+        verifyOverpricedMsg: 'Cena wydaje się zawyżona względem wybranej kategorii i stanu.',
+        verifyConfirmCheckbox: 'Potwierdzam, że przedmiot jest oryginalny, a cena jest uzasadniona.',
+        verifyMustConfirmAlert: 'Wykryto potencjalne ryzyko podróbki lub zawyżonej ceny. Zaznacz potwierdzenie lub popraw cenę/opis przed publikacją.',
         quickRepliesList: [
           'Czy ogłoszenie jest nadal aktualne?',
           'Jaka jest ostateczna cena?',
@@ -1184,6 +1164,7 @@
       },
       NL: {
         htmlLang: 'nl',
+        heroSub: 'Advertenties, veilingen en aanbiedingen — Nederland en Polen.',
         account: 'Account',
         add: '+ Plaats advertentie',
         popular: 'Populair:',
@@ -1212,8 +1193,10 @@
         details: 'Details',
         badgeReserved: 'Gereserveerd',
         badgeSold: 'Verkocht',
-        badgeSub: 'Abonnement',
         badgeUrgent: 'Spoed',
+        badgeFakeRisk: 'Nep-risico',
+        badgeOverpriced: 'Te hoge prijs',
+        badgeVerifiedFair: 'Geverifieerd',
         zoomHint: 'Klik om te vergroten',
         showPhoneBtn: 'Toon telefoon',
         msgBtn: 'Bericht',
@@ -1235,11 +1218,7 @@
         replyPh: 'Schrijf een bericht...',
         sendReplyBtn: 'Verstuur',
         youLabel: 'Jij',
-        translateMsgBtn: 'Vertalen',
         confirmDelMsg: 'Dit bericht verwijderen?',
-        delConvBtn: 'Gesprek verwijderen',
-        delSelectedPartnersBtn: 'Geselecteerde verwijderen',
-        clearSelectionBtn: 'Deselecteren',
         acceptOfferBtn: 'Accepteren',
         rejectOfferBtn: 'Afwijzen',
         offerAcceptedTxt: 'Voorstel geaccepteerd',
@@ -1271,7 +1250,6 @@
         addPhoneHead: 'Telefoonnummer',
         addSharePhone: 'Toon nummer in advertentie',
         addDesc: 'Beschrijving',
-        addSub: 'Markeren als abonnement-aanbod',
         addVis: 'Zichtbaarheid / promotie',
         addDays: 'dagen',
         addSubmit: 'Advertentie plaatsen',
@@ -1309,10 +1287,284 @@
         suspendAccountTitle: 'Account tijdelijk opschorten',
         suspendAccountDesc: 'Verbergt je advertenties totdat je opnieuw inlogt.',
         suspendAccountBtn: 'Account opschorten',
+        verifyFakeKeywordsMsg: 'Woorden gedetecteerd die wijzen op een namaak/replica in titel of beschrijving.',
+        verifyOverpricedMsg: 'De prijs lijkt hoog in verhouding tot de categorie en staat.',
+        verifyConfirmCheckbox: 'Ik bevestig dat het artikel origineel is en de prijs redelijk is.',
+        verifyMustConfirmAlert: 'Mogelijk namaakrisico of te hoge prijs gedetecteerd. Vink de bevestiging aan of pas prijs/beschrijving aan.',
         quickRepliesList: [
           'Is de advertentie nog beschikbaar?',
           'Wat is je uiterste prijs?',
           'Kan ik vandaag nog ophalen?'
+        ]
+      },
+      EN: {
+        htmlLang: 'en',
+        heroSub: 'Classifieds, auctions and listings — Netherlands and Poland.',
+        account: 'Account',
+        add: '+ Post listing',
+        popular: 'Popular:',
+        searchPlaceholder: 'What are you looking for? e.g. amplifier, car, rod...',
+        cityPlaceholder: 'City or postal code',
+        radiusAll: 'Whole country',
+        searchBtn: 'Search',
+        minPricePh: 'Price from',
+        maxPricePh: 'Price to',
+        condAll: 'Condition: any',
+        condNew: 'New',
+        condUsed: 'Used',
+        sortFeat: 'Featured',
+        sortAsc: 'Price: low to high',
+        sortDesc: 'Price: high to low',
+        sortViews: 'Most viewed',
+        allCats: 'All categories',
+        allSubcats: 'All subcategories',
+        tabAll: 'All',
+        tabSale: 'For sale',
+        tabAuction: 'Auction',
+        tabFree: 'Free',
+        tabFav: 'Favorites',
+        foundOffers: 'Found listings',
+        freeLabel: 'Free',
+        details: 'Details',
+        badgeReserved: 'Reserved',
+        badgeSold: 'Sold',
+        badgeUrgent: 'Urgent',
+        badgeFakeRisk: 'Fake risk',
+        badgeOverpriced: 'Overpriced',
+        badgeVerifiedFair: 'Verified',
+        zoomHint: 'Click to zoom',
+        showPhoneBtn: 'Show phone',
+        msgBtn: 'Message',
+        editBtn: 'Edit',
+        delBtn: 'Delete',
+        proposePriceBtn: 'Make offer',
+        proposePriceLabel: 'Your price offer',
+        sendProposalBtn: 'Send offer',
+        shareBtn: 'Share',
+        copyLinkBtn: 'Copy link',
+        linkCopiedMsg: 'Link copied!',
+        reportOfferBtn: 'Report listing',
+        reportPrompt: 'Enter the reason for reporting this listing:',
+        reportSentMsg: 'Report sent to the administrator.',
+        markActiveBtn: 'Active',
+        markReservedBtn: 'Reserved',
+        markSoldBtn: 'Sold',
+        refreshOfferBtn: 'Refresh',
+        replyPh: 'Write a message...',
+        sendReplyBtn: 'Send',
+        youLabel: 'You',
+        confirmDelMsg: 'Delete this message?',
+        acceptOfferBtn: 'Accept',
+        rejectOfferBtn: 'Reject',
+        offerAcceptedTxt: 'Offer accepted',
+        offerPendingTxt: 'Awaiting response',
+        offerRejectedTxt: 'Offer rejected',
+        loginRequiredMsg: 'Please sign in to perform this action.',
+        addTitleModal: 'Post listing',
+        addType: 'Listing type',
+        addCond: 'Condition',
+        addCondNa: 'Not applicable',
+        addOfferTitle: 'Listing title',
+        addAlias: 'Seller name',
+        addPhotos: 'Photos (max. 6)',
+        addCat: 'Category',
+        addSubcat: 'Subcategory',
+        addCity: 'City',
+        addPrice: 'Price',
+        addStartPrice: 'Starting price',
+        addReserve: 'Reserve price (optional)',
+        addBuyNow: 'Buy now (optional)',
+        addAuctionDays: 'Auction duration',
+        optDays7: '7 days',
+        optDays10: '10 days',
+        optDays14: '14 days',
+        addShipping: 'Pickup / shipping',
+        shipPickup: 'Pickup',
+        shipPost: 'Shipping',
+        shipNa: 'To be agreed',
+        addPhoneHead: 'Phone number',
+        addSharePhone: 'Show phone number in listing',
+        addDesc: 'Description',
+        addVis: 'Listing promotion',
+        addDays: 'days',
+        addSubmit: 'Publish listing',
+        saveBtn: 'Save',
+        hello: 'Hi',
+        megaBuy: 'Buying',
+        megaSell: 'Selling',
+        megaAccount: 'Account',
+        myAds: 'My listings',
+        msgsLabel: 'Messages',
+        fullPanelBtn: 'Full panel',
+        logout: 'Sign out',
+        settingsTitle: 'Settings',
+        settingsUpper: 'SETTINGS',
+        setExport: 'Export data (JSON)',
+        footerAbout: 'About us',
+        footerTerms: 'Terms',
+        footerPrivacy: 'Privacy (GDPR)',
+        footerDsa: 'DSA & Contact',
+        subTitle: 'Boost your listings',
+        subDesc: 'Increase visibility of your offers on PlacoMarkt.online.',
+        subBtn: 'Post listing',
+        loginTab: 'Sign in',
+        regTab: 'Register',
+        passPh: 'Password',
+        forgotPassBtn: 'Forgot password?',
+        showPass: 'Show password',
+        rememberPass: 'Remember me',
+        loginBtn: 'Sign in',
+        regBtn: 'Create account',
+        orLabel: 'or',
+        changePassTitle: 'Change password',
+        newPassPh: 'New password',
+        changeBtn: 'Change',
+        suspendAccountTitle: 'Temporarily suspend account',
+        suspendAccountDesc: 'Hides your listings until you sign in again.',
+        suspendAccountBtn: 'Suspend account',
+        verifyFakeKeywordsMsg: 'Keywords suggesting a counterfeit/replica were detected in title or description.',
+        verifyOverpricedMsg: 'The price appears high relative to the selected category and condition.',
+        verifyConfirmCheckbox: 'I confirm the item is genuine and the price is reasonable.',
+        verifyMustConfirmAlert: 'Potential counterfeit risk or overpriced item detected. Check confirmation or adjust price/description.',
+        quickRepliesList: [
+          'Is this listing still available?',
+          'What is your lowest price?',
+          'Can I pick it up today?'
+        ]
+      },
+      LT: {
+        htmlLang: 'lt',
+        heroSub: 'Skelbimai, aukcionai ir pasiūlymai — Nyderlandai ir Lenkija.',
+        account: 'Paskyra',
+        add: '+ Įdėti skelbimą',
+        popular: 'Populiaru:',
+        searchPlaceholder: 'Ko ieškote? pvz., stiprintuvas, auto, meškerė...',
+        cityPlaceholder: 'Miestas arba pašto kodas',
+        radiusAll: 'Visa šalis',
+        searchBtn: 'Ieškoti',
+        minPricePh: 'Kaina nuo',
+        maxPricePh: 'Kaina iki',
+        condAll: 'Būklė: bet kokia',
+        condNew: 'Nauja',
+        condUsed: 'Naudota',
+        sortFeat: 'Rekomenduojami',
+        sortAsc: 'Kaina: nuo mažiausios',
+        sortDesc: 'Kaina: nuo didžiausios',
+        sortViews: 'Populiariausi',
+        allCats: 'Visos kategorijos',
+        allSubcats: 'Visos subkategorijos',
+        tabAll: 'Visi',
+        tabSale: 'Pardavimas',
+        tabAuction: 'Aukcionas',
+        tabFree: 'Nemokamai',
+        tabFav: 'Mėgstamiausi',
+        foundOffers: 'Rasti skelbimai',
+        freeLabel: 'Nemokamai',
+        details: 'Išsamiau',
+        badgeReserved: 'Rezervuota',
+        badgeSold: 'Parduota',
+        badgeUrgent: 'Skubu',
+        badgeFakeRisk: 'Klastotės rizika',
+        badgeOverpriced: 'Per aukšta kaina',
+        badgeVerifiedFair: 'Patikrinta',
+        zoomHint: 'Paspauskite, kad padidintumėte',
+        showPhoneBtn: 'Rodyti telefoną',
+        msgBtn: 'Žinutė',
+        editBtn: 'Redaguoti',
+        delBtn: 'Ištrinti',
+        proposePriceBtn: 'Siūlyti kainą',
+        proposePriceLabel: 'Jūsų kainos pasiūlymas',
+        sendProposalBtn: 'Siųsti pasiūlymą',
+        shareBtn: 'Dalintis',
+        copyLinkBtn: 'Kopijuoti nuorodą',
+        linkCopiedMsg: 'Nuoroda nukopijuota!',
+        reportOfferBtn: 'Pranešti apie skelbimą',
+        reportPrompt: 'Nurodykite skelbimo apskundimo priežastį:',
+        reportSentMsg: 'Pranešimas išsiųstas administratoriui.',
+        markActiveBtn: 'Aktyvus',
+        markReservedBtn: 'Rezervuota',
+        markSoldBtn: 'Parduota',
+        refreshOfferBtn: 'Atnaujinti',
+        replyPh: 'Rašykite žinutę...',
+        sendReplyBtn: 'Siųsti',
+        youLabel: 'Jūs',
+        confirmDelMsg: 'Ištrinti šią žinutę?',
+        acceptOfferBtn: 'Priimti',
+        rejectOfferBtn: 'Atmesti',
+        offerAcceptedTxt: 'Pasiūlymas priimtas',
+        offerPendingTxt: 'Laukiama atsakymo',
+        offerRejectedTxt: 'Pasiūlymas atmestas',
+        loginRequiredMsg: 'Prisijunkite, kad atliktumėte šį veiksmą.',
+        addTitleModal: 'Įdėti skelbimą',
+        addType: 'Skelbimo tipas',
+        addCond: 'Būklė',
+        addCondNa: 'Netaikoma',
+        addOfferTitle: 'Skelbimo pavadinimas',
+        addAlias: 'Pardavėjo vardas',
+        addPhotos: 'Nuotraukos (maks. 6)',
+        addCat: 'Kategorija',
+        addSubcat: 'Subkategorija',
+        addCity: 'Miestas',
+        addPrice: 'Kaina',
+        addStartPrice: 'Pradinė kaina',
+        addReserve: 'Minimali kaina (nebūtina)',
+        addBuyNow: 'Pirkti dabar (nebūtina)',
+        addAuctionDays: 'Aukciono trukmė',
+        optDays7: '7 dienos',
+        optDays10: '10 dienų',
+        optDays14: '14 dienų',
+        addShipping: 'Atsiėmimas / pristatymas',
+        shipPickup: 'Atsiėmimas vietoje',
+        shipPost: 'Siuntimas',
+        shipNa: 'Susitarimu',
+        addPhoneHead: 'Telefono numeris',
+        addSharePhone: 'Rodyti numerį skelbime',
+        addDesc: 'Aprašymas',
+        addVis: 'Skelbimo iškėlimas',
+        addDays: 'dienų',
+        addSubmit: 'Paskelbti skelbimą',
+        saveBtn: 'Išsaugoti',
+        hello: 'Labas',
+        megaBuy: 'Pirkimas',
+        megaSell: 'Pardavimas',
+        megaAccount: 'Paskyra',
+        myAds: 'Mano skelbimai',
+        msgsLabel: 'Žinutės',
+        fullPanelBtn: 'Pilnas skydelis',
+        logout: 'Atsijungti',
+        settingsTitle: 'Nustatymai',
+        settingsUpper: 'NUSTATYMAI',
+        setExport: 'Eksportuoti duomenis (JSON)',
+        footerAbout: 'Apie mus',
+        footerTerms: 'Taisyklės',
+        footerPrivacy: 'Privatumas (BDAR)',
+        footerDsa: 'DSA ir Kontaktai',
+        subTitle: 'Iškelkite savo skelbimus',
+        subDesc: 'Padidinkite savo pasiūlymų matomumą PlacoMarkt.online.',
+        subBtn: 'Įdėti skelbimą',
+        loginTab: 'Prisijungti',
+        regTab: 'Registruotis',
+        passPh: 'Slaptažodis',
+        forgotPassBtn: 'Pamiršote slaptažodį?',
+        showPass: 'Rodyti slaptažodį',
+        rememberPass: 'Prisiminti duomenis',
+        loginBtn: 'Prisijungti',
+        regBtn: 'Sukurti paskyrą',
+        orLabel: 'arba',
+        changePassTitle: 'Keisti slaptažodį',
+        newPassPh: 'Naujas slaptažodis',
+        changeBtn: 'Keisti',
+        suspendAccountTitle: 'Laikinai sustabdyti paskyrą',
+        suspendAccountDesc: 'Paslepia jūsų skelbimus, kol vėl prisijungsite.',
+        suspendAccountBtn: 'Sustabdyti paskyrą',
+        verifyFakeKeywordsMsg: 'Pavadinime arba aprašyme rasti žodžiai, galintys reikšti klastotę / repliką.',
+        verifyOverpricedMsg: 'Kaina atrodo per aukšta pagal pasirinktą kategoriją ir būklę.',
+        verifyConfirmCheckbox: 'Patvirtinu, kad prekė originali, o kaina pagrįsta.',
+        verifyMustConfirmAlert: 'Aptikta galima klastotės rizika arba per aukšta kaina. Pažymėkite patvirtinimą arba pakoreguokite kainą/aprašymą.',
+        quickRepliesList: [
+          'Ar skelbimas dar galioja?',
+          'Kokia galutinė kaina?',
+          'Ar galima atsiimti šiandien?'
         ]
       }
     };
@@ -1331,7 +1583,7 @@
     let currentLang = (() => {
       try {
         const s = localStorage.getItem('placomarkt_lang');
-        return (s === 'PL' || s === 'NL') ? s : 'PL';
+        return (I18N[s]) ? s : 'PL';
       } catch (e) { return 'PL'; }
     })();
 
@@ -1349,8 +1601,8 @@
     let hubTopTab = 'sell';
     let megaProfileTab = 'sell';
     let activeSettingsFolder = 'appearance';
-    let selectedThreadKeysForDelete = [];
-    let translatedMessagesCache = {};
+    let deletedMessageKeys = safeJsonParse(localStorage.getItem('placomarkt_deleted_msg_keys'), []);
+    if (!Array.isArray(deletedMessageKeys)) deletedMessageKeys = [];
 
     let userPrefs = safeJsonParse(localStorage.getItem('placomarkt_prefs'), {
       darkMode: false, layoutView: 'grid', defaultCityNL: '', defaultCityPL: ''
@@ -1372,9 +1624,6 @@
 
     let permanentlyDeletedEmails = safeJsonParse(localStorage.getItem('placomarkt_deleted_emails'), []);
     if (!Array.isArray(permanentlyDeletedEmails)) permanentlyDeletedEmails = [];
-
-    let deletedMessageKeys = safeJsonParse(localStorage.getItem('placomarkt_deleted_msg_keys'), []);
-    if (!Array.isArray(deletedMessageKeys)) deletedMessageKeys = [];
 
     let userMessagesDb = safeJsonParse(localStorage.getItem('placomarkt_user_messages'), []);
     if (!Array.isArray(userMessagesDb)) userMessagesDb = [];
@@ -1399,7 +1648,92 @@
     }
 
     function normalizeText(str) {
-      return String(str || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    /* --- WERYFIKACJA PRZEDMIOTÓW (PODRÓBKI I ZAWYŻONA CENA) --- */
+    const FAKE_PATTERNS = [
+      /\bpodrob\w*\b/i, /\bpodrabia\w*\b/i, /\breplik\w*\b/i, /\bfake\b/i,
+      /\bcounterfeit\b/i, /\bklastot\w*\b/i, /\bpadfake\b/i, /\b1\s*:\s*1\b/,
+      /\bsuper\s*kopi\w*\b/i, /\bAAA\+?\b/i, /\bmirror\s*quality\b/i
+    ];
+
+    function evaluateItemVerification({ title, desc, price, categoryId, condition, country }) {
+      const textCombined = `${title || ''} ${desc || ''}`.trim();
+      const fakeRisk = FAKE_PATTERNS.some(rx => rx.test(textCombined));
+
+      const catObj = getCatById(categoryId || 'other');
+      const c = (country === 'PL' || country === 'NL') ? country : currentCountry;
+      const baseMax = (catObj && catObj.maxFairPrice && catObj.maxFairPrice[c])
+        ? catObj.maxFairPrice[c]
+        : (c === 'PL' ? 8000 : 2000);
+      const condMultiplier = condition === 'used' ? 0.75 : (condition === 'na' ? 0.85 : 1);
+      const thresholdPrice = baseMax * condMultiplier;
+
+      const numericPrice = parsePriceNumber(price);
+      const overpricedRisk = numericPrice > 0 && numericPrice > thresholdPrice;
+
+      const reasons = [];
+      if (fakeRisk) reasons.push(t('verifyFakeKeywordsMsg'));
+      if (overpricedRisk) reasons.push(`${t('verifyOverpricedMsg')} (${formatPrice(thresholdPrice, false)})`);
+
+      const level = fakeRisk ? 'danger' : (overpricedRisk ? 'warn' : 'ok');
+      return {
+        fakeRisk,
+        overpricedRisk,
+        hasWarning: fakeRisk || overpricedRisk,
+        reasons,
+        level
+      };
+    }
+
+    function runLiveItemVerification() {
+      const box = document.getElementById('itemVerificationBox');
+      const confirmWrap = document.getElementById('itemVerificationConfirmWrap');
+      const confirmLbl = document.getElementById('lblConfirmVerifiedFair');
+      if (!box) return;
+
+      const typeVal = document.getElementById('newType')?.value || 'sale';
+      const titleVal = document.getElementById('newTitle')?.value || '';
+      const descVal = document.getElementById('newDesc')?.value || '';
+      const catId = document.getElementById('newCategory')?.value || 'other';
+      const condVal = document.getElementById('newCondition')?.value || 'used';
+
+      let priceVal = 0;
+      if (typeVal === 'sale') priceVal = document.getElementById('newPrice')?.value || 0;
+      else if (typeVal === 'auction') {
+        const buyNow = parsePriceNumber(document.getElementById('newBuyNow')?.value || 0);
+        const startP = parsePriceNumber(document.getElementById('newStartPrice')?.value || 0);
+        priceVal = buyNow > 0 ? buyNow : startP;
+      }
+
+      if (!titleVal.trim() && !descVal.trim() && parsePriceNumber(priceVal) <= 0) {
+        box.style.display = 'none';
+        if (confirmWrap) confirmWrap.style.display = 'none';
+        return;
+      }
+
+      const res = evaluateItemVerification({
+        title: titleVal,
+        desc: descVal,
+        price: priceVal,
+        categoryId: catId,
+        condition: condVal,
+        country: editingListingCountry || currentCountry
+      });
+
+      box.style.display = 'block';
+      box.className = `verify-alert-box ${res.level}`;
+      if (res.hasWarning) {
+        box.innerHTML = `<strong>⚠️</strong> ${res.reasons.join(' ')}`;
+        if (confirmWrap) confirmWrap.style.display = 'block';
+        if (confirmLbl) confirmLbl.textContent = t('verifyConfirmCheckbox');
+      } else {
+        box.innerHTML = `<strong>✅ ${t('badgeVerifiedFair')}</strong>`;
+        if (confirmWrap) confirmWrap.style.display = 'none';
+        const chk = document.getElementById('confirmVerifiedFair');
+        if (chk) chk.checked = false;
+      }
     }
 
     function getCatById(id) {
@@ -1408,12 +1742,14 @@
 
     function getCatLabel(cat) {
       if (!cat) return '';
-      return currentLang === 'PL' ? cat.pl : cat.nl;
+      const langKey = currentLang.toLowerCase();
+      return cat[langKey] || cat.pl;
     }
 
     function getSubcatLabel(sub) {
       if (!sub) return '';
-      return currentLang === 'PL' ? sub.pl : sub.nl;
+      const langKey = currentLang.toLowerCase();
+      return sub[langKey] || sub.pl;
     }
 
     function populateSubcategorySelect(catId, selectedSub = '') {
@@ -1513,13 +1849,13 @@
 
     function renderHeroBanner() {
       document.getElementById('heroTitle').textContent = 'PlacoMarkt.online';
-      document.getElementById('heroSubtitle').textContent = currentLang === 'PL'
-        ? 'Ogłoszenia drobne, licytacje i oferty — Holandia i Polska.'
-        : 'Advertenties, veilingen en aanbiedingen — Nederland en Polen.';
+      document.getElementById('heroSubtitle').textContent = t('heroSub');
       document.getElementById('pillNL').classList.toggle('active', currentCountry === 'NL');
       document.getElementById('pillPL').classList.toggle('active', currentCountry === 'PL');
-      document.getElementById('langPL').classList.toggle('active', currentLang === 'PL');
-      document.getElementById('langNL').classList.toggle('active', currentLang === 'NL');
+      ['PL', 'NL', 'EN', 'LT'].forEach(l => {
+        const el = document.getElementById('lang' + l);
+        if (el) el.classList.toggle('active', currentLang === l);
+      });
     }
 
     let sceneParticles = [];
@@ -1572,12 +1908,12 @@
       const body = document.getElementById('settingsBody');
       if (!body) return;
       if (folder === 'appearance') {
-        body.innerHTML = `<div class="setting-item"><span>Tryb ciemny</span><input type="checkbox" ${userPrefs.darkMode ? 'checked' : ''} onchange="toggleSettingPref('darkMode', this.checked)" /></div>`;
+        body.innerHTML = `<div class="setting-item"><span>Dark mode</span><input type="checkbox" ${userPrefs.darkMode ? 'checked' : ''} onchange="toggleSettingPref('darkMode', this.checked)" /></div>`;
       } else if (folder === 'location') {
         const cityKey = 'defaultCity' + currentCountry;
-        body.innerHTML = `<div class="setting-item" style="flex-direction:column;align-items:stretch"><label style="margin-bottom:6px">Domyślne miasto (${currentCountry})</label><input type="text" class="input-ctrl" value="${userPrefs[cityKey] || ''}" oninput="setDefaultCityPref(this.value)" /></div>`;
+        body.innerHTML = `<div class="setting-item" style="flex-direction:column;align-items:stretch"><label style="margin-bottom:6px">${t('addCity')} (${currentCountry})</label><input type="text" class="input-ctrl" value="${userPrefs[cityKey] || ''}" oninput="setDefaultCityPref(this.value)" /></div>`;
       } else {
-        body.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mini-btn blue" onclick="exportUserData()">Eksportuj JSON</button><button type="button" class="mini-btn red" onclick="resetLocalStorageData()">Reset</button></div>`;
+        body.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mini-btn blue" onclick="exportUserData()">${t('setExport')}</button><button type="button" class="mini-btn red" onclick="resetLocalStorageData()">Reset</button></div>`;
       }
     }
 
@@ -1681,20 +2017,6 @@
       return false;
     }
 
-    function toggleSelectThreadForDelete(threadKey, checked) {
-      if (checked) {
-        if (!selectedThreadKeysForDelete.includes(threadKey)) selectedThreadKeysForDelete.push(threadKey);
-      } else {
-        selectedThreadKeysForDelete = selectedThreadKeysForDelete.filter(k => k !== threadKey);
-      }
-      renderAccountModal();
-    }
-
-    function clearSelectedThreadsForDelete() {
-      selectedThreadKeysForDelete = [];
-      renderAccountModal();
-    }
-
     function getAcceptedOfferForCurrentUser(listingId) {
       if (!currentUser || !currentUser.email) return null;
       const me = currentUser.email.trim().toLowerCase();
@@ -1717,7 +2039,7 @@
     }
 
     function getHonestyBadgeHtml(stats, isPirate) {
-      if (isPirate) return `<span class="honesty-badge pirate">⚠️ Ostrzeżenie</span>`;
+      if (isPirate) return `<span class="honesty-badge pirate">⚠️</span>`;
       if (stats && stats.count > 0) return `<span class="honesty-badge trusted">★ ${stats.avg} (${stats.count})</span>`;
       return `<span class="honesty-badge neutral">✓</span>`;
     }
@@ -1735,7 +2057,7 @@
     function isUserBanned(email) {
       const low = (email || '').trim().toLowerCase();
       if (!low) return null;
-      if (isEmailPermanentlyDeleted(low)) return { banReason: 'Konto trwale usunięte', permanent: true };
+      if (isEmailPermanentlyDeleted(low)) return { banReason: 'Deleted', permanent: true };
       const u = registeredUsers.find(x => (x.email || '').trim().toLowerCase() === low);
       if (!u || !u.bannedUntil) return null;
       const untilMs = new Date(u.bannedUntil).getTime();
@@ -1854,25 +2176,16 @@
       const feedback = document.getElementById('authFeedbackMsg');
       const email = (emailInput?.value || '').trim().toLowerCase();
       if (!email) {
-        if (feedback) feedback.textContent = 'Wpisz najpierw adres e-mail w polu powyżej.';
         if (emailInput) emailInput.focus();
         return;
       }
       if (sb && sb.auth && typeof sb.auth.resetPasswordForEmail === 'function') {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${window.location.pathname}` });
-        if (feedback) {
-          feedback.textContent = error
-            ? `Nie udało się wysłać linku: ${error.message}`
-            : `Wysłano link resetujący hasło na adres ${email} (sprawdź też folder SPAM).`;
-        }
+        if (feedback) feedback.textContent = error ? error.message : `OK -> ${email}`;
         return;
       }
       const localUser = registeredUsers.find(u => (u.email || '').toLowerCase() === email);
-      if (feedback) {
-        feedback.textContent = localUser
-          ? `Konto lokalne (${email}) — hasło: ${localUser.password || '(brak)'}`
-          : 'Konto nie zostało znalezione.';
-      }
+      if (feedback && localUser) feedback.textContent = `${email}: ${localUser.password || ''}`;
     }
 
     function durationToMs(choice) {
@@ -1899,17 +2212,12 @@
       if (!targetEmail || targetEmail === ADMIN_EMAIL.toLowerCase()) return;
       const sel = document.getElementById(`banDuration-${userId}`);
       const choice = sel ? sel.value : '1h';
-      const choiceLabel = sel ? sel.options[sel.selectedIndex].text : choice;
       const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === targetEmail);
       const target = idx >= 0 ? registeredUsers[idx] : { id: userId, email: targetEmail };
 
       if (choice === 'permanent') {
-        if (!confirm(`Czy na pewno chcesz TRWALE USUNĄĆ konto ${targetEmail} oraz jego ogłoszenia?`)) return;
-        const { error } = await invokeDeleteUserEdgeFn({ userId: target.id, email: targetEmail, action: 'delete_permanent' });
-        if (error) {
-          alert('Błąd podczas trwałego usuwania konta: ' + (error.message || error));
-          return;
-        }
+        if (!confirm(`${targetEmail}?`)) return;
+        await invokeDeleteUserEdgeFn({ userId: target.id, email: targetEmail, action: 'delete_permanent' });
         if (!permanentlyDeletedEmails.includes(targetEmail)) {
           permanentlyDeletedEmails.push(targetEmail);
           try { localStorage.setItem('placomarkt_deleted_emails', JSON.stringify(permanentlyDeletedEmails)); } catch (e) {}
@@ -1926,35 +2234,25 @@
             await sb.from('profiles').delete().eq('email', targetEmail);
           } catch (e) {}
         }
-        alert(`Konto ${targetEmail} zostało trwale usunięte.`);
         renderCountryUI();
         renderAdminPanel();
         return;
       }
 
       if (choice === 'none') {
-        if (!confirm(`Odblokować konto ${targetEmail}?`)) return;
         await invokeDeleteUserEdgeFn({ userId: target.id, email: targetEmail, action: 'unban' });
         if (idx >= 0) { registeredUsers[idx].bannedUntil = null; registeredUsers[idx].banReason = ''; registeredUsers[idx].status = 'active'; saveUsersDb(); }
         if (sb) { try { await sb.from('profiles').update({ banned_until: null, ban_reason: '', status: 'active' }).eq('email', targetEmail); } catch (e) {} }
-        alert(`Konto ${targetEmail} zostało odblokowane.`);
         renderAdminPanel();
         return;
       }
 
-      const reason = prompt(`Podaj powód blokady (${choiceLabel}) dla ${targetEmail}:`, 'Naruszenie regulaminu');
+      const reason = prompt(`${targetEmail}:`, '');
       if (reason === null) return;
-      if (!confirm(`Czy na pewno chcesz zablokować konto ${targetEmail} na czas: ${choiceLabel}?`)) return;
-
-      const { error } = await invokeDeleteUserEdgeFn({ userId: target.id, email: targetEmail, action: 'ban', duration: choice });
-      if (error) {
-        alert('Błąd podczas nakładania blokady: ' + (error.message || error));
-        return;
-      }
-
+      await invokeDeleteUserEdgeFn({ userId: target.id, email: targetEmail, action: 'ban', duration: choice });
       const ms = durationToMs(choice) || 3600000;
       const bannedUntilIso = new Date(Date.now() + ms).toISOString();
-      const banReasonClean = reason.trim() || `Blokada (${choiceLabel})`;
+      const banReasonClean = reason.trim() || choice;
 
       if (idx >= 0) {
         registeredUsers[idx].bannedUntil = bannedUntilIso;
@@ -1962,11 +2260,8 @@
         saveUsersDb();
       }
       if (sb) {
-        try {
-          await sb.from('profiles').update({ banned_until: bannedUntilIso, ban_reason: banReasonClean }).eq('email', targetEmail);
-        } catch (e) {}
+        try { await sb.from('profiles').update({ banned_until: bannedUntilIso, ban_reason: banReasonClean }).eq('email', targetEmail); } catch (e) {}
       }
-      alert(`Konto ${targetEmail} zablokowane (${choiceLabel}).`);
       renderAdminPanel();
     }
 
@@ -2008,6 +2303,15 @@
       else if (rawForma === 'free' || rawForma === 'za darmo') resolvedType = 'free';
       else if (rawForma === 'sale' || rawForma === 'kup teraz') resolvedType = numericPrice === 0 ? 'free' : 'sale';
 
+      const ver = evaluateItemVerification({
+        title: row.tytul || '',
+        desc: row.opis || '',
+        price: numericPrice,
+        categoryId: catId,
+        condition: 'na',
+        country: rowCountry
+      });
+
       return {
         id: row.id,
         country: rowCountry,
@@ -2030,9 +2334,11 @@
         icon: matchedCat ? matchedCat.icon : '📦',
         photos,
         top: false,
-        hasSubscription: false,
         urgent: false,
         pirateFlag: false,
+        fakeRisk: ver.fakeRisk,
+        overpricedRisk: ver.overpricedRisk,
+        verificationConfirmed: true,
         suspendedByOwner: ownerSuspended,
         hidden: ownerSuspended,
         views: Number(row.wyswietlenia || 1),
@@ -2077,6 +2383,9 @@
             ownerEmail: item.ownerEmail || prev.ownerEmail,
             ownerId: item.ownerId || prev.ownerId,
             sellerName: item.sellerName || prev.sellerName,
+            fakeRisk: item.fakeRisk ?? prev.fakeRisk ?? false,
+            overpricedRisk: item.overpricedRisk ?? prev.overpricedRisk ?? false,
+            verificationConfirmed: item.verificationConfirmed ?? prev.verificationConfirmed ?? false,
             suspendedByOwner: ownerSuspended,
             hidden: ownerSuspended || Boolean(prev.hidden && prev.suspendedByOwner),
             photos: (item.photos && item.photos.length) ? item.photos : (prev.photos || [])
@@ -2103,26 +2412,9 @@
       }
     }
 
-    async function seedInitialOffersToSupabaseIfEmpty(country) {
-      if (!sb) return [];
-      const seeds = INITIAL_ONLINE_OFFERS[country] || [];
-      const rows = seeds.map(s => ({
-        tytul: s.title, cena: s.price, kategoria: s.category, kraj: country,
-        miejscowosc: s.city, opis: s.desc, zdjecie_url: s.photos?.[0] || null,
-        zdjecia: s.photos || [], seller_name: s.sellerName, owner_email: s.ownerEmail,
-        forma_sprzedazy: s.type || 'sale'
-      }));
-      try {
-        const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert(rows).select();
-        if (!error && Array.isArray(data)) return data.map(mapOgloszenieRowToUi);
-      } catch (e) {}
-      return [];
-    }
-
     async function syncFromSupabase() {
       ['NL', 'PL'].forEach(c => mergeListingsForCountry(c, listingsData[c]?.filter(x => x.fromSupabaseOgloszenia) || []));
       if (!sb) {
-        setDbStatus('Brak połączenia z klientem Supabase — wyświetlane są oferty startowe i lokalne.');
         renderCountryUI();
         return;
       }
@@ -2147,19 +2439,14 @@
         }
         const oglRes = await safeSelectTable(SUPABASE_TABLE_OGLOSZENIA, 'created_at');
         if (oglRes && oglRes.error) {
-          setDbStatus(`Błąd odczytu tabeli "${SUPABASE_TABLE_OGLOSZENIA}" w Supabase (${oglRes.error.message || oglRes.error.code || 'sprawdź RLS/uprawnienia'}).`);
+          setDbStatus(`Supabase (${SUPABASE_TABLE_OGLOSZENIA}): ${oglRes.error.message || oglRes.error.code}`);
         } else {
           setDbStatus('');
           if (oglRes && Array.isArray(oglRes.data)) {
-            if (oglRes.data.length === 0) {
-              const seeded = await seedInitialOffersToSupabaseIfEmpty(currentCountry);
-              if (seeded.length) mergeListingsForCountry(currentCountry, seeded);
-            } else {
-              ['NL', 'PL'].forEach(c => {
-                const countryRows = oglRes.data.filter(r => (!r.kraj && c === currentCountry) || r.kraj === c);
-                mergeListingsForCountry(c, countryRows.map(mapOgloszenieRowToUi));
-              });
-            }
+            ['NL', 'PL'].forEach(c => {
+              const countryRows = oglRes.data.filter(r => (!r.kraj && c === currentCountry) || r.kraj === c);
+              mergeListingsForCountry(c, countryRows.map(mapOgloszenieRowToUi));
+            });
           }
         }
         const msgRes = await safeSelectTable(SUPABASE_TABLE_WIADOMOSCI, 'created_at');
@@ -2173,7 +2460,7 @@
           saveUserMessagesLocal();
         }
       } catch (e) {
-        setDbStatus(`Błąd synchronizacji z Supabase: ${e?.message || e}`);
+        setDbStatus(`Supabase: ${e?.message || e}`);
       }
       updateAccountButton();
       if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal();
@@ -2185,7 +2472,6 @@
       const email = (sbUser.email || '').trim().toLowerCase();
       const ban = isUserBanned(email);
       if (ban) {
-        alert(`Konto jest zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`);
         if (sb) sb.auth.signOut().catch(() => {});
         currentUser = null;
         try { localStorage.removeItem('placomarkt_user'); } catch (e) {}
@@ -2321,8 +2607,8 @@
               <button type="button" class="mega-link-btn" onclick="openFullAccountModal('messages')">${t('msgsLabel')} (${inboxCount})</button>
             </div>
             <div class="mega-col">
-              <h4>${t('subBtn')}</h4>
-              <button type="button" class="mega-link-btn" onclick="openFullAccountModal('account')">${t('subBtn')}</button>
+              <h4>${t('megaAccount')}</h4>
+              <button type="button" class="mega-link-btn" onclick="openFullAccountModal('account')">${t('changePassTitle')}</button>
             </div>
           </div>`;
       } else {
@@ -2467,6 +2753,15 @@
       currentLang = lang;
       try { localStorage.setItem('placomarkt_lang', lang); } catch (e) {}
       renderCountryUI();
+      if (document.getElementById('addModal')?.classList.contains('open')) {
+        applyAddModalTranslations();
+        runLiveItemVerification();
+      }
+      if (document.getElementById('detailModal')?.classList.contains('open')) {
+        const curId = window._lastOpenedDetailId;
+        if (curId) openDetail(curId);
+      }
+      if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal();
     }
 
     function renderSubcategoryStrip() {
@@ -2547,19 +2842,11 @@
       if (fPriv) fPriv.textContent = t('footerPrivacy');
       if (fDsa) fDsa.textContent = t('footerDsa');
 
-      document.getElementById('quickTagsBar').innerHTML = currentLang === 'PL'
-        ? `<span style="color:#e0f2fe">${t('popular')}</span>
-           <span class="quick-tag" onclick="quickSearch('audio')">Elektronika i Audio</span>
-           <span class="quick-tag" onclick="quickSearch('auto')">Auto, Moto i Skuter</span>
-           <span class="quick-tag" onclick="quickSearch('wedkarstwo')">Wędkarstwo</span>
-           <span class="quick-tag" onclick="quickSearch('kursy')">Kursy i Szkolenia</span>
-           <span class="quick-tag" onclick="quickSearch('inne')">Inne</span>`
-        : `<span style="color:#e0f2fe">${t('popular')}</span>
-           <span class="quick-tag" onclick="quickSearch('audio')">Elektronica &amp; Audio</span>
-           <span class="quick-tag" onclick="quickSearch('scooter')">Auto, Moto &amp; Scooter</span>
-           <span class="quick-tag" onclick="quickSearch('vis')">Hengelsport</span>
-           <span class="quick-tag" onclick="quickSearch('cursus')">Cursussen &amp; Trainingen</span>
-           <span class="quick-tag" onclick="quickSearch('overig')">Overig</span>`;
+      document.getElementById('quickTagsBar').innerHTML =
+        `<span style="color:#e0f2fe">${t('popular')}</span>` +
+        CATEGORIES_LIST.slice(0, 5).map(c =>
+          `<span class="quick-tag" onclick="quickSearch('${c.id}')">${getCatLabel(c)}</span>`
+        ).join('');
 
       ['promoPriceStd', 'promoPriceUrgent', 'promoPriceTop'].forEach(id => {
         const el = document.getElementById(id);
@@ -2650,7 +2937,7 @@
       return false;
     }
 
-    function buildListingCardHtml(item, isSubCard = false) {
+    function buildListingCardHtml(item) {
       const ratingStats = getSellerRatingStats(item);
       const isFav = isFavoriteListing(item.id);
       const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
@@ -2666,8 +2953,19 @@
       const catObj = getCatById(item.category);
       const subObj = (catObj && item.subcategory) ? (catObj.subs || []).find(s => s.id === item.subcategory) : null;
 
+      const ver = evaluateItemVerification({
+        title: item.title,
+        desc: item.desc,
+        price: item.price,
+        categoryId: item.category,
+        condition: item.condition,
+        country: item.country || currentCountry
+      });
+      const isFake = Boolean(item.fakeRisk || ver.fakeRisk);
+      const isOverpriced = Boolean(item.overpricedRisk || ver.overpricedRisk);
+
       return `
-        <div class="card ${item.top || isSubCard ? 'top-offer' : ''} ${statusVal === 'sold' ? 'offer-sold' : ''}" onclick="openDetail('${item.id}')">
+        <div class="card ${item.top ? 'top-offer' : ''} ${statusVal === 'sold' ? 'offer-sold' : ''}" onclick="openDetail('${item.id}')">
           <div class="card-img">
             ${mediaHtml}
             <div class="badges">
@@ -2675,7 +2973,9 @@
                 ${statusVal === 'reserved' ? `<span class="badge badge-reserved">${t('badgeReserved')}</span>` : ''}
                 ${statusVal === 'sold' ? `<span class="badge badge-sold">${t('badgeSold')}</span>` : ''}
                 ${item.pirateFlag ? `<span class="badge badge-pirate">PIRAT</span>` : ''}
-                ${isSubCard || item.hasSubscription ? `<span class="badge badge-sub">${t('badgeSub')}</span>` : ''}
+                ${isFake ? `<span class="badge badge-pirate">${t('badgeFakeRisk')}</span>` : ''}
+                ${isOverpriced ? `<span class="badge badge-warn">${t('badgeOverpriced')}</span>` : ''}
+                ${!isFake && !isOverpriced && item.verificationConfirmed ? `<span class="badge badge-verified-ok">${t('badgeVerifiedFair')}</span>` : ''}
                 ${item.top ? `<span class="badge badge-top">TOP</span>` : ''}
                 ${item.urgent ? `<span class="badge badge-urgent">${t('badgeUrgent')}</span>` : ''}
                 ${item.type === 'auction' ? `<span class="badge badge-auction">${t('tabAuction')}</span>` : ''}
@@ -2804,13 +3104,8 @@
 
       const grid = document.getElementById('listingsGrid');
       grid.innerHTML = list.length
-        ? list.map(i => buildListingCardHtml(i, false)).join('')
+        ? list.map(i => buildListingCardHtml(i)).join('')
         : `<div style="grid-column:1/-1;text-align:center;padding:36px;background:var(--card);border-radius:12px;border:1px solid var(--border);font-weight:400"><h3>${t('foundOffers')}: 0</h3></div>`;
-
-      const subItems = (listingsData[currentCountry] || []).filter(i => !i.hidden && i.hasSubscription);
-      const subSection = document.getElementById('subscribersSection');
-      subSection.style.display = subItems.length ? 'block' : 'none';
-      document.getElementById('subscribersGrid').innerHTML = subItems.map(i => buildListingCardHtml(i, true)).join('');
     }
 
     let activeDetailPhotoIndex = 0;
@@ -2831,7 +3126,6 @@
       const mainImg = document.getElementById('detailMainPhoto');
       if (mainImg) {
         mainImg.style.transform = 'rotate(0deg)';
-        mainImg.onerror = () => { mainImg.alt = 'Nie udało się załadować zdjęcia'; };
         mainImg.src = '';
         mainImg.src = item.photos[idx];
       }
@@ -2852,6 +3146,7 @@
     function getOfferShareUrl(id) {
       return `${window.location.origin}${window.location.pathname}?oferta=${encodeURIComponent(id)}`;
     }
+
     function updateOgMetaForOffer(item) {
       const shareUrl = getOfferShareUrl(item.id);
       const ogTitle = document.getElementById('ogTitle');
@@ -2865,6 +3160,7 @@
     function openDetail(id) {
       const item = (listingsData[currentCountry] || []).find(x => String(x.id) === String(id));
       if (!item) return;
+      window._lastOpenedDetailId = item.id;
       item.views = (item.views || 0) + 1;
       activeDetailPhotoIndex = 0;
       activeDetailRotationDeg = 0;
@@ -2886,12 +3182,30 @@
       const auctionInfo = formatAuctionInfo(item);
       const statusVal = item.offerStatus || 'active';
 
+      const ver = evaluateItemVerification({
+        title: item.title,
+        desc: item.desc,
+        price: item.price,
+        categoryId: item.category,
+        condition: item.condition,
+        country: item.country || currentCountry
+      });
+      const isFake = Boolean(item.fakeRisk || ver.fakeRisk);
+      const isOverpriced = Boolean(item.overpricedRisk || ver.overpricedRisk);
+
+      const verifyBannerHtml = (isFake || isOverpriced)
+        ? `<div class="verify-alert-box ${isFake ? 'danger' : 'warn'}">
+             <strong>⚠️ ${isFake ? t('badgeFakeRisk') : t('badgeOverpriced')}</strong>
+             <div style="margin-top:4px">${ver.reasons.join(' ')}</div>
+           </div>`
+        : `<div class="verify-alert-box ok"><strong>✅ ${t('badgeVerifiedFair')}</strong></div>`;
+
       const heroMedia = firstPhoto
         ? `<img id="detailMainPhoto" src="${firstPhoto}" alt="${item.title}" />
            <div class="detail-rotate-controls">
-             <button type="button" class="detail-rotate-btn" title="Obróć o 90°" onclick="rotateDetailMainPhoto(90, event)">↻ 90°</button>
+             <button type="button" class="detail-rotate-btn" onclick="rotateDetailMainPhoto(90, event)">↻ 90°</button>
            </div>
-           <button type="button" class="detail-close-photo-btn" title="Zamknij podgląd zdjęcia" onclick="event.stopPropagation();closeModal('detailModal')">&times;</button>
+           <button type="button" class="detail-close-photo-btn" onclick="event.stopPropagation();closeModal('detailModal')">&times;</button>
            <div class="detail-zoom-hint">🔍 ${t('zoomHint')}</div>`
         : item.icon;
 
@@ -2903,7 +3217,7 @@
         : '';
 
       const quickChips = (t('quickRepliesList') || []).map(txt =>
-        `<button type="button" class="quick-reply-chip" onclick="sendQuickChatReply('${item.id}', '${txt.replace(/'/g, "\'")}')">${txt}</button>`
+        `<button type="button" class="quick-reply-chip" onclick="sendQuickChatReply('${item.id}', '${txt.replace(/'/g, "\\'")}')">${txt}</button>`
       ).join('');
 
       const phoneHtml = (item.sharePhone && item.phone)
@@ -2961,11 +3275,11 @@
             ${item.type === 'auction' && Number(item.buyNowPrice) > 0 ? `<span style="display:block;font-size:12px;color:var(--blue);font-weight:400">${t('addBuyNow')}: ${formatPrice(item.buyNowPrice, false)}</span>` : ''}
           </div>
         </div>
+        ${verifyBannerHtml}
         ${offerStatusBanner}
         ${ownerStatusHtml}
         <div class="seller-card-box">
           <div>
-            <div style="font-size:12px;color:var(--muted)">Seller</div>
             <strong>${displayNick}</strong>
           </div>
           <div>${getHonestyBadgeHtml(ratingStats, Boolean(item.pirateFlag))}</div>
@@ -3210,8 +3524,8 @@
         id: 'rep-' + Date.now(),
         listingId: String(item.id),
         listingTitle: item.title,
-        reporter: currentUser?.email || 'Gość',
-        reason: reason.trim() || 'Zgłoszenie naruszenia',
+        reporter: currentUser?.email || 'Guest',
+        reason: reason.trim() || t('reportOfferBtn'),
         createdAt: new Date().toISOString()
       });
       try { localStorage.setItem('placomarkt_admin_reports', JSON.stringify(adminMessages)); } catch (e) {}
@@ -3311,7 +3625,6 @@
         lblAddPhoneHead: 'addPhoneHead',
         lblAddSharePhone: 'addSharePhone',
         lblAddDesc: 'addDesc',
-        lblAddSub: 'addSub',
         lblAddVis: 'addVis',
         promoDaysStd: 'addDays'
       };
@@ -3391,12 +3704,14 @@
       document.getElementById('newSharePhone').checked = false;
       document.getElementById('newSharePhone').disabled = !document.getElementById('newPhone').value.trim();
       document.getElementById('newDesc').value = '';
-      document.getElementById('newHasSubscription').checked = false;
       document.getElementById('newPhotos').value = '';
+      const chk = document.getElementById('confirmVerifiedFair');
+      if (chk) chk.checked = false;
       renderPhotoPreviews();
       selectPromo('std');
       toggleAddFields();
       applyAddModalTranslations();
+      runLiveItemVerification();
       document.getElementById('addModal').classList.add('open');
     }
 
@@ -3424,11 +3739,13 @@
       document.getElementById('newSharePhone').checked = Boolean(item.sharePhone);
       document.getElementById('newSharePhone').disabled = !document.getElementById('newPhone').value.trim();
       document.getElementById('newDesc').value = item.desc || '';
-      document.getElementById('newHasSubscription').checked = Boolean(item.hasSubscription);
+      const chk = document.getElementById('confirmVerifiedFair');
+      if (chk) chk.checked = Boolean(item.verificationConfirmed);
       renderPhotoPreviews();
       selectPromo(item.top ? 'top' : item.urgent ? 'urgent' : 'std');
       toggleAddFields();
       applyAddModalTranslations();
+      runLiveItemVerification();
       closeModal('detailModal');
       document.getElementById('addModal').classList.add('open');
     }
@@ -3447,7 +3764,6 @@
       const descVal = document.getElementById('newDesc').value.trim();
       const phoneVal = document.getElementById('newPhone').value.trim();
       const sharePhoneVal = Boolean(phoneVal && document.getElementById('newSharePhone').checked);
-      const hasSubVal = Boolean(document.getElementById('newHasSubscription').checked);
 
       let priceNum = 0;
       let auctionDays = 7;
@@ -3467,7 +3783,23 @@
         buyNowPrice = bVal > 0 ? bVal : null;
       }
 
-      setOfferProgress(30, 'Zapisywanie ogłoszenia...');
+      const checkPrice = (typeVal === 'auction' && buyNowPrice > 0) ? buyNowPrice : priceNum;
+      const ver = evaluateItemVerification({
+        title: titleVal,
+        desc: descVal,
+        price: checkPrice,
+        categoryId: catId,
+        condition: condVal,
+        country: targetCountry
+      });
+      const confirmedFair = Boolean(document.getElementById('confirmVerifiedFair')?.checked);
+      if (ver.hasWarning && !confirmedFair) {
+        runLiveItemVerification();
+        alert(t('verifyMustConfirmAlert'));
+        return;
+      }
+
+      setOfferProgress(30, '...');
       const finalPhotos = [];
       for (let i = 0; i < uploadedPhotosTemp.length; i++) {
         const fileObj = uploadedPhotoFilesTemp[i];
@@ -3507,7 +3839,9 @@
         photos: finalPhotos,
         top: selectedPromo === 'top',
         urgent: selectedPromo === 'urgent',
-        hasSubscription: hasSubVal,
+        fakeRisk: ver.fakeRisk,
+        overpricedRisk: ver.overpricedRisk,
+        verificationConfirmed: confirmedFair || !ver.hasWarning,
         pirateFlag: false,
         hidden: false,
         views: existingItem?.views || 1,
@@ -3551,7 +3885,7 @@
 
       upsertLocalListing(targetCountry, offerObj);
       mergeListingsForCountry(targetCountry, listingsData[targetCountry]?.filter(x => x.fromSupabaseOgloszenia) || []);
-      setOfferProgress(100, 'Gotowe!', 1200);
+      setOfferProgress(100, 'OK', 1200);
       closeModal('addModal');
       renderCountryUI();
     }
@@ -3590,17 +3924,17 @@
     }
 
     function resetLocalStorageData() {
-      if (!confirm('Zresetować lokalne ustawienia przeglądarki?')) return;
+      if (!confirm('Reset?')) return;
       localStorage.clear();
       location.reload();
     }
 
     function openLegalModal(tab = 'about') {
       const docs = {
-        about: `<h3>PlacoMarkt.online</h3><p>Platforma ogłoszeń drobnych, licytacji oraz ofert darmowych dla użytkowników w Holandii i Polsce.</p>`,
-        terms: `<h3>Regulamin PlacoMarkt.online</h3><ul><li>Użytkownik odpowiada za prawdziwość treści publikowanego ogłoszenia.</li><li>Zabronione jest publikowanie ofert nielegalnych lub wprowadzających w błąd.</li></ul>`,
-        privacy: `<h3>Polityka prywatności (RODO / AVG)</h3><p>Dane konta i ogłoszeń przetwarzane są wyłącznie w celu obsługi serwisu PlacoMarkt.online.</p>`,
-        dsa: `<h3>DSA i Kontakt</h3><p>Kontakt z administratorem serwisu: <strong>${ADMIN_EMAIL}</strong></p>`
+        about: `<h3>PlacoMarkt.online</h3><p>${t('heroSub')}</p>`,
+        terms: `<h3>${t('footerTerms')}</h3><ul><li>${t('verifyConfirmCheckbox')}</li></ul>`,
+        privacy: `<h3>${t('footerPrivacy')}</h3><p>PlacoMarkt.online</p>`,
+        dsa: `<h3>${t('footerDsa')}</h3><p><strong>${ADMIN_EMAIL}</strong></p>`
       };
       document.getElementById('legalContent').innerHTML = `
         <button type="button" class="close-modal" onclick="closeModal('legalModal')">&times;</button>
@@ -3629,7 +3963,7 @@
 
       const ban = isUserBanned(email);
       if (ban) {
-        if (feedback) feedback.textContent = `Konto zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`;
+        if (feedback) feedback.textContent = ban.banReason || 'Blocked';
         return;
       }
 
@@ -3682,7 +4016,7 @@
 
       const found = registeredUsers.find(u => (u.email || '').toLowerCase() === email && (!u.password || u.password === pass));
       if (!found) {
-        if (feedback) feedback.textContent = 'Nieprawidłowy e-mail lub hasło.';
+        if (feedback) feedback.textContent = 'Invalid credentials';
         return;
       }
       if (found.status === 'suspended') setUserSuspendedState(email, false);
@@ -3693,10 +4027,7 @@
     }
 
     async function signInWithGoogle() {
-      if (!sb) {
-        alert('Logowanie Google wymaga konfiguracji Supabase OAuth.');
-        return;
-      }
+      if (!sb) return;
       await sb.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: `${window.location.origin}${window.location.pathname}` }
@@ -3907,11 +4238,28 @@
 
     function setAdminTab(tab) {
       activeAdminTab = tab;
-      ['listings', 'users', 'banned', 'ads', 'help'].forEach(k => {
-        const map = { listings: 'admTabListings', users: 'admTabUsers', banned: 'admTabBanned', ads: 'admTabAds', help: 'admTabHelp' };
+      ['listings', 'verify', 'users', 'banned', 'ads', 'help'].forEach(k => {
+        const map = {
+          listings: 'admTabListings',
+          verify: 'admTabVerify',
+          users: 'admTabUsers',
+          banned: 'admTabBanned',
+          ads: 'admTabAds',
+          help: 'admTabHelp'
+        };
         const el = document.getElementById(map[k]);
         if (el) el.classList.toggle('active', k === tab);
       });
+      renderAdminPanel();
+    }
+
+    function toggleAdminItemFakeFlag(country, id) {
+      const item = (listingsData[country] || []).find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.fakeRisk = !item.fakeRisk;
+      item.pirateFlag = Boolean(item.fakeRisk);
+      upsertLocalListing(country, item);
+      renderCountryUI();
       renderAdminPanel();
     }
 
@@ -3919,12 +4267,19 @@
       if (!hasAdminPermission()) return;
       const allListings = Object.keys(listingsData).flatMap(c => (listingsData[c] || []).map(i => ({ ...i, _country: c })));
       const bannedUsers = registeredUsers.filter(u => u.bannedUntil && new Date(u.bannedUntil).getTime() > Date.now());
+      const flaggedItems = allListings.filter(item => {
+        const ver = evaluateItemVerification({
+          title: item.title, desc: item.desc, price: item.price,
+          categoryId: item.category, condition: item.condition, country: item._country
+        });
+        return Boolean(item.fakeRisk || item.overpricedRisk || ver.fakeRisk || ver.overpricedRisk);
+      });
 
       document.getElementById('adminStats').innerHTML = `
-        <div class="stat-card"><span>Ogłoszenia</span><strong>${allListings.length}</strong></div>
-        <div class="stat-card"><span>Użytkownicy</span><strong>${registeredUsers.length}</strong></div>
-        <div class="stat-card"><span>Zbanowani</span><strong>${bannedUsers.length}</strong></div>
-        <div class="stat-card"><span>Zgłoszenia</span><strong>${adminMessages.length}</strong></div>
+        <div class="stat-card"><span>${t('tabAll')}</span><strong>${allListings.length}</strong></div>
+        <div class="stat-card"><span>⚠️</span><strong>${flaggedItems.length}</strong></div>
+        <div class="stat-card"><span>Users</span><strong>${registeredUsers.length}</strong></div>
+        <div class="stat-card"><span>🚩</span><strong>${adminMessages.length}</strong></div>
       `;
       renderAdminScenePicker();
       renderAdminBannerControls();
@@ -3935,53 +4290,76 @@
           <div class="admin-row">
             <div>
               <strong>[${item._country}] ${item.title}</strong>
-              <div style="font-size:12px;color:var(--muted)">${item.sellerName || ''} (${item.ownerEmail || 'brak e-mail'}) &bull; ${formatPrice(item.price, item.type === 'free')}</div>
+              <div style="font-size:12px;color:var(--muted)">${item.sellerName || ''} (${item.ownerEmail || ''}) &bull; ${formatPrice(item.price, item.type === 'free')}</div>
             </div>
             <div class="admin-row-actions">
               <button type="button" class="mini-btn blue" onclick="closeModal('adminModal');openDetail('${item.id}')">${t('details')}</button>
               <button type="button" class="mini-btn red" onclick="deleteListingFromDetail('${item._country}', '${item.id}');renderAdminPanel()">${t('delBtn')}</button>
             </div>
           </div>`).join('')}</div>`;
+      } else if (activeAdminTab === 'verify') {
+        body.innerHTML = flaggedItems.length
+          ? `<div class="admin-list">${flaggedItems.map(item => {
+              const ver = evaluateItemVerification({
+                title: item.title, desc: item.desc, price: item.price,
+                categoryId: item.category, condition: item.condition, country: item._country
+              });
+              const fake = Boolean(item.fakeRisk || ver.fakeRisk);
+              const over = Boolean(item.overpricedRisk || ver.overpricedRisk);
+              return `
+                <div class="admin-row">
+                  <div>
+                    <strong>[${item._country}] ${item.title}</strong>
+                    <div style="font-size:12px;color:var(--muted)">${formatPrice(item.price, item.type === 'free')} &bull; ${fake ? t('badgeFakeRisk') : ''} ${over ? t('badgeOverpriced') : ''}</div>
+                  </div>
+                  <div class="admin-row-actions">
+                    <button type="button" class="mini-btn amber" onclick="toggleAdminItemFakeFlag('${item._country}', '${item.id}')">${t('badgeFakeRisk')}</button>
+                    <button type="button" class="mini-btn blue" onclick="closeModal('adminModal');openDetail('${item.id}')">${t('details')}</button>
+                    <button type="button" class="mini-btn red" onclick="deleteListingFromDetail('${item._country}', '${item.id}');renderAdminPanel()">${t('delBtn')}</button>
+                  </div>
+                </div>`;
+            }).join('')}</div>`
+          : `<p style="color:var(--muted);font-size:13px">0</p>`;
       } else if (activeAdminTab === 'users') {
         body.innerHTML = `<div class="admin-list">${registeredUsers.map(u => `
           <div class="admin-row">
             <div>
               <strong>${u.name || 'User'}</strong> (${u.email})
-              <div style="font-size:12px;color:var(--muted)">Status: ${u.status || 'active'} ${u.bannedUntil ? `| Ban: ${u.banReason}` : ''}</div>
+              <div style="font-size:12px;color:var(--muted)">${u.status || 'active'} ${u.bannedUntil ? `| ${u.banReason}` : ''}</div>
             </div>
             <div class="admin-row-actions">
               <select id="banDuration-${u.id}" class="select-ctrl" style="width:auto">
-                <option value="1h">1 godzina</option>
-                <option value="24h">24 godziny</option>
-                <option value="168h">7 dni</option>
-                <option value="none">Odblokuj</option>
-                <option value="permanent">Usuń trwale</option>
+                <option value="1h">1h</option>
+                <option value="24h">24h</option>
+                <option value="168h">168h</option>
+                <option value="none">OK</option>
+                <option value="permanent">DEL</option>
               </select>
-              <button type="button" class="mini-btn amber" onclick="applyUserModerationChoice('${u.id}', '${u.email}')">Zastosuj</button>
+              <button type="button" class="mini-btn amber" onclick="applyUserModerationChoice('${u.id}', '${u.email}')">${t('saveBtn')}</button>
             </div>
           </div>`).join('')}</div>`;
       } else if (activeAdminTab === 'banned') {
         body.innerHTML = bannedUsers.length
           ? `<div class="admin-list">${bannedUsers.map(u => `
               <div class="admin-row">
-                <div><strong>${u.email}</strong><div style="font-size:12px;color:var(--red)">${u.banReason} (do ${new Date(u.bannedUntil).toLocaleString()})</div></div>
+                <div><strong>${u.email}</strong><div style="font-size:12px;color:var(--red)">${u.banReason} (${new Date(u.bannedUntil).toLocaleString()})</div></div>
               </div>`).join('')}</div>`
-          : `<p style="color:var(--muted);font-size:13px">Brak aktywnych blokad.</p>`;
+          : `<p style="color:var(--muted);font-size:13px">0</p>`;
       } else if (activeAdminTab === 'ads') {
-        body.innerHTML = `<p style="color:var(--muted);font-size:13px">Liczba zgłoszeń reklamowych: ${adSubmissions.length}</p>`;
+        body.innerHTML = `<p style="color:var(--muted);font-size:13px">${adSubmissions.length}</p>`;
       } else {
         body.innerHTML = adminMessages.length
           ? `<div class="admin-list">${adminMessages.map((r, idx) => `
               <div class="admin-row">
                 <div>
                   <strong>${r.listingTitle || r.listingId}</strong>
-                  <div style="font-size:12px;color:var(--muted)">Od: ${r.reporter} &bull; Powód: ${r.reason}</div>
+                  <div style="font-size:12px;color:var(--muted)">${r.reporter} &bull; ${r.reason}</div>
                 </div>
                 <div class="admin-row-actions">
-                  <button type="button" class="mini-btn green" onclick="adminMessages.splice(${idx},1);localStorage.setItem('placomarkt_admin_reports',JSON.stringify(adminMessages));updateAccountButton();renderAdminPanel()">Zamknij zgłoszenie</button>
+                  <button type="button" class="mini-btn green" onclick="adminMessages.splice(${idx},1);localStorage.setItem('placomarkt_admin_reports',JSON.stringify(adminMessages));updateAccountButton();renderAdminPanel()">OK</button>
                 </div>
               </div>`).join('')}</div>`
-          : `<p style="color:var(--muted);font-size:13px">Brak nowych zgłoszeń od użytkowników.</p>`;
+          : `<p style="color:var(--muted);font-size:13px">0</p>`;
       }
     }
 
