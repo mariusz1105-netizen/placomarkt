@@ -893,7 +893,32 @@
     async function safeSelectTable(tableName, orderCol = null) { if (!sb) return null; try { let query = sb.from(tableName).select('*'); if (orderCol) query = query.order(orderCol, { ascending: false }); const { data, error } = await query; if (error) { return { error, data: null }; } return { data: Array.isArray(data) ? data : [], error: null }; } catch (e) { return { error: e, data: null }; } }
     async function seedInitialOffersToSupabaseIfEmpty(country) { if (!sb) return []; const seeds = INITIAL_ONLINE_OFFERS[country] || []; const rows = seeds.map(s => ({ tytul: s.title, cena: s.price, kategoria: s.category, kraj: country, miejscowosc: s.city, opis: s.desc, zdjecie_url: s.photos?.[0] || null, zdjecia: s.photos || [], seller_name: s.sellerName, owner_email: s.ownerEmail, forma_sprzedazy: s.type || 'sale' })); try { const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert(rows).select(); if (!error && Array.isArray(data)) return data.map(mapOgloszenieRowToUi); } catch (e) {} return []; }
     async function syncFromSupabase() { ['NL', 'PL'].forEach(c => mergeListingsForCountry(c, listingsData[c]?.filter(x => x.fromSupabaseOgloszenia) || [])); if (!sb) { setDbStatus('Brak połączenia z klientem Supabase — wyświetlane są oferty startowe i lokalne.'); renderCountryUI(); return; } try { const profRes = await safeSelectTable('profiles', null); if (profRes && Array.isArray(profRes.data) && profRes.data.length) { profRes.data.forEach(p => { if (!p.email) return; const pLow = p.email.trim().toLowerCase(); if (isEmailPermanentlyDeleted(pLow)) return; const idx = registeredUsers.findIndex(u => (u.email || '').trim().toLowerCase() === pLow); const mapped = { id: p.id, name: getFirstNameOrNick(p.name, p.email), email: p.email, country: p.country || 'NL', isAdmin: Boolean(p.is_admin || ADMIN_EMAILS.includes(pLow)), status: p.status || (idx >= 0 ? (registeredUsers[idx].status || 'active') : 'active'), bannedUntil: p.banned_until || null, banReason: p.ban_reason || '' }; if (idx >= 0) registeredUsers[idx] = { ...registeredUsers[idx], ...mapped }; else registeredUsers.push(mapped); }); saveUsersDb(); } const oglRes = await safeSelectTable(SUPABASE_TABLE_OGLOSZENIA, 'created_at'); if (oglRes && oglRes.error) { setDbStatus(`Błąd odczytu tabeli "${SUPABASE_TABLE_OGLOSZENIA}" w Supabase (${oglRes.error.message || oglRes.error.code || 'sprawdź RLS/uprawnienia'}).`); } else { setDbStatus(''); if (oglRes && Array.isArray(oglRes.data)) { if (oglRes.data.length === 0) { const seeded = await seedInitialOffersToSupabaseIfEmpty(currentCountry); if (seeded.length) mergeListingsForCountry(currentCountry, seeded); } else { ['NL', 'PL'].forEach(c => { const countryRows = oglRes.data.filter(r => (!r.kraj && c === currentCountry) || r.kraj === c); mergeListingsForCountry(c, countryRows.map(mapOgloszenieRowToUi)); }); } } } const msgRes = await safeSelectTable(SUPABASE_TABLE_WIADOMOSCI, 'created_at'); if (msgRes && Array.isArray(msgRes.data)) { const filteredServerMsgs = msgRes.data.filter(m => !isMessageHiddenForCurrentUser(m)); const localOnlyMsgs = userMessagesDb.filter(m => { if (isMessageHiddenForCurrentUser(m)) return false; return !filteredServerMsgs.some(sm => getMessageDedupKey(sm) === getMessageDedupKey(m)); }); userMessagesDb = [...filteredServerMsgs, ...localOnlyMsgs]; saveUserMessagesLocal(); } } catch (e) { setDbStatus(`Błąd synchronizacji z Supabase: ${e?.message || e}`); } updateAccountButton(); if (document.getElementById('accountModal')?.classList.contains('open')) { renderAccountModal(); } renderCountryUI(); }
-    function applySupabaseAuthUser(sbUser) { if (!sbUser) return; const email = (sbUser.email || '').trim().toLowerCase(); const ban = isUserBanned(email); if (ban) { alert(`Konto jest zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); if (sb) sb.auth.signOut().catch(() => {}); currentUser = null; try { localStorage.removeItem('placomarkt_user'); } catch (e) {} updateAccountButton(); return; } const rawName = sbUser.user_metadata?.name || sbUser.user_metadata?.display_name || sbUser.user_metadata?.full_name || ''; const shortName = getFirstNameOrNick(rawName, email); const existing = registeredUsers.find(u => (u.email || '').trim().toLowerCase() === email); const wasSuspended = existing?.status === 'suspended'; if (wasSuspended) { setUserSuspendedState(email, false); } currentUser = { id: sbUser.id, name: rawName ? getFirstNameOrNick(rawName, email) : (existing?.name ? getFirstNameOrNick(existing.name, email) : shortName), email, phone: existing?.phone || '', country: existing?.country || currentCountry, status: 'active', isPremium: Boolean(existing?.isPremium || ADMIN_EMAILS.includes(email)), isAdmin: Boolean(existing?.isAdmin || ADMIN_EMAILS.includes(email)) }; if (!existing) { registeredUsers.push({ ...currentUser, password: '', status: 'active', bannedUntil: null, banReason: '' }); saveUsersDb(); } try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {} if (sb) { sb.from('profiles').upsert([{ id: currentUser.id, email: currentUser.email, name: currentUser.name, country: currentUser.country, status: 'active', is_admin: currentUser.isAdmin }], { onConflict: 'email' }).then(() => {}).catch(() => {}); } updateAccountButton(); }
+    async function syncProfileRowToSupabase(userObj) {
+      if (!sb || !userObj || !userObj.email) return;
+      const cleanEmail = userObj.email.trim().toLowerCase();
+      const rowData = {
+        id: String(userObj.id || ('usr-' + Date.now())),
+        email: cleanEmail,
+        name: getFirstNameOrNick(userObj.name, cleanEmail),
+        country: userObj.country || currentCountry || 'NL',
+        status: userObj.status || 'active',
+        is_admin: Boolean(userObj.isAdmin || ADMIN_EMAILS.includes(cleanEmail))
+      };
+      try {
+        const { data: existingRows } = await sb.from('profiles').select('id').eq('email', cleanEmail).limit(1);
+        if (Array.isArray(existingRows) && existingRows.length > 0) {
+          await sb.from('profiles').update({
+            name: rowData.name,
+            country: rowData.country,
+            status: rowData.status,
+            is_admin: rowData.is_admin
+          }).eq('email', cleanEmail);
+        } else {
+          await sb.from('profiles').insert([rowData]);
+        }
+      } catch (e) {}
+    }
+    function applySupabaseAuthUser(sbUser) { if (!sbUser) return; const email = (sbUser.email || '').trim().toLowerCase(); const ban = isUserBanned(email); if (ban) { alert(`Konto jest zablokowane (${ban.banReason || 'Naruszenie regulaminu'}).`); if (sb) sb.auth.signOut().catch(() => {}); currentUser = null; try { localStorage.removeItem('placomarkt_user'); } catch (e) {} updateAccountButton(); return; } const rawName = sbUser.user_metadata?.name || sbUser.user_metadata?.display_name || sbUser.user_metadata?.full_name || ''; const shortName = getFirstNameOrNick(rawName, email); const existing = registeredUsers.find(u => (u.email || '').trim().toLowerCase() === email); const wasSuspended = existing?.status === 'suspended'; if (wasSuspended) { setUserSuspendedState(email, false); } currentUser = { id: sbUser.id, name: rawName ? getFirstNameOrNick(rawName, email) : (existing?.name ? getFirstNameOrNick(existing.name, email) : shortName), email, phone: existing?.phone || '', country: existing?.country || currentCountry, status: 'active', isPremium: Boolean(existing?.isPremium || ADMIN_EMAILS.includes(email)), isAdmin: Boolean(existing?.isAdmin || ADMIN_EMAILS.includes(email)) }; if (!existing) { registeredUsers.push({ ...currentUser, password: '', status: 'active', bannedUntil: null, banReason: '' }); saveUsersDb(); } try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {} syncProfileRowToSupabase(currentUser); updateAccountButton(); }
     function getUnreadOrInboxCountForCurrentUser() { if (!currentUser || !currentUser.email) return 0; const me = currentUser.email.trim().toLowerCase(); const msgsCount = userMessagesDb.filter(m => { if (isMessageHiddenForCurrentUser(m)) return false; const recip = (m.recipient_email || '').trim().toLowerCase(); if (recip && recip === me) return true; if (!recip && m.listing_id) { const item = Object.values(listingsData).flat().find(x => String(x.id) === String(m.listing_id)); return item && isListingOwnedByMe(item); } return false; }).length; const offersCount = priceOffersDb.filter(o => ((o.seller_email || '').trim().toLowerCase() === me && o.status === 'pending') || ((o.buyer_email || '').trim().toLowerCase() === me && (o.status === 'accepted' || o.status === 'rejected'))).length; return msgsCount + offersCount; }
     function handleProfileHeaderClick(ev) { if (ev) ev.stopPropagation(); if (!currentUser) { openFullAccountModal('account'); return; } const mega = document.getElementById('profileMegaDropdown'); if (!mega) return; const willOpen = !mega.classList.contains('open'); mega.classList.toggle('open', willOpen); const arrow = document.getElementById('navProfileArrow'); if (arrow) arrow.textContent = willOpen ? '▴' : '▾'; if (willOpen) renderProfileMegaDropdown(); }
     function closeHeaderMenus() { const mega = document.getElementById('profileMegaDropdown'); const arrow = document.getElementById('navProfileArrow'); if (mega) mega.classList.remove('open'); if (arrow) arrow.textContent = '▾'; }
@@ -939,6 +964,14 @@
       copyOfferShareLink(id);
       const box = document.getElementById(`shareBox_${id}`);
       if (box) box.classList.add('open');
+    }
+    function copyOfferShareLink(id) {
+      const url = getOfferShareUrl(id);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      const btn = document.getElementById(`copyShareBtn_${id}`);
+      if (btn) btn.textContent = t('linkCopiedMsg');
     }
     function updateOgMetaForOffer(item) { const shareUrl = getOfferShareUrl(item.id); const priceText = formatPrice(item.price, item.type === 'free'); const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`; const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`; const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : (currentLang === 'PL' ? 'https://placomarkt.online/og-image.png' : 'https://placomarkt.online/og-image-nl.png'); const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); }; setMeta('ogTitle', ogTitleText); setMeta('ogDesc', ogDescText); setMeta('ogUrl', shareUrl); setMeta('ogImage', firstPhoto); setMeta('twitterTitle', ogTitleText); setMeta('twitterDesc', ogDescText); setMeta('twitterImage', firstPhoto); }
     function buildShareLinksForOffer(item) { const shareUrl = getOfferShareUrl(item.id); const encodedUrl = encodeURIComponent(shareUrl); const shareText = `${item.title} — ${formatPrice(item.price, item.type === 'free')}`; const encodedText = encodeURIComponent(`${shareText} — ${shareUrl}`); const encodedSubject = encodeURIComponent(item.title || 'PlacoMarkt'); const safeTitleJs = escapeJsAttr(item.title || ''); return `<a class="share-plat-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-plat-btn wa" href="https://api.whatsapp.com/send?text=${encodedText}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-plat-btn msg" href="https://www.messenger.com/t/?link=${encodedUrl}" target="_blank" rel="noopener noreferrer">Messenger</a><a class="share-plat-btn tg" href="https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-plat-btn x" href="https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">X</a><a class="share-plat-btn li" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="share-plat-btn mail" href="mailto:?subject=${encodedSubject}&body=${encodedText}">E-mail</a><button type="button" class="share-plat-btn copy" id="copyShareBtn_${item.id}" onclick="copyOfferShareLink('${item.id}')">${t('copyLinkBtn')}</button>${navigator.share ? `<button type="button" class="share-plat-btn copy" onclick="shareOfferLink('${item.id}', '${safeTitleJs}')">${t('shareBtn')}...</button>` : ''}`; }
@@ -1044,8 +1077,100 @@
     function handlePhotoUpload(ev) { const files = Array.from(ev.target.files || []).slice(0, MAX_PHOTOS_PER_OFFER); uploadedPhotosTemp = []; uploadedPhotoFilesTemp = []; files.forEach(file => { uploadedPhotoFilesTemp.push(file); const reader = new FileReader(); reader.onload = () => { uploadedPhotosTemp.push(reader.result); renderPhotoPreviews(); }; reader.readAsDataURL(file); }); }
     async function submitListing(ev) { ev.preventDefault(); const targetCountry = editingListingCountry || currentCountry; const typeVal = document.getElementById('newType')?.value || 'sale'; const title = document.getElementById('newTitle').value.trim(); const sellerAlias = (document.getElementById('newSellerAlias')?.value || '').trim(); const category = document.getElementById('newCategory').value; const subcategory = document.getElementById('newSubcategory')?.value || ''; const condition = document.getElementById('newCondition').value; const city = document.getElementById('newCity').value.trim(); const shipping = document.getElementById('newShipping')?.value || 'pickup'; const phone = (document.getElementById('newPhone')?.value || '').trim(); const sharePhone = Boolean(phone && document.getElementById('newSharePhone')?.checked); const auctionDays = Number(document.getElementById('newAuctionDays')?.value || 7); const reservePrice = parsePriceNumber(document.getElementById('newReservePrice')?.value || 0) || null; const buyNowPrice = parsePriceNumber(document.getElementById('newBuyNow')?.value || 0) || null; const rawPriceVal = typeVal === 'auction' ? parsePriceNumber(document.getElementById('newStartPrice')?.value || 0) : (typeVal === 'free' ? 0 : parsePriceNumber(document.getElementById('newPrice')?.value || 0)); const desc = document.getElementById('newDesc').value.trim(); const hasSubscription = Boolean(document.getElementById('newHasSubscription')?.checked); const existingItem = editingListingId ? (listingsData[targetCountry] || []).find(x => String(x.id) === String(editingListingId)) : null; setOfferProgress(15, currentLang === 'PL' ? 'Przygotowywanie ogłoszenia...' : 'Advertentie voorbereiden...'); let finalPhotos = Array.isArray(existingItem?.photos) ? [...existingItem.photos] : []; if (uploadedPhotoFilesTemp.length > 0) { const uploadedUrls = []; for (let i = 0; i < uploadedPhotoFilesTemp.length; i++) { const pct = 20 + Math.round(((i + 1) / uploadedPhotoFilesTemp.length) * 45); setOfferProgress(pct, currentLang === 'PL' ? `Wysyłanie zdjęcia ${i + 1}/${uploadedPhotoFilesTemp.length}...` : `Foto ${i + 1}/${uploadedPhotoFilesTemp.length} uploaden...`); const pubUrl = await uploadFileToBucket(uploadedPhotoFilesTemp[i], 'offers/'); if (pubUrl) uploadedUrls.push(pubUrl); else if (uploadedPhotosTemp[i]) uploadedUrls.push(uploadedPhotosTemp[i]); } finalPhotos = uploadedUrls.slice(0, MAX_PHOTOS_PER_OFFER); } else if (uploadedPhotosTemp.length > 0) { finalPhotos = uploadedPhotosTemp.slice(0, MAX_PHOTOS_PER_OFFER); } const auctionEndsAt = typeVal === 'auction' ? (existingItem?.auctionEndsAt || new Date(Date.now() + auctionDays * 24 * 60 * 60 * 1000).toISOString()) : null; const newItem = { id: editingListingId || ('loc-' + Date.now()), country: targetCountry, fromSupabaseOgloszenia: Boolean(existingItem?.fromSupabaseOgloszenia), isPlaceholder: false, offerStatus: existingItem?.offerStatus || 'active', ownerEmail: currentUser?.email || existingItem?.ownerEmail || null, ownerId: currentUser?.id || existingItem?.ownerId || null, type: typeVal, auctionDays, auctionEndsAt, reservePrice, buyNowPrice, shipping, phone, sharePhone, category, subcategory, condition, title, city, price: typeVal === 'free' ? 0 : rawPriceVal, icon: getCatById(category).icon, photos: finalPhotos, top: selectedPromo === 'top', hasSubscription, urgent: selectedPromo === 'urgent', hidden: false, views: existingItem?.views || 1, sellerName: sellerAlias || getFirstNameOrNick(currentUser?.name, currentUser?.email || 'Sprzedawca'), sellerVerified: Boolean(currentUser), desc }; if (sb) { setOfferProgress(75, currentLang === 'PL' ? 'Zapisywanie w bazie danych...' : 'Opslaan in database...'); try { const dbPayload = { tytul: newItem.title, cena: newItem.price, kategoria: newItem.category, podkategoria: newItem.subcategory || null, kraj: targetCountry, miejscowosc: newItem.city, opis: newItem.desc, forma_sprzedazy: newItem.type, auction_days: newItem.type === 'auction' ? newItem.auctionDays : null, auction_ends_at: newItem.type === 'auction' ? newItem.auctionEndsAt : null, reserve_price: newItem.type === 'auction' ? newItem.reservePrice : null, buy_now_price: newItem.type === 'auction' ? newItem.buyNowPrice : null, zdjecie_url: newItem.photos[0] || null, zdjecia: newItem.photos, seller_name: newItem.sellerName, owner_email: newItem.ownerEmail, owner_id: newItem.ownerId }; if (editingListingId && !String(editingListingId).startsWith('loc-')) { const { error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).update(dbPayload).eq('id', editingListingId); if (!error) newItem.fromSupabaseOgloszenia = true; } else { const { data, error } = await sb.from(SUPABASE_TABLE_OGLOSZENIA).insert([dbPayload]).select().single(); if (!error && data && data.id) { newItem.id = data.id; newItem.fromSupabaseOgloszenia = true; } } } catch (e) {} } upsertLocalListing(targetCountry, newItem); mergeListingsForCountry(targetCountry, listingsData[targetCountry]?.filter(x => x.fromSupabaseOgloszenia) || []); setOfferProgress(100, currentLang === 'PL' ? 'Ogłoszenie zapisane (100%)' : 'Advertentie opgeslagen (100%)', 1600); closeModal('addModal'); if (targetCountry !== currentCountry) { currentCountry = targetCountry; try { localStorage.setItem('placomarkt_country', targetCountry); } catch (e) {} } renderCountryUI(); }
     function toggleAuthSwitchTab(tabName) { authModalTab = tabName; renderAccountModal(); }
-    async function submitAccountAuthForm(ev) { ev.preventDefault(); setAuthFeedback('', false); const email = (document.getElementById('loginEmail')?.value || '').trim().toLowerCase(); const password = document.getElementById('loginPass')?.value || ''; const nameInput = (document.getElementById('regName')?.value || '').trim(); if (!email || !password) return; const banCheck = isUserBanned(email); if (banCheck) { setAuthFeedback(`Konto jest zablokowane (${banCheck.banReason || 'Naruszenie regulaminu'}).`, true); return; } if (sb && sb.auth) { try { if (authModalTab === 'register') { const displayNick = getFirstNameOrNick(nameInput, email); const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name: displayNick, display_name: displayNick } } }); if (error) { setAuthFeedback(error.message || 'Błąd rejestracji.', true); return; } if (data?.user) applySupabaseAuthUser(data.user); closeModal('accountModal'); await syncFromSupabase(); return; } else { const { data, error } = await sb.auth.signInWithPassword({ email, password }); if (error) { setAuthFeedback(error.message || 'Nieprawidłowy e-mail lub hasło.', true); return; } if (data?.user) applySupabaseAuthUser(data.user); closeModal('accountModal'); await syncFromSupabase(); return; } } catch (e) {} } const existingIdx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === email); if (authModalTab === 'register') { const displayNick = getFirstNameOrNick(nameInput, email); const newUser = { id: 'usr-' + Date.now(), name: displayNick, email, password, country: currentCountry, isAdmin: ADMIN_EMAILS.includes(email), status: 'active', bannedUntil: null, banReason: '' }; if (existingIdx >= 0) registeredUsers[existingIdx] = { ...registeredUsers[existingIdx], ...newUser }; else registeredUsers.push(newUser); saveUsersDb(); currentUser = newUser; } else { if (existingIdx >= 0) { const found = registeredUsers[existingIdx]; if (found.password && found.password !== password) { setAuthFeedback('Nieprawidłowe hasło.', true); return; } if (found.status === 'suspended') setUserSuspendedState(email, false); currentUser = { ...found, status: 'active', suspendedUntil: null, name: getFirstNameOrNick(found.name, email) }; } else { const newUser = { id: 'usr-' + Date.now(), name: getFirstNameOrNick('', email), email, password, country: currentCountry, isAdmin: ADMIN_EMAILS.includes(email), status: 'active', bannedUntil: null, banReason: '' }; registeredUsers.push(newUser); saveUsersDb(); currentUser = newUser; } } try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {} closeModal('accountModal'); await syncFromSupabase(); }
-    async function loginWithGoogleDemo() { if (sb && sb.auth && typeof sb.auth.signInWithOAuth === 'function') { try { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}${window.location.pathname}` } }); if (!error) return; } catch (e) {} } const googleEmail = 'uzytkownik.google@gmail.com'; const googleUser = { id: 'google-demo-1', name: 'GoogleUser', email: googleEmail, country: currentCountry, isAdmin: false, status: 'active', bannedUntil: null, banReason: '' }; if (!registeredUsers.some(u => (u.email || '').toLowerCase() === googleEmail)) { registeredUsers.push(googleUser); saveUsersDb(); } currentUser = googleUser; try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {} closeModal('accountModal'); await syncFromSupabase(); }
+    async function submitAccountAuthForm(ev) {
+      ev.preventDefault();
+      setAuthFeedback('', false);
+      const email = (document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('loginPass')?.value || '';
+      const nameInput = (document.getElementById('regName')?.value || '').trim();
+      if (!email || !password) return;
+      const banCheck = isUserBanned(email);
+      if (banCheck) {
+        setAuthFeedback(`Konto jest zablokowane (${banCheck.banReason || 'Naruszenie regulaminu'}).`, true);
+        return;
+      }
+      if (sb && sb.auth) {
+        try {
+          if (authModalTab === 'register') {
+            const displayNick = getFirstNameOrNick(nameInput, email);
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: { data: { name: displayNick, display_name: displayNick } }
+            });
+            if (error) {
+              setAuthFeedback(error.message || 'Błąd rejestracji.', true);
+              return;
+            }
+            const createdUser = {
+              id: data?.user?.id || ('usr-' + Date.now()),
+              name: displayNick,
+              email,
+              phone: '',
+              country: currentCountry,
+              status: 'active',
+              isPremium: ADMIN_EMAILS.includes(email),
+              isAdmin: ADMIN_EMAILS.includes(email)
+            };
+            await syncProfileRowToSupabase(createdUser);
+            if (data?.user) {
+              applySupabaseAuthUser(data.user);
+            } else {
+              const existingIdx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === email);
+              if (existingIdx >= 0) registeredUsers[existingIdx] = { ...registeredUsers[existingIdx], ...createdUser };
+              else registeredUsers.push({ ...createdUser, password: '', bannedUntil: null, banReason: '' });
+              saveUsersDb();
+              currentUser = createdUser;
+              try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
+            }
+            closeModal('accountModal');
+            await syncFromSupabase();
+            return;
+          } else {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) {
+              setAuthFeedback(error.message || 'Nieprawidłowy e-mail lub hasło.', true);
+              return;
+            }
+            if (data?.user) applySupabaseAuthUser(data.user);
+            closeModal('accountModal');
+            await syncFromSupabase();
+            return;
+          }
+        } catch (e) {}
+      }
+      const existingIdx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === email);
+      if (authModalTab === 'register') {
+        const displayNick = getFirstNameOrNick(nameInput, email);
+        const newUser = { id: 'usr-' + Date.now(), name: displayNick, email, password, country: currentCountry, isAdmin: ADMIN_EMAILS.includes(email), status: 'active', bannedUntil: null, banReason: '' };
+        if (existingIdx >= 0) registeredUsers[existingIdx] = { ...registeredUsers[existingIdx], ...newUser };
+        else registeredUsers.push(newUser);
+        saveUsersDb();
+        currentUser = newUser;
+        await syncProfileRowToSupabase(newUser);
+      } else {
+        if (existingIdx >= 0) {
+          const found = registeredUsers[existingIdx];
+          if (found.password && found.password !== password) {
+            setAuthFeedback('Nieprawidłowe hasło.', true);
+            return;
+          }
+          if (found.status === 'suspended') setUserSuspendedState(email, false);
+          currentUser = { ...found, status: 'active', suspendedUntil: null, name: getFirstNameOrNick(found.name, email) };
+          await syncProfileRowToSupabase(currentUser);
+        } else {
+          const newUser = { id: 'usr-' + Date.now(), name: getFirstNameOrNick('', email), email, password, country: currentCountry, isAdmin: ADMIN_EMAILS.includes(email), status: 'active', bannedUntil: null, banReason: '' };
+          registeredUsers.push(newUser);
+          saveUsersDb();
+          currentUser = newUser;
+          await syncProfileRowToSupabase(newUser);
+        }
+      }
+      try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {}
+      closeModal('accountModal');
+      await syncFromSupabase();
+    }
+    async function loginWithGoogleDemo() { if (sb && sb.auth && typeof sb.auth.signInWithOAuth === 'function') { try { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}${window.location.pathname}` } }); if (!error) return; } catch (e) {} } const googleEmail = 'uzytkownik.google@gmail.com'; const googleUser = { id: 'google-demo-1', name: 'GoogleUser', email: googleEmail, country: currentCountry, isAdmin: false, status: 'active', bannedUntil: null, banReason: '' }; if (!registeredUsers.some(u => (u.email || '').toLowerCase() === googleEmail)) { registeredUsers.push(googleUser); saveUsersDb(); } currentUser = googleUser; try { localStorage.setItem('placomarkt_user', JSON.stringify(currentUser)); } catch (e) {} await syncProfileRowToSupabase(currentUser); closeModal('accountModal'); await syncFromSupabase(); }
     async function logoutUser() { closeHeaderMenus(); if (sb && sb.auth) { try { await sb.auth.signOut(); } catch (e) {} } currentUser = null; try { localStorage.removeItem('placomarkt_user'); } catch (e) {} closeModal('accountModal'); updateAccountButton(); renderCountryUI(); }
     async function suspendOwnAccountTemporarily() { if (!currentUser || !currentUser.email) return; const confirmMsg = currentLang === 'PL' ? 'Czy na pewno chcesz tymczasowo zawiesić swoje konto? Twoje ogłoszenia zostaną ukryte, a przy ponownym zalogowaniu konto wróci do normy.' : 'Weet je zeker dat je je account tijdelijk wilt opschorten?'; if (!confirm(confirmMsg)) return; const email = currentUser.email.toLowerCase(); setUserSuspendedState(email, true); if (sb) { try { await sb.from('profiles').update({ status: 'suspended', suspended_until: new Date().toISOString() }).eq('email', email); } catch (e) {} } await logoutUser(); }
     function changeAccountPassword(ev) { ev.preventDefault(); if (!currentUser) return; const newPass = document.getElementById('newAccountPass').value; if (!newPass || newPass.length < 4) return; const idx = registeredUsers.findIndex(u => (u.email || '').toLowerCase() === (currentUser.email || '').toLowerCase()); if (idx >= 0) { registeredUsers[idx].password = newPass; saveUsersDb(); } if (sb && sb.auth && typeof sb.auth.updateUser === 'function') { sb.auth.updateUser({ password: newPass }).catch(() => {}); } document.getElementById('newAccountPass').value = ''; alert(currentLang === 'PL' ? 'Hasło zostało zmienione.' : 'Wachtwoord is gewijzigd.'); }
