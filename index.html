@@ -1,3 +1,5 @@
+index-v2.html
+100%
 <!DOCTYPE html>
 
 <html lang="nl">
@@ -1828,7 +1830,41 @@
 
     function updateOgMetaForOffer(item) { const shareUrl = getOfferShareUrl(item.id, item.views || ''); const priceText = formatPrice(item.price, item.type === 'free'); const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`; const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`; const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : (currentLang === 'PL' ? 'https://placomarkt.online/og-image.png' : 'https://placomarkt.online/og-image-nl.png'); const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); }; setMeta('ogTitle', ogTitleText); setMeta('ogDesc', ogDescText); setMeta('ogUrl', shareUrl); setMeta('ogImage', firstPhoto); setMeta('twitterTitle', ogTitleText); setMeta('twitterDesc', ogDescText); setMeta('twitterImage', firstPhoto); }
 
-    function buildShareLinksForOffer(item) { const shareUrl = getOfferShareUrl(item.id, item.views || Date.now()); const encodedUrl = encodeURIComponent(shareUrl); const shareText = `${item.title} — ${formatPrice(item.price, item.type === 'free')}`; const encodedText = encodeURIComponent(`${shareText} — ${shareUrl}`); const encodedSubject = encodeURIComponent(item.title || 'PlacoMarkt'); return `<a class="share-plat-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-plat-btn wa" href="https://api.whatsapp.com/send?text=${encodedText}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-plat-btn msg" href="https://www.messenger.com/t/?link=${encodedUrl}" target="_blank" rel="noopener noreferrer">Messenger</a><a class="share-plat-btn tg" href="https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-plat-btn x" href="https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">X</a><a class="share-plat-btn li" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="share-plat-btn mail" href="mailto:?subject=${encodedSubject}&body=${encodedText}">E-mail</a>`; }
+    function getStableOfferVersion(item) {
+      if (item.updated_at) return encodeURIComponent(String(item.updated_at));
+      if (item.updatedAt) return encodeURIComponent(String(item.updatedAt));
+      const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? String(item.photos[0]) : (item.image || '');
+      if (firstPhoto) {
+        let h = 0;
+        for (let i = 0; i < firstPhoto.length; i++) h = ((h << 5) - h + firstPhoto.charCodeAt(i)) | 0;
+        return Math.abs(h).toString(36);
+      }
+      return '1';
+    }
+
+    function copyOfferShareLink(btn, url) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = 'Skopiowano!';
+        btn.style.opacity = '0.85';
+        setTimeout(() => { btn.textContent = prev; btn.style.opacity = ''; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = url; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    }
+
+    function buildShareLinksForOffer(item) { const shareUrl = getOfferShareUrl(item.id, getStableOfferVersion(item)); const encodedUrl = encodeURIComponent(shareUrl); const shareText = `${item.title} — ${formatPrice(item.price, item.type === 'free')}`; const encodedText = encodeURIComponent(`${shareText} — ${shareUrl}`); const encodedSubject = encodeURIComponent(item.title || 'PlacoMarkt'); const safeJsUrl = shareUrl.replace(/\\/g, '\\\\').replace(/'/g, "\\'"); return `<button type="button" class="share-plat-btn" style="background:#334155;color:#fff;border:none;cursor:pointer;" onclick="copyOfferShareLink(this, '${safeJsUrl}')">Kopiuj link</button><a class="share-plat-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-plat-btn wa" href="https://api.whatsapp.com/send?text=${encodedText}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-plat-btn msg" href="https://www.messenger.com/t/?link=${encodedUrl}" target="_blank" rel="noopener noreferrer">Messenger</a><a class="share-plat-btn tg" href="https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-plat-btn x" href="https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer">X</a><a class="share-plat-btn li" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="share-plat-btn mail" href="mailto:?subject=${encodedSubject}&body=${encodedText}">E-mail</a>`; }
 
     async function updateOfferStatus(country, id, nextStatus) { const arr = listingsData[country] || []; const item = arr.find(x => String(x.id) === String(id)); if (!item || item.isPlaceholder) return; if (!isListingOwnedByMe(item) && !hasAdminPermission()) return; item.offerStatus = nextStatus; upsertLocalListing(country, item); if (sb && item.fromSupabaseOgloszenia) { try { await sb.from(SUPABASE_TABLE_OGLOSZENIA).update({ status_oferty: nextStatus }).eq('id', id); } catch (e) {} } renderCountryUI(); if (document.getElementById('accountModal')?.classList.contains('open')) renderAccountModal(); if (document.getElementById('detailModal')?.classList.contains('open')) openDetail(id); }
 
