@@ -991,7 +991,7 @@
     function selectDetailPhoto(listingId, idx) { const item = (listingsData[currentCountry] || []).find(x => String(x.id) === String(listingId)); if (!item || !Array.isArray(item.photos) || !item.photos[idx]) return; activeDetailPhotoIndex = idx; activeDetailRotationDeg = 0; const mainImg = document.getElementById('detailMainPhoto'); if (mainImg) { mainImg.style.transform = 'rotate(0deg)'; mainImg.onerror = () => { mainImg.alt = 'Nie udało się załadować zdjęcia'; }; mainImg.src = ''; mainImg.src = item.photos[idx]; } const wrap = document.getElementById(`detailThumbs_${listingId}`); if (wrap) { wrap.querySelectorAll('.detail-thumb-btn').forEach((btn, i) => { btn.classList.toggle('active', i === idx); }); } }
     function openDetailPhotoLightbox(listingId) { const item = (listingsData[currentCountry] || []).find(x => String(x.id) === String(listingId)); if (!item) return; const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : []; if (!photos.length) return; openPhotoLightbox(photos, activeDetailPhotoIndex, item.title || 'PlacoMarkt'); }
     function getOfferShareUrl(id) {
-      return `https://placomarkt.online/?offer=${encodeURIComponent(id)}`;
+      return `https://dotadrdquekzdqoxvtkk.supabase.co/functions/v1/share-offer?id=${encodeURIComponent(id)}`;
     }
     async function shareOfferLink(id, title) {
       const url = getOfferShareUrl(id);
