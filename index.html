@@ -84,7 +84,8 @@
       setAttr('twitterImage', meta.image);
     })();
   </script>
-  <link id="pwaManifestLink" rel="manifest" href="" />
+  <link id="pwaManifestLink" rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <style>
     :root { --accent: #0284c7; --accent-hover: #0369a1; --blue: #2563eb; --green: #16a34a; --red: #dc2626; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --gold: #f59e0b; --gold-bg: #fffbeb; --input-bg: #ffffff; --soft-bg: #f1f5f9; --hub-left-bg: #eef2f6; }
     body.dark-mode { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --border: #334155; --gold-bg: #292112; --input-bg: #0f172a; --soft-bg: #0f172a; --hub-left-bg: #162032; }
@@ -826,7 +827,17 @@
     let userPrefs = { darkMode: false, defaultCityNL: '', defaultCityPL: '', layoutView: 'grid' };
     try { const savedPrefs = JSON.parse(localStorage.getItem('placomarkt_prefs') || 'null'); if (savedPrefs) userPrefs = { ...userPrefs, ...savedPrefs }; } catch (e) {}
     function savePrefs() { try { localStorage.setItem('placomarkt_prefs', JSON.stringify(userPrefs)); } catch (e) {} }
-    (function setupPwaManifest() { try { const manifestObj = { name: 'PlacoMarkt', short_name: 'PlacoMarkt', start_url: 'https://placomarkt.online/', display: 'standalone', background_color: '#0284c7', theme_color: '#0284c7' }; const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' }); const link = document.getElementById('pwaManifestLink'); if (link) link.href = URL.createObjectURL(blob); } catch (e) {} })();
+    (function setupPwaManifest() {
+      try {
+        const link = document.getElementById('pwaManifestLink');
+        if (link) link.setAttribute('href', '/manifest.json');
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+          });
+        }
+      } catch (e) {}
+    })();
     const COUNTRY_CONFIG = { NL: { currency: '€' }, PL: { currency: 'zł' } };
     const initialLocale = detectInitialLanguageAndCountry();
     let listingsData = { NL: [], PL: [] };
