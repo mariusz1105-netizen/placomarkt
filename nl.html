@@ -2732,9 +2732,7 @@
     const SUPPORTED_LANGS = [
       { code: 'NL', label: 'Nederlands' },
       { code: 'PL', label: 'Polski' },
-      { code: 'DE', label: 'Deutsch' },
       { code: 'UK', label: 'English (UK)' },
-      { code: 'BE', label: 'België (NL/FR)' },
       { code: 'LT', label: 'Lietuvių' }
     ];
 
@@ -2803,11 +2801,26 @@
     const I18N = {
       PL: { ...BASE_PL },
       NL: { ...BASE_NL },
-      DE: { ...BASE_NL, htmlLang: 'de' },
       UK: { ...BASE_NL, htmlLang: 'en' },
-      BE: { ...BASE_NL, htmlLang: 'nl' },
       LT: { ...BASE_NL, htmlLang: 'lt' }
     };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeImageUrl(url) {
+      const raw = String(url ?? '').trim();
+      if (!raw) return '';
+      if (/^https:\/\//i.test(raw)) return raw;
+      if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(raw)) return raw;
+      return '';
+    }
 
     function t(key) {
       const pack = I18N[currentLang] || I18N.NL;
@@ -2838,10 +2851,8 @@
       const base = parts[0];
       const region = (parts[1] || '').toUpperCase();
 
-      if (region === 'BE' || base === 'be') return 'BE';
       if (base === 'pl') return 'PL';
       if (base === 'nl') return 'NL';
-      if (base === 'de') return 'DE';
       if (base === 'en' || base === 'uk') return 'UK';
       if (base === 'lt') return 'LT';
       return null;
