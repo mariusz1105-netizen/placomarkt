@@ -1,187 +1,40 @@
 {
-
-Copy path
-name
-:
-"PlacoMarkt - Ogłoszenia i Aukcje PL/NL"
-
-Copy path
-short_name
-:
-"PlacoMarkt"
-
-Copy path
-description
-:
-"Lokalna platforma ogłoszeń i aukcji dla użytkowników w Polsce i Holandii."
-
-Copy path
-start_url
-:
-"/"
-
-Copy path
-scope
-:
-"/"
-
-Copy path
-display
-:
-"standalone"
-
-Copy path
-orientation
-:
-"portrait"
-
-Copy path
-background_color
-:
-"#0284c7"
-
-Copy path
-theme_color
-:
-"#0284c7"
-
-Copy path
-lang
-:
-"pl"
-
-Copy path
-dir
-:
-"ltr"
-
-Copy path
-
-categories
-:
-[
-
-Copy path
-0
-:
-"shopping"
-
-Copy path
-1
-:
-"business"
-
-Copy path
-2
-:
-"lifestyle"
-
-Copy path
-
-icons
-:
-[
-
-Copy path
-
-0
-:
-{
-
-Copy path
-src
-:
-"/icon-192.png"
-
-Copy path
-sizes
-:
-"192x192"
-
-Copy path
-type
-:
-"image/png"
-
-Copy path
-purpose
-:
-"any"
-
-Copy path
-
-1
-:
-{
-
-Copy path
-src
-:
-"/icon-192-maskable.png"
-
-Copy path
-sizes
-:
-"192x192"
-
-Copy path
-type
-:
-"image/png"
-
-Copy path
-purpose
-:
-"maskable"
-
-Copy path
-
-2
-:
-{
-
-Copy path
-src
-:
-"/icon-512.png"
-
-Copy path
-sizes
-:
-"512x512"
-
-Copy path
-type
-:
-"image/png"
-
-Copy path
-purpose
-:
-"any"
-
-Copy path
-
-3
-:
-{
-
-Copy path
-src
-:
-"/icon-512-maskable.png"
-
-Copy path
-sizes
-:
-"512x512"
-
-Copy path
-type
-:
-"image/png"
-
-Copy path
-purpose
-:
-"maskable"
+  "name": "PlacoMarkt - Ogłoszenia i Aukcje PL/NL",
+  "short_name": "PlacoMarkt",
+  "description": "Lokalna platforma ogłoszeń i aukcji dla użytkowników w Polsce i Holandii.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "lang": "pl",
+  "dir": "ltr",
+  "categories": ["shopping", "business", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
