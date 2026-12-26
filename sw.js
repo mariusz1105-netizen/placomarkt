@@ -1,14 +1,14 @@
-const CACHE_NAME = 'placomarkt-cache-v3';
+const CACHE_NAME = 'placomarkt-cache-v4';
 const OFFLINE_URL = '/offline.html';
 
 const ASSETS_TO_CACHE = [
   '/',
   '/manifest.json',
   '/offline.html',
-  '/icon-192.png?v=3',
-  '/icon-192-maskable.png?v=3',
-  '/icon-512.png?v=3',
-  '/icon-512-maskable.png?v=3'
+  '/icon-192.png?v=4',
+  '/icon-192-maskable.png?v=4',
+  '/icon-512.png?v=4',
+  '/icon-512-maskable.png?v=4'
 ];
 
 self.addEventListener('install', (event) => {
