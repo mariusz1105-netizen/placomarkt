@@ -1114,7 +1114,7 @@
         }, 40);
       }
     }
-    function updateOgMetaForOffer(item) { const shareUrl = getOfferShareUrl(item.id, item.views || ''); const priceText = formatPrice(item.price, item.type === 'free'); const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`; const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`; const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : (currentLang === 'PL' ? 'https://placomarkt.online/og-image.png' : 'https://placomarkt.online/og-image-nl.png'); const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); }; setMeta('ogTitle', ogTitleText); setMeta('ogDesc', ogDescText); setMeta('ogUrl', shareUrl);
+    function updateOgMetaForOffer(item) { const shareUrl = getOfferShareUrl(item.id, item.views || ''); const priceText = formatPrice(item.price, item.type === 'free'); const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`; const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`; const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : (currentLang === 'PL' ? 'https://placomarkt.online/og-image.png' : 'https://placomarkt.online/og-image-nl.png'); const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); }; setMeta('ogTitle', ogTitleText); setMeta('ogDesc', ogDescText); setMeta('ogUrl', shareUrl); }
     function getStableOfferVersion(item) {
       if (item.updated_at) return encodeURIComponent(String(item.updated_at));
       if (item.updatedAt) return encodeURIComponent(String(item.updatedAt));
