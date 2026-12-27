@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="PlacoMarkt.online — advertenties, veilingen, aankopen, vakanties, vastgoed en volkstuinen." />
+  <meta name="robots" content="max-image-preview:none" />
   <link rel="alternate" hreflang="nl" href="https://placomarkt.online/?lang=nl" />
   <link rel="alternate" hreflang="pl" href="https://placomarkt.online/?lang=pl" />
   <link rel="alternate" hreflang="en" href="https://placomarkt.online/?lang=en" />
@@ -18,13 +19,9 @@
   <meta id="ogTitle" property="og:title" content="PlacoMarkt.online – Advertenties en Veilingen" />
   <meta id="ogDesc" property="og:description" content="Koop, verkoop en bied in Nederland en Polen." />
   <meta id="ogUrl" property="og:url" content="https://placomarkt.online/nl" />
-  <meta id="ogImage" property="og:image" content="https://placomarkt.online/og-image-nl.png" />
-  <meta id="ogImageWidth" property="og:image:width" content="1200" />
-  <meta id="ogImageHeight" property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta id="twitterTitle" name="twitter:title" content="PlacoMarkt.online – Advertenties en Veilingen" />
   <meta id="twitterDesc" name="twitter:description" content="Koop, verkoop en bied in Nederland en Polen." />
-  <meta id="twitterImage" name="twitter:image" content="https://placomarkt.online/og-image-nl.png" />
   <link rel="canonical" href="https://placomarkt.online/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%230284c7'/></svg>" />
   <title>PlacoMarkt.online – Advertenties, Veilingen en Aanbiedingen</title>
@@ -44,28 +41,24 @@
           ogTitle: 'PlacoMarkt.online – Advertenties en Veilingen',
           desc: 'Koop, verkoop en bied in Nederland en Polen.',
           url: 'https://placomarkt.online/nl',
-          image: 'https://placomarkt.online/og-image-nl.png'
         },
         pl: {
           title: 'PlacoMarkt.online – Ogłoszenia, Licytacje i Oferty',
           ogTitle: 'PlacoMarkt.online – Ogłoszenia, Licytacje i Oferty',
           desc: 'Kupuj, sprzedawaj i licytuj w Polsce i Holandii.',
           url: 'https://placomarkt.online/',
-          image: 'https://placomarkt.online/og-image.png'
         },
         en: {
           title: 'PlacoMarkt.online – Classifieds, Auctions and Offers',
           ogTitle: 'PlacoMarkt.online – Classifieds and Auctions',
           desc: 'Buy, sell and bid in the Netherlands and Poland.',
           url: 'https://placomarkt.online/?lang=en',
-          image: 'https://placomarkt.online/og-image-nl.png'
         },
         lt: {
           title: 'PlacoMarkt.online – Skelbimai, Aukcionai ir Pasiūlymai',
           ogTitle: 'PlacoMarkt.online – Skelbimai ir Aukcionai',
           desc: 'Pirkite, parduokite ir dalyvaukite aukcionuose Nyderlanduose ir Lenkijoje.',
           url: 'https://placomarkt.online/?lang=lt',
-          image: 'https://placomarkt.online/og-image-nl.png'
         }
       };
       const meta = seoData[activeLang] || seoData.nl;
@@ -76,12 +69,8 @@
       setAttr('ogTitle', meta.ogTitle);
       setAttr('ogDesc', meta.desc);
       setAttr('ogUrl', meta.url);
-      setAttr('ogImage', meta.image);
-      setAttr('ogImageWidth', '1200');
-      setAttr('ogImageHeight', '630');
       setAttr('twitterTitle', meta.ogTitle);
       setAttr('twitterDesc', meta.desc);
-      setAttr('twitterImage', meta.image);
     })();
   </script>
   <link id="pwaManifestLink" rel="manifest" href="/manifest.json" />
@@ -752,10 +741,14 @@
     function syncSocialMetaForLang(langCode) {
       const code = String(langCode || 'NL').toUpperCase();
       const map = {
-        PL: { title: 'PlacoMarkt.online – Ogłoszenia, Licytacje i Oferty', ogTitle: 'PlacoMarkt.online – Ogłoszenia, Licytacje i Oferty', desc: 'Kupuj, sprzedawaj i licytuj w Polsce i Holandii.', url: 'https://placomarkt.online/?lang=pl', image: 'https://placomarkt.online/og-image.png' },
-        EN: { title: 'PlacoMarkt.online – Classifieds, Auctions and Offers', ogTitle: 'PlacoMarkt.online – Classifieds and Auctions', desc: 'Buy, sell and bid in the Netherlands and Poland.', url: 'https://placomarkt.online/?lang=en', image: 'https://placomarkt.online/og-image-nl.png' },
-        LT: { title: 'PlacoMarkt.online – Skelbimai, Aukcionai ir Pasiūlymai', ogTitle: 'PlacoMarkt.online – Skelbimai ir Aukcionai', desc: 'Pirkite, parduokite ir dalyvaukite aukcionuose Nyderlanduose ir Lenkijoje.', url: 'https://placomarkt.online/?lang=lt', image: 'https://placomarkt.online/og-image-nl.png' },
-        NL: { title: 'PlacoMarkt.online – Advertenties, Veilingen en Aanbiedingen', ogTitle: 'PlacoMarkt.online – Advertenties en Veilingen', desc: 'Koop, verkoop en bied in Nederland en Polen.', url: 'https://placomarkt.online/?lang=nl', image: 'https://placomarkt.online/og-image-nl.png' }
+        PL: { title: 'PlacoMarkt.online – Ogłoszenia, Licytacje i Oferty', ogTitle: 'PlacoMarkt.online – Ogłoszenia, Licytacje i Oferty', desc: 'Kupuj, sprzedawaj i licytuj w Polsce i Holandii.', url: 'https://placomarkt.online/?lang=pl',
+ },
+        EN: { title: 'PlacoMarkt.online – Classifieds, Auctions and Offers', ogTitle: 'PlacoMarkt.online – Classifieds and Auctions', desc: 'Buy, sell and bid in the Netherlands and Poland.', url: 'https://placomarkt.online/?lang=en',
+ },
+        LT: { title: 'PlacoMarkt.online – Skelbimai, Aukcionai ir Pasiūlymai', ogTitle: 'PlacoMarkt.online – Skelbimai ir Aukcionai', desc: 'Pirkite, parduokite ir dalyvaukite aukcionuose Nyderlanduose ir Lenkijoje.', url: 'https://placomarkt.online/?lang=lt',
+ },
+        NL: { title: 'PlacoMarkt.online – Advertenties, Veilingen en Aanbiedingen', ogTitle: 'PlacoMarkt.online – Advertenties en Veilingen', desc: 'Koop, verkoop en bied in Nederland en Polen.', url: 'https://placomarkt.online/?lang=nl',
+ }
       };
       const meta = map[code] || map.NL;
       document.title = meta.title;
@@ -763,12 +756,8 @@
       setAttr('ogTitle', meta.ogTitle);
       setAttr('ogDesc', meta.desc);
       setAttr('ogUrl', meta.url);
-      setAttr('ogImage', meta.image);
-      setAttr('ogImageWidth', '1200');
-      setAttr('ogImageHeight', '630');
       setAttr('twitterTitle', meta.ogTitle);
       setAttr('twitterDesc', meta.desc);
-      setAttr('twitterImage', meta.image);
     }
     function detectInitialLanguageAndCountry() { let savedLang = null; let savedCountry = null; try { const params = new URLSearchParams(window.location.search); const urlLang = (params.get('lang') || '').toUpperCase(); if (urlLang && I18N[urlLang]) { savedLang = urlLang; } if (!savedLang) { savedLang = localStorage.getItem('placomarkt_lang'); } savedCountry = localStorage.getItem('placomarkt_country'); } catch (e) {} if (savedLang && I18N[savedLang]) { return { lang: savedLang, country: (savedCountry === 'PL' || savedCountry === 'NL') ? savedCountry : (savedLang === 'PL' ? 'PL' : 'NL') }; } if (savedCountry === 'PL' || savedCountry === 'NL') { return { lang: savedCountry === 'PL' ? 'PL' : 'NL', country: savedCountry }; } const navLang = (navigator.language || navigator.userLanguage || 'nl').toLowerCase(); if (navLang.startsWith('pl')) return { lang: 'PL', country: 'PL' }; if (navLang.startsWith('lt')) return { lang: 'LT', country: 'NL' }; if (navLang.startsWith('en')) return { lang: 'EN', country: 'NL' }; if (navLang.startsWith('nl')) return { lang: 'NL', country: 'NL' }; return { lang: 'NL', country: 'NL' }; }
     let activeScene = 'none'; try { const savedScene = localStorage.getItem('placomarkt_scene'); if (savedScene && SCENE_OPTIONS.some(s => s.id === savedScene)) activeScene = savedScene; } catch (e) {}
@@ -1125,7 +1114,7 @@
         }, 40);
       }
     }
-    function updateOgMetaForOffer(item) { const shareUrl = getOfferShareUrl(item.id, item.views || ''); const priceText = formatPrice(item.price, item.type === 'free'); const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`; const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`; const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : (currentLang === 'PL' ? 'https://placomarkt.online/og-image.png' : 'https://placomarkt.online/og-image-nl.png'); const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); }; setMeta('ogTitle', ogTitleText); setMeta('ogDesc', ogDescText); setMeta('ogUrl', shareUrl); setMeta('ogImage', firstPhoto); setMeta('twitterTitle', ogTitleText); setMeta('twitterDesc', ogDescText); setMeta('twitterImage', firstPhoto); }
+    function updateOgMetaForOffer(item) { const shareUrl = getOfferShareUrl(item.id, item.views || ''); const priceText = formatPrice(item.price, item.type === 'free'); const ogTitleText = `${item.title} (${priceText}) — PlacoMarkt.online`; const ogDescText = `${item.city ? item.city + ' • ' : ''}${item.desc || 'PlacoMarkt.online'}`; const firstPhoto = (Array.isArray(item.photos) && item.photos[0]) ? item.photos[0] : (currentLang === 'PL' ? 'https://placomarkt.online/og-image.png' : 'https://placomarkt.online/og-image-nl.png'); const setMeta = (id, val) => { const el = document.getElementById(id); if (el) el.setAttribute('content', val); }; setMeta('ogTitle', ogTitleText); setMeta('ogDesc', ogDescText); setMeta('ogUrl', shareUrl);
     function getStableOfferVersion(item) {
       if (item.updated_at) return encodeURIComponent(String(item.updated_at));
       if (item.updatedAt) return encodeURIComponent(String(item.updatedAt));
