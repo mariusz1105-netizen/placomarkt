@@ -1545,7 +1545,7 @@
       const isMine = isListingOwnedByMe(item);
       const bids = getBidsForListing(item.id);
       const currentPrice = getCurrentAuctionPrice(item);
-      const minNext = Math.ceil((currentPrice + (currentPrice >= 100 ? 5 : 1)) * 100) / 100;
+      const minNext = Math.ceil((currentPrice + 5) * 100) / 100;
       const curSymbol = COUNTRY_CONFIG[currentCountry].currency;
       const historyHtml = bids.length
         ? `<div class="bid-history-list">${bids.slice(0, 10).map((b, i) => {
@@ -1554,7 +1554,7 @@
           }).join('')}</div>`
         : `<div style="font-size:12px;color:var(--muted);margin-top:8px">${currentLang === 'PL' ? 'Brak ofert — bądź pierwszy!' : 'Nog geen biedingen — wees de eerste!'}</div>`;
       const formHtml = !isMine
-        ? `<div class="auction-bid-row"><input type="number" id="bidInput_${item.id}" min="${minNext}" step="1" value="${minNext}" placeholder="${minNext}" /><button type="button" class="btn-bid" onclick="placeAuctionBid('${item.id}')">${currentLang === 'PL' ? 'Podbij stawkę' : 'Plaats bod'} (${curSymbol})</button></div>`
+        ? `<div class="auction-bid-row"><input type="number" id="bidInput_${item.id}" min="${minNext}" step="5" value="${minNext}" placeholder="${minNext}" /><button type="button" class="btn-bid" onclick="placeAuctionBid('${item.id}')">${currentLang === 'PL' ? 'Podbij stawkę' : 'Plaats bod'} (${curSymbol})</button></div>`
         : `<div style="font-size:12px;color:var(--muted)">${currentLang === 'PL' ? 'To Twoja licytacja — poniżej widzisz historię ofert.' : 'Dit is jouw veiling — hieronder zie je de biedgeschiedenis.'}</div>`;
       return `<div class="auction-bid-box"><h4>⚡ ${currentLang === 'PL' ? 'Licytacja — aktualna cena:' : 'Veiling — huidig bod:'} ${formatPrice(currentPrice, false)}</h4>${formHtml}${historyHtml}</div>`;
     }
