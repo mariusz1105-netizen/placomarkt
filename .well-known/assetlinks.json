@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "online.placomarkt.app",
-        "sha256_cert_fingerprints": ["C4:FC:68:92:E0:31:4C:25:75:CC:72:BE:80:D0:88:75:F7:49:96:F5:11:23:53:F0:CB:B8:28:59:4D:50:D2:49"]
+        "sha256_cert_fingerprints": ["C4:C4:49:63:62:89:1E:C3:2E:AE:0D:BF:F2:03:C5:3D:15:83:7D:E7:B5:86:F0:55:0C:99:0A:99:2E:15:FC:9D"]
       }
     }]
